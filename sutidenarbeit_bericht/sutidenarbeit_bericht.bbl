@@ -1,0 +1,322 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{herbst2012richtlinie}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=1beb1982a2d36dca885fa3ba7925fbec}{%
+           family={Herbst},
+           familyi={H\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Institut für Turbomaschinen und Fluid-Dynamik, Leibniz Universität Hannover}%
+      }
+      \strng{namehash}{1beb1982a2d36dca885fa3ba7925fbec}
+      \strng{fullhash}{1beb1982a2d36dca885fa3ba7925fbec}
+      \strng{fullhashraw}{1beb1982a2d36dca885fa3ba7925fbec}
+      \strng{bibnamehash}{1beb1982a2d36dca885fa3ba7925fbec}
+      \strng{authorbibnamehash}{1beb1982a2d36dca885fa3ba7925fbec}
+      \strng{authornamehash}{1beb1982a2d36dca885fa3ba7925fbec}
+      \strng{authorfullhash}{1beb1982a2d36dca885fa3ba7925fbec}
+      \strng{authorfullhashraw}{1beb1982a2d36dca885fa3ba7925fbec}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{30}
+      \field{month}{8}
+      \field{note}{Stand: 30.08.2012; Letzte Änderung am 29.08.2012}
+      \field{series}{Qualitätssicherungshandbuch des TFD}
+      \field{title}{Richtlinie zur Qualitätssicherung von aerodynamischen numerischen Simulationen}
+      \field{year}{2012}
+      \field{dateera}{ce}
+    \endentry
+    \entry{palkus2023low}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=6eedc0037d707470c6b0c9d6cc7f5623}{%
+           family={Pa{ł}kus},
+           familyi={P\bibinitperiod},
+           given={Kacper},
+           giveni={K\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Rzeszow University of Technology}%
+      }
+      \list{location}{1}{%
+        {Rzeszów}%
+      }
+      \strng{namehash}{6eedc0037d707470c6b0c9d6cc7f5623}
+      \strng{fullhash}{6eedc0037d707470c6b0c9d6cc7f5623}
+      \strng{fullhashraw}{6eedc0037d707470c6b0c9d6cc7f5623}
+      \strng{bibnamehash}{6eedc0037d707470c6b0c9d6cc7f5623}
+      \strng{authorbibnamehash}{6eedc0037d707470c6b0c9d6cc7f5623}
+      \strng{authornamehash}{6eedc0037d707470c6b0c9d6cc7f5623}
+      \strng{authorfullhash}{6eedc0037d707470c6b0c9d6cc7f5623}
+      \strng{authorfullhashraw}{6eedc0037d707470c6b0c9d6cc7f5623}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{09}
+      \field{title}{Low Pressure Turbine efficiency increase by developing new concept of Outer Air Seal}
+      \field{type}{Ph.D. dissertation}
+      \field{year}{2023}
+      \true{nocite}
+    \endentry
+    \entry{camareropueyo2025reducing}{inproceedings}{}{}
+      \name{author}{7}{}{%
+        {{hash=a667ad8ea256f1405375be9e9017f97c}{%
+           family={Camarero\bibnamedelima Pueyo},
+           familyi={C\bibinitperiod\bibinitdelim P\bibinitperiod},
+           given={Josué-Inocente},
+           giveni={J\bibinithyphendelim I\bibinitperiod}}}%
+        {{hash=aef2e4044af38d1784fd02961e7cad97}{%
+           family={Helmsen},
+           familyi={H\bibinitperiod},
+           given={Eike},
+           giveni={E\bibinitperiod}}}%
+        {{hash=27fd97d59ce9d727624b509582ca24da}{%
+           family={Oettinger},
+           familyi={O\bibinitperiod},
+           given={Marcel},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b729e43667cb6c3a54471690cc5f62c6}{%
+           family={Klingl},
+           familyi={K\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod}}}%
+        {{hash=e36e040205d191f9923a532de470a063}{%
+           family={Junghans},
+           familyi={J\bibinitperiod},
+           given={Haris},
+           giveni={H\bibinitperiod}}}%
+        {{hash=6eedc0037d707470c6b0c9d6cc7f5623}{%
+           family={Pa{ł}kus},
+           familyi={P\bibinitperiod},
+           given={Kacper},
+           giveni={K\bibinitperiod}}}%
+        {{hash=9e764c7cb22b1357a78992a100347410}{%
+           family={Wein},
+           familyi={W\bibinitperiod},
+           given={Lars},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {ASME}%
+      }
+      \strng{namehash}{6d0ae4265b7aa08427960474e3f41c82}
+      \strng{fullhash}{edb350938423bb842e2f75fd58ae3f49}
+      \strng{fullhashraw}{edb350938423bb842e2f75fd58ae3f49}
+      \strng{bibnamehash}{6d0ae4265b7aa08427960474e3f41c82}
+      \strng{authorbibnamehash}{6d0ae4265b7aa08427960474e3f41c82}
+      \strng{authornamehash}{6d0ae4265b7aa08427960474e3f41c82}
+      \strng{authorfullhash}{edb350938423bb842e2f75fd58ae3f49}
+      \strng{authorfullhashraw}{edb350938423bb842e2f75fd58ae3f49}
+      \field{extraname}{1}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of ASME Turbo Expo 2025: Turbomachinery Technical Conference and Exposition}
+      \field{month}{06}
+      \field{number}{GT2025-151479}
+      \field{series}{GT2025}
+      \field{title}{Reducing Low-Pressure Turbine Shroud Leakage Loss by Optimizing Leakage-Mainstream Interaction}
+      \field{venue}{Memphis, Tennessee}
+      \field{year}{2025}
+      \true{nocite}
+    \endentry
+    \entry{camareropueyo2026comparison}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=a667ad8ea256f1405375be9e9017f97c}{%
+           family={Camarero\bibnamedelima Pueyo},
+           familyi={C\bibinitperiod\bibinitdelim P\bibinitperiod},
+           given={Josué-Inocente},
+           giveni={J\bibinithyphendelim I\bibinitperiod}}}%
+        {{hash=aef2e4044af38d1784fd02961e7cad97}{%
+           family={Helmsen},
+           familyi={H\bibinitperiod},
+           given={Eike},
+           giveni={E\bibinitperiod}}}%
+        {{hash=b729e43667cb6c3a54471690cc5f62c6}{%
+           family={Klingl},
+           familyi={K\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod}}}%
+        {{hash=9e764c7cb22b1357a78992a100347410}{%
+           family={Wein},
+           familyi={W\bibinitperiod},
+           given={Lars},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{6d0ae4265b7aa08427960474e3f41c82}
+      \strng{fullhash}{7d818704de81a1ad864971c7ac885dda}
+      \strng{fullhashraw}{7d818704de81a1ad864971c7ac885dda}
+      \strng{bibnamehash}{7d818704de81a1ad864971c7ac885dda}
+      \strng{authorbibnamehash}{7d818704de81a1ad864971c7ac885dda}
+      \strng{authornamehash}{6d0ae4265b7aa08427960474e3f41c82}
+      \strng{authorfullhash}{7d818704de81a1ad864971c7ac885dda}
+      \strng{authorfullhashraw}{7d818704de81a1ad864971c7ac885dda}
+      \field{extraname}{2}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Asian Congress on Gas Turbines 2026 (ACGT2026)}
+      \field{month}{08}
+      \field{number}{ACGT2026-0041}
+      \field{title}{Comparison of RANS / URANS Predictions of a Bypass Channel for Enhanced Leakage Reintroduction in LP Turbines}
+      \field{venue}{Toyama, Japan}
+      \field{year}{2026}
+      \true{nocite}
+    \endentry
+    \entry{camareropueyo2026robustness}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=a667ad8ea256f1405375be9e9017f97c}{%
+           family={Camarero\bibnamedelima Pueyo},
+           familyi={C\bibinitperiod\bibinitdelim P\bibinitperiod},
+           given={Josué-Inocente},
+           giveni={J\bibinithyphendelim I\bibinitperiod}}}%
+        {{hash=aef2e4044af38d1784fd02961e7cad97}{%
+           family={Helmsen},
+           familyi={H\bibinitperiod},
+           given={Eike},
+           giveni={E\bibinitperiod}}}%
+        {{hash=b729e43667cb6c3a54471690cc5f62c6}{%
+           family={Klingl},
+           familyi={K\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod}}}%
+        {{hash=27fd97d59ce9d727624b509582ca24da}{%
+           family={Oettinger},
+           familyi={O\bibinitperiod},
+           given={Marcel},
+           giveni={M\bibinitperiod}}}%
+        {{hash=6eedc0037d707470c6b0c9d6cc7f5623}{%
+           family={Pa{ł}kus},
+           familyi={P\bibinitperiod},
+           given={Kacper},
+           giveni={K\bibinitperiod}}}%
+        {{hash=9e764c7cb22b1357a78992a100347410}{%
+           family={Wein},
+           familyi={W\bibinitperiod},
+           given={Lars},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {Global Power}%
+        {Propulsion Society}%
+      }
+      \strng{namehash}{6d0ae4265b7aa08427960474e3f41c82}
+      \strng{fullhash}{26f0fc3e4f130524c500152aac349c24}
+      \strng{fullhashraw}{26f0fc3e4f130524c500152aac349c24}
+      \strng{bibnamehash}{26f0fc3e4f130524c500152aac349c24}
+      \strng{authorbibnamehash}{26f0fc3e4f130524c500152aac349c24}
+      \strng{authornamehash}{6d0ae4265b7aa08427960474e3f41c82}
+      \strng{authorfullhash}{26f0fc3e4f130524c500152aac349c24}
+      \strng{authorfullhashraw}{26f0fc3e4f130524c500152aac349c24}
+      \field{extraname}{3}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of Global Power and Propulsion Society (GPPS Montreal26)}
+      \field{month}{09}
+      \field{number}{GPPS-TC-2026-0077}
+      \field{title}{Robustness Analysis and Efficiency Prediction of a Leakage Bypass Channel for Enhanced Leakage Reintroduction in Low-Pressure Turbines}
+      \field{venue}{Montreal, Canada}
+      \field{year}{2026}
+      \true{nocite}
+    \endentry
+    \entry{farokhi2014}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=341f4f260f2ee5139d8856c1771edb99}{%
+           family={Farokhi},
+           familyi={F\bibinitperiod},
+           given={Saeed},
+           giveni={S\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Chichester}%
+      }
+      \list{publisher}{1}{%
+        {John Wiley \& Sons}%
+      }
+      \strng{namehash}{341f4f260f2ee5139d8856c1771edb99}
+      \strng{fullhash}{341f4f260f2ee5139d8856c1771edb99}
+      \strng{fullhashraw}{341f4f260f2ee5139d8856c1771edb99}
+      \strng{bibnamehash}{341f4f260f2ee5139d8856c1771edb99}
+      \strng{authorbibnamehash}{341f4f260f2ee5139d8856c1771edb99}
+      \strng{authornamehash}{341f4f260f2ee5139d8856c1771edb99}
+      \strng{authorfullhash}{341f4f260f2ee5139d8856c1771edb99}
+      \strng{authorfullhashraw}{341f4f260f2ee5139d8856c1771edb99}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{isbn}{978-1-118-80677-7}
+      \field{title}{Aircraft Propulsion}
+      \field{year}{2014}
+      \true{nocite}
+    \endentry
+    \entry{Bittner2020}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=94151c063a5451e171682d0cc6bdceb2}{%
+           family={Bittner},
+           familyi={B\bibinitperiod},
+           given={Simon\bibnamedelima Leonardo},
+           giveni={S\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Gottfried Wilhelm Leibniz Universität Hannover}%
+      }
+      \list{location}{1}{%
+        {Hannover}%
+      }
+      \strng{namehash}{94151c063a5451e171682d0cc6bdceb2}
+      \strng{fullhash}{94151c063a5451e171682d0cc6bdceb2}
+      \strng{fullhashraw}{94151c063a5451e171682d0cc6bdceb2}
+      \strng{bibnamehash}{94151c063a5451e171682d0cc6bdceb2}
+      \strng{authorbibnamehash}{94151c063a5451e171682d0cc6bdceb2}
+      \strng{authornamehash}{94151c063a5451e171682d0cc6bdceb2}
+      \strng{authorfullhash}{94151c063a5451e171682d0cc6bdceb2}
+      \strng{authorfullhashraw}{94151c063a5451e171682d0cc6bdceb2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Experimentelle Validierung numerischer Optimierungen des Schaufelpfades einer Hochdruck-Dampfturbine}
+      \field{type}{phdthesis}
+      \field{year}{2020}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://d-nb.info/1216240981/34
+      \endverb
+      \verb{url}
+      \verb https://d-nb.info/1216240981/34
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

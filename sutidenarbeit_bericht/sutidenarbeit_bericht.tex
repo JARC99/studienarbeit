@@ -1,0 +1,125 @@
+\documentclass[12pt, a4paper, bibliography=totoc, abstract=on, listof=totoc]{scrreport}
+
+% \usepackage[left=2.5cm, right=3.5cm, top=2.0cm, bottom=2.0cm]{geometry}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage[german]{babel}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{placeins}
+
+\usepackage{lipsum}
+
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=blue!70!black, citecolor=blue!70!black, urlcolor=blue!70!black]{hyperref}
+
+\usepackage[
+	backend=biber,
+	style=ieee,
+	sorting=none
+	]{biblatex}
+	\addbibresource{references.bib}
+
+\usepackage[nameinlink, capitalize]{cleveref}
+\usepackage{siunitx}
+	\sisetup{detect-all}
+	\sisetup{per-mode = symbol-or-fraction}
+	% \DeclareSIUnit{\revpermin}{rpm}
+	\DeclareSIUnit{\inch}{in}
+
+
+\title{Studienarbeit}
+\author{José Alfredo Rosas Córdova}
+\date{Dezember 2026}
+
+\begin{document}
+	
+	\maketitle
+	\cleardoublepage
+	
+	\pagenumbering{roman}
+	\begin{abstract}
+		Aquí va el abstract.
+	\end{abstract}
+	
+	
+	\tableofcontents
+	\listoffigures
+	\listoftables
+	
+	\addchap{Nomenklatur}
+	
+	\cleardoublepage
+	\pagenumbering{arabic}
+	\chapter{Einleitung}
+		\section{Motivation}
+			For the foreseeable future, gas turbines will still ply an important role in many facers of human life. Certain sectors that are really hard to decarbonize will still rely on gas turbines for their functioning, most notably aviation and base-load energy generation. If law-binding goals and emissions targets are to be achieved, continuous improvement of gas turbine efficiency must still be pursued. Auí poner alguna cita de la IEA o de la EU. 
+			
+			Although high efficiencies have been achieved as of late, there are still many areas of opportunity that hve not yet been explored to the fullest extent. ------ proposes that.... aquí poner razones de pérdidas en general en las turbinas.
+			
+			The minimization of secondary flows still presents an promising approach to improve the performance of a machine. When considered separatedly, once can infer that improvments on a stage of a complete machine can contribute to an overall improvement of the system as a whole. In this spirit, differen investigations have been carried out recently at the TFD of the LUH regarding this topic, two of the most promising approaches are those of the \textit{Vane Bleed Holes} proposed by \cite{palkus2023low} for low pressure turbines and the optimization of wall contours carred out by \cite{Bittner2020} in a multistage system.
+			
+		\section{Vane Bleed Holes}
+			Initially proposed in \cite{palkus2023low} and further explored in \cite{camareropueyo2025reducing,camareropueyo2026comparison,camareropueyo2026robustness} consist on bsiclly adding a duct that connects the rotor's cvity with the subsequent stator row. The idea behind it is to reduce the secondry flows as much as possible and redirecting them while diverting them using the vane bleed hole so that at their outlet, the difference between velocity vectors  with the main flow is not that large and the secondary loses are reduce as a product of that.
+			
+			For the time being its been proven that the ratio of mass flow between the VBH and the preceeding cvity is a decding factor of how good the efficiency increase of the solution is. Higher mass flow rates rations have proven to increase the efficiency up ti PERCENT
+		\section{Wandkontour Optimierung}
+		\section{Ziele}
+		\section{Gliederung der Arbeit}
+	
+	\chapter{Numerische Setup}
+		\section{Referenzmodel}
+		\section{VBH Konstruktionen}
+		\section{Mesh Convergence}
+			\begin{table}[htbp]
+				\centering
+				\begin{tabular}{lc}
+					\toprule
+					Variable & Wert \\
+					\midrule
+					$r_{32}$ & 1.3565 \\
+					$r_{21}$ & 1.6143 \\
+					$f_{c, 1}$ & 91.2642 \\
+					$f_{c, 2}$ & 91.2811 \\
+					$f_{c, 3}$ & 91.2826 \\
+					$p$ & -4.6218 \\
+					$f_e$ & 91.2831 \\
+					$F_s$ & 1.25 \\
+					$GCI_1$ & -2.59e-04 \\
+					$GCI_2$ & -2.83e-05 \\
+					$GCI_3$ & -6.93e-06 \\
+					$GCI_2 / (GCI_1 r_{21}^p)$ & 0.9998 \\
+					$EERE_1$ & 2.07e-04 \\
+					$EERE_2$ & 2.27e-05 \\
+					$EERE_3$ & 5.54e-06 \\
+					\midrule
+					$f_{e, p=1}$ & 91.2368 \\
+					$GCI_{1, p=1}$ & 3.76e-04 \\
+					$GCI_{2, p=1}$ & 6.01e-05 \\
+					$GCI_{3, p=1}$ & 8.15e-05 \\
+					$EERE_{1, p=1}$ & 3.01e-04 \\
+					$EERE_{2, p=1}$ & 4.86e-04 \\
+					$EERE_{3, p=1}$ & 5.03e-04 \\
+					\bottomrule
+				\end{tabular}
+				\caption{Eingangsgrößen und Ergebnisse der Netzkonvergenzstudie \cite{herbst2012richtlinie}.}
+			\end{table}
+		
+	\chapter{Methodologie}
+		\section{Simulation Plan}
+		\section{Ergebnisse Auswertung}	
+	
+	\chapter{Ergebnisse}
+		\section{Hub-to-Shroud}
+		\section{Blade Loading}
+		\section{Gesamtwirkungen}
+		
+	\chapter{Schlussfolgerungen}
+	
+	% \nocite{*}
+	\printbibliography[title=Literaturverzeichnis]
+	
+\end{document}
