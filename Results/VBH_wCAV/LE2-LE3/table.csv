@@ -1,0 +1,49 @@
+Variable,Value
+Angular Velocity, 6.021e+02 [radian s^-1]
+PressureInlet, 2.771e+05 [Pa]
+PressureOutlet , 1.013e+05 [Pa]
+TemperatureInlet , 4.149e+02 [K]
+drehzahl, 6.021e+02 [radian s^-1]
+isentropicEfficiency, 9.112e-01
+isentropicStagnationTemperatureOutlet , 3.135e+02 [K]
+massFlowCAV1 , 5.583e-02 [kg s^-1]
+massFlowCAV2, 9.494e-02 [kg s^-1]
+massFlowCAV3, 5.134e-02 [kg s^-1]
+massFlowCAV4, 8.593e-02 [kg s^-1]
+massFlowCAV5, 4.626e-02 [kg s^-1]
+massFlowCAV6, 5.064e-02 [kg s^-1]
+massFlowCAV7, 3.629e-02 [kg s^-1]
+massFlowCAV8, 4.249e-02 [kg s^-1]
+massFlowVBH LE2, 5.750e-02 [kg s^-1]
+massFlowVBH LE3, 5.057e-02 [kg s^-1]
+massFlowVBH LE4,ERROR in cell expression!
+numPassagesCAV1LE1, 3.200e+01
+numPassagesCAV2LA1, 4.200e+01
+numPassagesCAV3LE2, 4.000e+01
+numPassagesCAV4LA2, 4.400e+01
+numPassagesCAV5LE3, 4.000e+01
+numPassagesCAV6LA3, 4.500e+01
+numPassagesCAV7LE4, 4.200e+01
+numPassagesCAV8LA4, 4.900e+01
+ratioMassFlowCAV2 VBH LE2, 6.057e+01
+ratioMassFlowCAV3 VBH LE3 , 5.886e+01
+ratioMassFlowCAV4 VBH LE4,ERROR in cell expression!
+totalPressureRatio LE2 VBH , 1.058e+00
+totalPressureRatio LE3 VBH, 1.064e+00
+totalPressureRatio LE4 VBH,ERROR in cell expression!
+deltaSpecEntropy LE2 VBH, 2.907e+01 [J kg^-1 K^-1]
+deltaSpecEntropy LE3 VBH, 3.399e+01 [J kg^-1 K^-1]
+deltaSpecEntropy LE4 VBH,ERROR in cell expression!
+deltaSpecEntropy CAV2, 5.042e+01 [J kg^-1 K^-1]
+deltaSpecEntropy CAV4, 3.757e+01 [J kg^-1 K^-1]
+deltaSpecEntropy CAV6, 3.101e+01 [J kg^-1 K^-1]
+deltaEntropy LE2 VBH, 1.672e+00 [kg m^2 s^-3 K^-1]
+deltaEntropy LE3 VBH, 1.719e+00 [kg m^2 s^-3 K^-1]
+deltaEntropy LE4 VBH,ERROR in cell expression!
+deltaEntropy CAV2, 4.787e+00 [kg m^2 s^-3 K^-1]
+deltaEntropy CAV4, 3.228e+00 [kg m^2 s^-3 K^-1]
+deltaEntropy CAV6, 1.570e+00 [kg m^2 s^-3 K^-1]
+totalDeltaEntropy CAV2 VBH LE2, 3.559e+00 [kg m^2 s^-3 K^-1]
+totalDeltaEntropy CAV4 VBH LE3, 3.047e+00 [kg m^2 s^-3 K^-1]
+totalDeltaEntropy CAV6 VBH LE4,ERROR in cell expression!
+
