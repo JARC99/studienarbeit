@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.15)  12 DEC 2026 07:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.15)  12 DEC 2026 19:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1264,7 +1264,40 @@ LaTeX Info: Redefining \labelcpageref on input line 2370.
 Package cleveref Info: `listings' support loaded on input line 3131.
 )
 ==> First Aid for cleveref.sty applied!
-) (./thesis_settings.tex
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.sty
+Package: csquotes 2024-04-04 v5.2o context-sensitive quotations (JAW)
+\csq@reset=\count393
+\csq@gtype=\count394
+\csq@glevel=\count395
+\csq@qlevel=\count396
+\csq@maxlvl=\count397
+\csq@tshold=\count398
+\csq@ltx@everypar=\toks56
+
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.def
+File: csquotes.def 2024-04-04 v5.2o csquotes generic definitions (JAW)
+)
+Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
+Package csquotes Info: ... configuration file loaded successfully.
+
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.cfg
+File: csquotes.cfg 
+)))
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/pifont.sty
+Package: pifont 2020/03/25 PSNFSS-v9.3 Pi font support (SPQR) 
+LaTeX Font Info:    Trying to load font information for U+pzd on input line 63.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/upzd.fd
+File: upzd.fd 2001/06/04 font definitions for U/pzd.
+)
+LaTeX Font Info:    Trying to load font information for U+psy on input line 64.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/upsy.fd
+File: upsy.fd 2001/06/04 font definitions for U/psy.
+))
+(./thesis_settings.tex
 
 Package array Warning: Redefining primitive column ! on input line 83.
 
@@ -1286,16 +1319,20 @@ Class scrreprt Info: loading recommended package `bookmark'.
 (scrreprt)           `bookmarkpackage=false' before \begin{document} and
 (scrreprt)           you can avoid this message adding:
 (scrreprt)             \usepackage{bookmark}
-(scrreprt)           before \begin{document} on input line 23.
+(scrreprt)           before \begin{document} on input line 29.
  (/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
 Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
 
 (/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
 File: bkm-pdftex.def 2023-12-10 v1.31 bookmark driver for pdfTeX and luaTeX (HO
 )
-\BKM@id=\count393
+\BKM@id=\count399
 ))
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 23
+Package csquotes Info: Checking for multilingual support...
+Package csquotes Info: ... found 'babel' package.
+Package csquotes Info: Adjusting default style.
+Package csquotes Info: Redefining alias 'default' -> 'ngerman'.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 29
 .
 
 (/usr/share/texmf/tex/latex/lm/t1lmr.fd
@@ -1306,31 +1343,31 @@ Package babel Info: 'ngerman' activates 'ngerman' shorthands.
 )
 \openout1 = `thesis.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Info: Redefining \microtypecontext on input line 23.
-Package microtype Info: Applying patch `item' on input line 23.
-Package microtype Info: Applying patch `toc' on input line 23.
-Package microtype Info: Applying patch `eqnum' on input line 23.
-Package microtype Info: Applying patch `footnote' on input line 23.
-Package microtype Info: Applying patch `verbatim' on input line 23.
-LaTeX Info: Redefining \microtypesetup on input line 23.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Info: Redefining \microtypecontext on input line 29.
+Package microtype Info: Applying patch `item' on input line 29.
+Package microtype Info: Applying patch `toc' on input line 29.
+Package microtype Info: Applying patch `eqnum' on input line 29.
+Package microtype Info: Applying patch `footnote' on input line 29.
+Package microtype Info: Applying patch `verbatim' on input line 29.
+LaTeX Info: Redefining \microtypesetup on input line 29.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1352,21 +1389,21 @@ File: translations-basic-dictionary-german.trsl (german translation file `trans
 lations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `german'. on input line 23.
+or `german'. on input line 29.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count394
+\scratchcounter=\count400
 \scratchdimen=\dimen360
 \scratchbox=\box91
-\nofMPsegments=\count395
-\nofMParguments=\count396
-\everyMPshowfont=\toks56
-\MPscratchCnt=\count397
+\nofMPsegments=\count401
+\nofMParguments=\count402
+\everyMPshowfont=\toks57
+\MPscratchCnt=\count403
 \MPscratchDim=\dimen361
-\MPnumerator=\count398
-\makeMPintoPDFobject=\count399
-\everyMPtoPDFconversion=\toks57
+\MPnumerator=\count404
+\makeMPintoPDFobject=\count405
+\everyMPtoPDFconversion=\toks58
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -1437,13 +1474,13 @@ s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-\c@lstlisting=\count400
-Package tocbasic Info: setting babel extension for `lol' on input line 23.
+\c@lstlisting=\count406
+Package tocbasic Info: setting babel extension for `lol' on input line 29.
 \scr@dte@lstlisting@maxnumwidth=\skip113
-Package hyperref Info: Link coloring ON on input line 23.
+Package hyperref Info: Link coloring ON on input line 29.
 
 Package hyperref Warning: Option `colorlinks' has already been used,
-(hyperref)                setting the option has no effect on input line 23.
+(hyperref)                setting the option has no effect on input line 29.
 
 (./sections/titlepage.tex
 <./graphics/LUH_logo.png, id=7, 711.65875pt x 204.765pt>
@@ -1503,11 +1540,11 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-<graphics/LE2_wCAV.png, id=10, 2637.855pt x 1865.46938pt>
+<graphics/LE2_wCAV.png, id=10, 2253.16782pt x 1334.73656pt>
 File: graphics/LE2_wCAV.png Graphic file (type png)
 <use graphics/LE2_wCAV.png>
 Package pdftex.def Info: graphics/LE2_wCAV.png  used on input line 32.
-(pdftex.def)             Requested size: 256.79018pt x 181.57654pt.
+(pdftex.def)             Requested size: 256.79018pt x 152.11674pt.
 )
 (./sections/abstract.tex [1
 
@@ -1533,7 +1570,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 ]) [4
 
 ]
-Package tocbasic Info: character protrusion at toc deactivated on input line 35
+Package tocbasic Info: character protrusion at toc deactivated on input line 41
 .
  (./thesis.toc)
 \tf@toc=\write5
@@ -1542,7 +1579,7 @@ Package tocbasic Info: character protrusion at toc deactivated on input line 35
  [5
 
 ]
-Package tocbasic Info: character protrusion at lof deactivated on input line 36
+Package tocbasic Info: character protrusion at lof deactivated on input line 42
 .
  (./thesis.lof)
 \tf@lof=\write6
@@ -1551,7 +1588,7 @@ Package tocbasic Info: character protrusion at lof deactivated on input line 36
  [6
 
 ]
-Package tocbasic Info: character protrusion at lot deactivated on input line 37
+Package tocbasic Info: character protrusion at lot deactivated on input line 43
 .
  (./thesis.lot)
 \tf@lot=\write7
@@ -1580,7 +1617,7 @@ chapter 1.
 
 
 ]
-<graphics/vbh_diagram.png, id=154, 577.15625pt x 507.8975pt>
+<graphics/vbh_diagram.png, id=190, 577.15625pt x 507.8975pt>
 File: graphics/vbh_diagram.png Graphic file (type png)
 <use graphics/vbh_diagram.png>
 Package pdftex.def Info: graphics/vbh_diagram.png  used on input line 28.
@@ -1591,7 +1628,7 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [2] [3{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc} <./graphics/vbh_diagr
 am.png>]
-<graphics/wandkontourierung.png, id=191, 371.13657pt x 240.9pt>
+<graphics/wandkontourierung.png, id=225, 371.13657pt x 240.9pt>
 File: graphics/wandkontourierung.png Graphic file (type png)
 <use graphics/wandkontourierung.png>
 Package pdftex.def Info: graphics/wandkontourierung.png  used on input line 53.
@@ -1602,69 +1639,143 @@ Package pdftex.def Info: graphics/wandkontourierung.png  used on input line 53.
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [4]
-! Undefined control sequence.
-<recently read> \enquote 
-                         
-l.71 ...druckturbinen direkt übertragen werden.}}
-                                                  
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-
-Overfull \hbox (9.99829pt too wide) in paragraph at lines 71--72
-[]\T1/lmr/m/it/12 (-20) Der isen-tro-pe Wir-kungs-grad-des mit op-ti-mier-ten W
-and-kon-tu-rie-rung Referenz-
+Overfull \hbox (14.44476pt too wide) in paragraph at lines 71--72
+[]\T1/lmr/m/it/12 (-20) ^^R  Der isen-tro-pe Wir-kungs-grad-des mit op-ti-mier-
+ten Wand-kon-tu-rie-rung Referenz-
  []
 
 [5 <./graphics/wandkontourierung.png>]) (./sections/fundamentals.tex [6]
 chapter 2.
-<graphics/referenz_setup.png, id=216, 967.615pt x 871.255pt>
+<graphics/referenz_setup.png, id=250, 808.52063pt x 469.755pt>
 File: graphics/referenz_setup.png Graphic file (type png)
 <use graphics/referenz_setup.png>
 Package pdftex.def Info: graphics/referenz_setup.png  used on input line 8.
-(pdftex.def)             Requested size: 256.79018pt x 231.21384pt.
+(pdftex.def)             Requested size: 342.38472pt x 198.93002pt.
 [7
 
  <./graphics/referenz_setup.png>]
-<example-image-a.pdf, id=234, 321.2pt x 240.9pt>
+<example-image-a.pdf, id=268, 321.2pt x 240.9pt>
 File: example-image-a.pdf Graphic file (type pdf)
 <use example-image-a.pdf>
 Package pdftex.def Info: example-image-a.pdf  used on input line 42.
 (pdftex.def)             Requested size: 213.98964pt x 160.4979pt.
- [8]
-<graphics/LE2_TH.png, id=245, 3517.14pt x 2487.2925pt>
+<graphics/LE2_TH.png, id=274, 1975.38pt x 1255.69125pt>
 File: graphics/LE2_TH.png Graphic file (type png)
 <use graphics/LE2_TH.png>
 Package pdftex.def Info: graphics/LE2_TH.png  used on input line 54.
-(pdftex.def)             Requested size: 136.9565pt x 96.81804pt.
-<graphics/LE2_IP.png, id=246, 3517.14pt x 2487.2925pt>
+(pdftex.def)             Requested size: 136.9565pt x 87.04515pt.
+<graphics/LE2_IP.png, id=275, 1918.16624pt x 1233.85968pt>
 File: graphics/LE2_IP.png Graphic file (type png)
 <use graphics/LE2_IP.png>
 Package pdftex.def Info: graphics/LE2_IP.png  used on input line 61.
-(pdftex.def)             Requested size: 136.9565pt x 96.81804pt.
+(pdftex.def)             Requested size: 136.9565pt x 88.09227pt.
 File: graphics/LE2_wCAV.png Graphic file (type png)
 <use graphics/LE2_wCAV.png>
 Package pdftex.def Info: graphics/LE2_wCAV.png  used on input line 68.
-(pdftex.def)             Requested size: 136.9565pt x 96.83702pt.
- [9 </usr/share/texlive/texmf-dist/tex/latex/mwe/example-image-a.pdf> <./graphi
-cs/LE2_TH.png> <./graphics/LE2_IP.png>]) (./sections/methods.tex [10]
+(pdftex.def)             Requested size: 136.9565pt x 81.11942pt.
+ [8] [9 </usr/share/texlive/texmf-dist/tex/latex/mwe/example-image-a.pdf> <./gr
+aphics/LE2_TH.png> <./graphics/LE2_IP.png>]) (./sections/methods.tex [10]
 chapter 3.
-) (./sections/results.tex [11
 
-]
+Overfull \hbox (12.78807pt too wide) in paragraph at lines 6--23
+ [][] 
+ []
+
+<graphics/ebenen.pdf, id=309, 361.35pt x 120.45pt>
+File: graphics/ebenen.pdf Graphic file (type pdf)
+<use graphics/ebenen.pdf>
+Package pdftex.def Info: graphics/ebenen.pdf  used on input line 34.
+(pdftex.def)             Requested size: 385.17873pt x 128.39316pt.
+[11
+
+]) (./sections/results.tex [12 <./graphics/ebenen.pdf>]
 chapter 4.
-) (./sections/discussion.tex [12
+<graphics/grouped_efficiency_delta.pdf, id=341, 696.33778pt x 269.70764pt>
+File: graphics/grouped_efficiency_delta.pdf Graphic file (type pdf)
+<use graphics/grouped_efficiency_delta.pdf>
+Package pdftex.def Info: graphics/grouped_efficiency_delta.pdf  used on input l
+ine 5.
+(pdftex.def)             Requested size: 427.97928pt x 165.76837pt.
+<graphics/grouped_massflow_ratio_3x1.pdf, id=342, 687.94803pt x 412.80223pt>
+File: graphics/grouped_massflow_ratio_3x1.pdf Graphic file (type pdf)
+<use graphics/grouped_massflow_ratio_3x1.pdf>
+Package pdftex.def Info: graphics/grouped_massflow_ratio_3x1.pdf  used on input
+ line 11.
+(pdftex.def)             Requested size: 427.97928pt x 256.81027pt.
 
-]
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<graphics/matrix_3x4_LE2_all_cases.pdf, id=343, 713.08345pt x 829.61948pt>
+File: graphics/matrix_3x4_LE2_all_cases.pdf Graphic file (type pdf)
+<use graphics/matrix_3x4_LE2_all_cases.pdf>
+Package pdftex.def Info: graphics/matrix_3x4_LE2_all_cases.pdf  used on input l
+ine 20.
+(pdftex.def)             Requested size: 427.97928pt x 497.92744pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<graphics/matrix_3x4_LE3_all_cases.pdf, id=344, 713.08345pt x 829.61948pt>
+File: graphics/matrix_3x4_LE3_all_cases.pdf Graphic file (type pdf)
+<use graphics/matrix_3x4_LE3_all_cases.pdf>
+Package pdftex.def Info: graphics/matrix_3x4_LE3_all_cases.pdf  used on input l
+ine 28.
+(pdftex.def)             Requested size: 427.97928pt x 497.92744pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<graphics/matrix_3x4_LE4_all_cases.pdf, id=345, 713.08345pt x 829.61948pt>
+File: graphics/matrix_3x4_LE4_all_cases.pdf Graphic file (type pdf)
+<use graphics/matrix_3x4_LE4_all_cases.pdf>
+Package pdftex.def Info: graphics/matrix_3x4_LE4_all_cases.pdf  used on input l
+ine 36.
+(pdftex.def)             Requested size: 427.97928pt x 497.92744pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<graphics/blade_loading_3x3_LE2_all_cases.pdf, id=346, 736.61386pt x 660.5464pt
+>
+File: graphics/blade_loading_3x3_LE2_all_cases.pdf Graphic file (type pdf)
+<use graphics/blade_loading_3x3_LE2_all_cases.pdf>
+Package pdftex.def Info: graphics/blade_loading_3x3_LE2_all_cases.pdf  used on 
+input line 44.
+(pdftex.def)             Requested size: 427.97928pt x 383.79248pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<graphics/blade_loading_3x3_LE3_all_cases.pdf, id=347, 730.87366pt x 660.5464pt
+>
+File: graphics/blade_loading_3x3_LE3_all_cases.pdf Graphic file (type pdf)
+<use graphics/blade_loading_3x3_LE3_all_cases.pdf>
+Package pdftex.def Info: graphics/blade_loading_3x3_LE3_all_cases.pdf  used on 
+input line 51.
+(pdftex.def)             Requested size: 427.97928pt x 386.80614pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<graphics/blade_loading_3x3_LE4_all_cases.pdf, id=348, 736.61386pt x 660.5464pt
+>
+File: graphics/blade_loading_3x3_LE4_all_cases.pdf Graphic file (type pdf)
+<use graphics/blade_loading_3x3_LE4_all_cases.pdf>
+Package pdftex.def Info: graphics/blade_loading_3x3_LE4_all_cases.pdf  used on 
+input line 58.
+(pdftex.def)             Requested size: 427.97928pt x 383.79248pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+) (./sections/discussion.tex [13
+
+ <./graphics/grouped_efficiency_delta.pdf>]
+[14 <./graphics/grouped_massflow_ratio_3x1.pdf>] [15 <./graphics/matrix_3x4_LE2
+_all_cases.pdf>] [16 <./graphics/matrix_3x4_LE3_all_cases.pdf>] [17 <./graphics
+/matrix_3x4_LE4_all_cases.pdf>] [18 <./graphics/blade_loading_3x3_LE2_all_cases
+.pdf>] [19 <./graphics/blade_loading_3x3_LE3_all_cases.pdf>] [20 <./graphics/bl
+ade_loading_3x3_LE4_all_cases.pdf>]
 chapter 5.
-) (./sections/conclusions.tex [13
+) (./sections/conclusions.tex [21
 
 ]
 chapter 6.
-) (./thesis.bbl [14
+) (./thesis.bbl [22
 
 ]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
@@ -1676,7 +1787,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-) [15
+) [23
 
 ]
 (./thesis.aux)
@@ -1684,19 +1795,15 @@ Package microtype Info: Loading generic protrusion settings for font family
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
  ) 
 Here is how much of TeX's memory you used:
- 49937 strings out of 469388
- 1146589 string characters out of 5466080
- 1888607 words of memory out of 5000000
- 77609 multiletter control sequences out of 15000+600000
- 696805 words of font info for 165 fonts, out of 8000000 for 9000
+ 50725 strings out of 469388
+ 1162360 string characters out of 5466080
+ 1909052 words of memory out of 5000000
+ 78341 multiletter control sequences out of 15000+600000
+ 698375 words of font info for 174 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 122i,12n,121p,11219b,1178s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 122i,12n,121p,11219b,1232s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></us
 r/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/pu
@@ -1708,11 +1815,12 @@ fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb
 e1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss17.pfb></us
 r/share/texmf/fonts/type1/public/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/
 public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/sh
-are/texmf/fonts/type1/public/lm/lmtt12.pfb>
-Output written on thesis.pdf (24 pages, 8735194 bytes).
+are/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/urw/zapfding/uzdr.pfb>
+Output written on thesis.pdf (32 pages, 9886353 bytes).
 PDF statistics:
- 447 PDF objects out of 1000 (max. 8388607)
- 361 compressed objects within 4 object streams
- 75 named destinations out of 1000 (max. 500000)
- 39610 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 1193 PDF objects out of 1200 (max. 8388607)
+ 565 compressed objects within 6 object streams
+ 98 named destinations out of 1000 (max. 500000)
+ 41743 words of extra memory for PDF output out of 42996 (max. 10000000)
 

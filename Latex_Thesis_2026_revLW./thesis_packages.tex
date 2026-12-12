@@ -1,7 +1,7 @@
 % Font & Language
 \usepackage[utf8]{inputenc}                   % Input encoding (UTF-8), German characters
 \usepackage[T1]{fontenc}                      % T1-type font encoding
-\usepackage{lmodern}                          % Latin Modern font
+\usepackage{lmodern}                          % Lazn Modern font
 \usepackage[ngerman]{babel}                   % German localization (figure, table, etc.)
 \usepackage{microtype}                        % Improved typography & justification
 \usepackage[intlimits]{amsmath}               % Additional math operators / environments
@@ -47,6 +47,7 @@ citecolor=linkblue,
 urlcolor=linkblue
 ]{hyperref}
 \usepackage{cleveref}
+\usepackage{csquotes}
 
 \AtBeginDocument{%
 	\hypersetup{
@@ -56,3 +57,5 @@ urlcolor=linkblue
 		urlcolor=linkblue
 	}%
 }
+
+\usepackage{pifont}           % Checkmarks and crosses (\ding{51}, \ding{55})
