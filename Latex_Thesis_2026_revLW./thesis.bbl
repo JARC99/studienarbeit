@@ -1,0 +1,70 @@
+\begin{thebibliography}{9}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi:\discretionary{}{}{}#1}\else
+  \providecommand{\doi}{doi:\discretionary{}{}{}\begingroup
+  \urlstyle{rm}\Url}\fi
+\providecommand{\eprint}[2][]{\url{#2}}
+
+\bibitem[{Bittner(2020)}]{Bittner2020}
+Bittner, Simon~Leonardo (2020): Experimentelle Validierung numerischer
+  Optimierungen des Schaufelpfades einer Hochdruck-Dampfturbine.
+\newblock Gottfried Wilhelm Leibniz Universit{\"a}t Hannover.
+\newblock \urlprefix\url{https://d-nb.info/1216240981/34}.
+
+\bibitem[{Camarero~Pueyo et~al.(2026{\natexlab{a}})Camarero~Pueyo, Helmsen,
+  Klingl, Oettinger, Pa{\l}kus und Wein}]{camareropueyo2026robustness}
+Camarero~Pueyo, Josu{\'e}-Inocente; Helmsen, Eike; Klingl, Stefan; Oettinger,
+  Marcel; Pa{\l}kus, Kacper und Wein, Lars (2026{\natexlab{a}}): Robustness
+  Analysis and Efficiency Prediction of a Leakage Bypass Channel for Enhanced
+  Leakage Reintroduction in Low-Pressure Turbines.
+\newblock In: Proceedings of Global Power and Propulsion Society (GPPS
+  Montreal26). Global Power and Propulsion Society, GPPS-TC-2026-0077.
+
+\bibitem[{Camarero~Pueyo et~al.(2026{\natexlab{b}})Camarero~Pueyo, Helmsen,
+  Klingl und Wein}]{camareropueyo2026comparison}
+Camarero~Pueyo, Josu{\'e}-Inocente; Helmsen, Eike; Klingl, Stefan und Wein,
+  Lars (2026{\natexlab{b}}): Comparison of RANS / URANS Predictions of a Bypass
+  Channel for Enhanced Leakage Reintroduction in LP Turbines.
+\newblock In: Asian Congress on Gas Turbines 2026 (ACGT2026). ACGT2026-0041.
+
+\bibitem[{Camarero~Pueyo et~al.(2025)Camarero~Pueyo, Helmsen, Oettinger,
+  Klingl, Junghans, Pa{\l}kus und Wein}]{camareropueyo2025reducing}
+Camarero~Pueyo, Josu{\'e}-Inocente; Helmsen, Eike; Oettinger, Marcel; Klingl,
+  Stefan; Junghans, Haris; Pa{\l}kus, Kacper und Wein, Lars (2025): Reducing
+  Low-Pressure Turbine Shroud Leakage Loss by Optimizing Leakage-Mainstream
+  Interaction.
+\newblock In: Proceedings of ASME Turbo Expo 2025: Turbomachinery Technical
+  Conference and Exposition. ASME, Nummer GT2025-151479 in GT2025.
+
+\bibitem[{Denton(1993)}]{Denton1993}
+Denton, J.~D. (1993): {L}oss {M}echanisms in {T}urbomachines. {T}he 1993
+  {I}{G}{T}{I} {S}cholar {L}ecture.
+\newblock In: Journal of Turbomachinery, (115):S. 621--656.
+
+\bibitem[{Farokhi(2014)}]{farokhi2014}
+Farokhi, Saeed (2014): Aircraft Propulsion.
+\newblock John Wiley \& Sons, zweite Auf\/lage.
+\newblock ISBN 978-1-118-80677-7.
+
+\bibitem[{Herbst(2012)}]{herbst2012richtlinie}
+Herbst, F. (2012): Richtlinie zur Qualitätssicherung von aerodynamischen
+  numerischen Simulationen.
+\newblock Institut für Turbomaschinen und Fluid-Dynamik, Leibniz Universität
+  Hannover.
+\newblock Stand: 30.08.2012; Letzte Änderung am 29.08.2012.
+
+\bibitem[{{International Energy Agency}(2026)}]{iea_weo2026}
+{International Energy Agency} (2026): World Energy Outlook 2026.
+\newblock IEA.
+\newblock
+  \urlprefix\url{https://www.iea.org/reports/world-energy-outlook-2026}.
+
+\bibitem[{Pa{\l}kus(2023)}]{palkus2023low}
+Pa{\l}kus, Kacper (2023): Low Pressure Turbine efficiency increase by
+  developing new concept of Outer Air Seal.
+\newblock Ph.d. dissertation, Rzeszow University of Technology, Rzesz{\'o}w.
+
+\end{thebibliography}

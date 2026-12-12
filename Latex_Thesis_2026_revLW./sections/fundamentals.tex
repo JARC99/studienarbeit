@@ -1,0 +1,135 @@
+\chapter{Numerisches Setup}
+	
+	\section{Referenzmodell}
+		Wie in \cref{ch:einleitung} schon erwähnt, wurde der in \cite{Bittner2020} vorgestellte optimierte Geometrie als das Referenzfall für diese Arbeit übernommen. Die Maschine besteht aus vier Stufen mit einer dampfturbineartigen Beschaufelung, welche im Gengensatz zu einem herkömmlichen Schaufelpfad und als Ergebnis einer ganzheitlichen Optimierung, konturierten Seitenwänden, leicht veränderte Auffädelungslinien, abgerundete Fußvorderkante sowie optimierte Leitschaufelreihen aufweist. Angesichts ihrer Bedeutung für das Verhalten von Leckageströmungen sind Deckbände und Kavitäten für alle Stufen ebenfalls enthalten. Die oben beschriebene Geometrie des numerischen Setups ist in \cref{fig:referenzsetup} dargestellt. 
+		% TODO: Hacer imagen como la 4.10 de Bittner.
+		\begin{figure}[h!]
+			\centering
+			\includegraphics[width=0.6\linewidth]{graphics/referenz_setup}
+			\caption{Schaufelpfad- und Kavitätgeometrie des vierstufigen ReferenzTurbine.}
+			\label{fig:referenzsetup}
+		\end{figure}
+		
+		Da weder an den Schaufelpfade noch an den Kavitäten weitere Modifikationen durchgeführt wurden, konnte die originale, in \cite{Bittner2020} erstellte Netz direkt übernommen werden. Es wurde mithilfe der kommerziellen Vernetzungssoftware Autogrid5 der Firma Numeca erstellt und ist bereits an die Anforderungen der Untersuchung von Sekundärströmungen (z.B. Wandabstandswerte $y^{+} < 1$) angepasst. Nicht zuletzt ist eine Übernahme dieses Modells als Basis der Vernetzung wegen ihrer bereits in \cite{Bittner2020} gezeigten guten Übereinstimmung mit experimentellen Daten auch besonders vorteilhaft.
+		
+		Alle Simulationen wurden mit der kommerziellen Software CFX Version 25.2 durchgeführt. Den Erkenntnissen von \cite{camareropueyo2026comparison} zufolge ist eine stationäre RANS-Simulation genügend, um das Betriebsverhalten von VBH abbilden zu können; dementsprechend wurden alle Studien als stationäre Fälle ausgeführt. Der Rest der vom Referenzsetup übernommenen Randbedingungen und Simulationseinstellungen wird in \cref{tab:boundary_expressions} zusammengefasst.
+		\begin{table}[h!]
+			\centering
+			\begin{tabular}{lll}
+				\toprule
+				\textbf{Randbedingung / Einstellung} & \textbf{Symbol} & \textbf{Wert} \\
+				\midrule
+				PressureInlet & $p_{in} $ &\qty{277100}{\Pa} \\
+				PressureOutlet & $p_{out} $ & \qty{101325}{\Pa} \\
+				TemperatureInlet & $T_{in} $ & \qty{414.85}{\K} \\
+				Drehzahl & $n $ & \qty{5750.0}{\minute^{-1}} \\
+				Turbulencemodell & $-$ & SST \\
+				Eintrittsturbulenzgrad & $-$ & \qty{5}{\percent} \\
+				Leit-/ Laufschaufeln-Übergang & $-$ & \textit{Mixing Planes} \\
+				Kavität-Schaufelpfad-Schnittstelle & $-$ & \textit{Frozen Rotor} \\
+				Wände & $-$ & \textit{Smooth}, \textit{Adiabatic} \\
+				\bottomrule
+			\end{tabular}
+			\caption{Verwendete Randbedingungen und Simulationseinstellungen.}
+			\label{tab:boundary_expressions}
+		\end{table}
+		% TODO: Checr qué presiones y temperaturas son totales y cuáles no etc.
+		
+		\section{Entwickelte VBH-Konstruktionen}
+		Insgesamt wurden die Effekte drei unterschiedlicher VBH-Konstruktionen untersucht. Die Entwicklung der zu simulierenden VBH-Auslegungen berücksichtigen die Erkenntnisse von \cite{palkus2023low,camareropueyo2025reducing}. Demgemäß wurde anfangs eine möglichst große Eintrittsfläche an der Endwand der Laufschaufelkavität ausgelegt, um ein möglichst großes Massenstromverhältnis zu erzielen. Unglücklicherweise rief diese konstruktive Entscheidung in Kombination mit der begrenzten Druckverhältnisse VBH-Strömungen hervor, die in der Nähe der Eintrittsfläche zur Ablösung neigten. Die Wirkung von solchen Ablösungsgebiete, wie in \cref{fig:ablössung_bereich} beispielhaft zu sehen ist, war die Reduktion des Durchflusses innerhalb des VBH und somit eine Verringerung seiner Wirksamkeit. 
+		\begin{figure}
+			\centering
+			\includegraphics[width=0.5\linewidth]{example-image-a}
+			\caption{Ablössungsgebiet innerhalb eines VBH mit ungünstiger Geometrie.}
+			\label{fig:ablössung_bereich}
+		\end{figure}
+		
+		Nach ein paar Iterationen wurde der Einsatz von relativ schmalen Eintrittsflächen sowie eine Ausrichtung, die der Strömungsrichtung direkt aus der Kavität entsprach, als die beste Lösung bestimmt. Den in \cite{palkus2023low} formulierte Anmerkungen bezüglich der Einfluss, den die Lage der Austrittsfläche auf die Wirksamkeit des VBH haben kann, zufolge stellt dieses Merkmal den Hauptunterschied zwischen den ersten zwei ausgelegten Konstruktionen dar. Die VBHs mit Austrittsfläche am Engpass und am Wendepunkt der Leitschaufelreihe sind in \cref{fig:LE2_TH} bzw. \cref{fig:LE2_IP} dargestellt.
+		
+		Letztendlich wurde, als ein Versuch höhere Druckverhältnisse und Massenstromverhältnisse zu erreichen, eine geometrisch unterscheidbare Konstruktion entwickelt, deren Schnittpunkt mit der Lufschaufelreihekavität mittig statt an der Kävitätsendwand lag. Diese dritte Entwicklung ist in \cref{fig:LE2_wCAV} zu sehen.
+		\begin{figure}[htbp]
+			\centering
+			\begin{subfigure}[t]{0.32\textwidth}
+				\centering
+				\includegraphics[width=\linewidth]{graphics/LE2_TH.png}
+				\caption{}
+				\label{fig:LE2_TH}
+			\end{subfigure}
+			\hfill
+			\begin{subfigure}[t]{0.32\textwidth}
+				\centering
+				\includegraphics[width=\linewidth]{graphics/LE2_IP.png}
+				\caption{}
+				\label{fig:LE2_IP}
+			\end{subfigure}
+			\hfill
+			\begin{subfigure}[t]{0.32\textwidth}
+				\centering
+				\includegraphics[width=\linewidth]{graphics/LE2_wCAV.png}
+				\caption{}
+				\label{fig:LE2_wCAV}
+			\end{subfigure}
+			\caption{Die drei untersuchten VBH-Konstruktionen: Austrittsfläche am (a) Engpass (\textit{Throat}) und (b) Wendepunkt (\textit{Inflection Point}) der Leitschaufelreihe und (c) Eintrittsfläche mittig an der Kavität.}
+			\label{fig:LE2_Konst}
+		\end{figure}
+		
+	\section{Netzkonvergenzstudie}
+		Da die Vernetzung des übrigen Teils der Maschine schon in \cite{Bittner2020} sowohl numerisch als auch experimentell validiert war, musste nur die Ordnungsgemäßheit der Vernetzung der hinzugefügten VBHs bestimmt werden. Dazu wurde eine Netzkonvergenzstudie nach den in \cite{herbst2012richtlinie} festgelegten Richtlinien durchgeführt. 
+		
+		Die Methode benötigt die Festlegung eines Konvergenzkriteriums, das zum untersuchten Problem gut passt. Da das Untersuchungsziel der Simulationen in einer möglichen Verbeserung der Gesamtleistung der Maschine besteht, eignet sich eine integrale Größe am besten, um das Konvergenz der einzelne Simulationen zu überwachen. Für diese Arbeit wurde der isentrope Wirkungsgrad als Konvergenzkriterium gewählt. 
+		
+		Die Eingangsgrößen und Ergebnisse der Studie sind in \cref{tab:netzkonvergenzstudie} zusammengefasst. Der resultierende Wert von $GCI_2 / (GCI_1 r_{21}^p) \approx 1$ bestätigt, dass die Lösung netzunabhängig ist. Die mittelverfeinerte Vernetzung konnte dann für die nachfolgenden Simulationen verwendet werden.
+		\begin{table}[htbp]
+			\centering
+			\begin{tabular}{lr}
+				\toprule
+				Variable & Wert \\
+				\midrule
+				$r_{32}$ & 1.3565 \\
+				$r_{21}$ & 1.6143 \\
+				$f_{c, 1}$ & 91.2642 \\
+				$f_{c, 2}$ & 91.2811 \\
+				$f_{c, 3}$ & 91.2826 \\
+				$p$ & -4.6218 \\
+				$f_e$ & 91.2831 \\
+				$F_s$ & 1.25 \\
+				$GCI_1$ & -2.59e-04 \\
+				$GCI_2$ & -2.83e-05 \\
+				$GCI_3$ & -6.93e-06 \\
+				$GCI_2 / (GCI_1 r_{21}^p)$ & 0.9998 \\
+				$EERE_1$ & 2.07e-04 \\
+				$EERE_2$ & 2.27e-05 \\
+				$EERE_3$ & 5.54e-06 \\
+				\midrule
+				$f_{e, p=1}$ & 91.2368 \\
+				$GCI_{1, p=1}$ & 3.76e-04 \\
+				$GCI_{2, p=1}$ & 6.01e-05 \\
+				$GCI_{3, p=1}$ & 8.15e-05 \\
+				$EERE_{1, p=1}$ & 3.01e-04 \\
+				$EERE_{2, p=1}$ & 4.86e-04 \\
+				$EERE_{3, p=1}$ & 5.03e-04 \\
+				\bottomrule
+			\end{tabular}
+			\caption{Eingangsgrößen und Ergebnisse der ausgeführten Netzkonvergenzstudie.}
+			\label{tab:netzkonvergenzstudie}
+		\end{table}
+
+%\section{Theorie}
+%
+%Du beginnst deinen „Hausbau“ im Keller. 
+%Das Grundlagen- bzw. Theoriekapitel bildet das Fundament deiner Arbeit. 
+%Hier hast du die Gelegenheit alle Begrifflichkeiten zu definieren und zentrale Theorien vorzustellen, die für deine weiteren Untersuchungen von Relevanz sind. 
+%Der Keller steht für alles an Hintergrundwissen, das der Leser braucht, um deine späteren Analysen und Ergebnisse zu verstehen. 
+%Achte darauf, den Leser im Theorieteil immer wieder zurück auf deine Forschungsfrage zu lenken, um den roten Faden beim Leser präsent zu halten. (Warum wird ausgerechnet diese Definition zur Beantwortung deiner Forschungsfrage benötigt?)
+%
+%
+%\section{Forschungsstand}
+%
+%Hast du die theoretischen Grundlagen gelegt, beleuchtest du den Status Quo der Forschung auf deinem Themengebiet. 
+%Was haben andere Autoren zu diesem Thema bereits veröffentlicht? 
+%Stelle die Inhalte bisheriger Studien dar und setze sie in den Zusammenhang, indem du sie beispielsweise vergleichst. 
+%Keine Masterarbeit kommt ohne die Auseinandersetzung mit bereits publizierten Ergebnissen aus. 
+%Sie sind die Basis für das, was du in deiner Arbeit herausfinden wirst.
+%
+%
+%Zitate werden wie folgt erstellt \cite{Jetter1997} oder \citep{Jetter1997}

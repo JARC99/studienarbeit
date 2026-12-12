@@ -1,0 +1,333 @@
+\chapter{Hilfestellungen}
+
+\section{Einleitung}
+
+Diese Vorlage entspricht den Richtlinien für schriftliche Arbeiten am TFD. Es wird dabei allerdings kein Anspruch auf Vollständigkeit erhoben. Aus diesem Grund ist bitte unbedingt der \emph{Leitfaden für schriftliche Arbeiten}\footnote{\raggedright \url{https://www.tfd.uni-hannover.de/fileadmin/tfd/Studium/Studien-_und_Abschlussarbeiten/5.4_LeitfadenFuerSchriftlicheArbeitenAmTFD.pdf}} zu beachten!
+Die Vorlage soll zugleich als kurze Einführung für \LaTeX{} in Verbindung mit der Distribution MiK\TeX{} gelten und die Benutzung der Vorlage selbst erläutern. Zu Beginn wird in stark gekürzter Form die Installation der Distribution und eines für Einsteiger geeigneten Editors erläutert. Im Anschluss werden einige hilfreiche Kommandozeilenbefehle und die Anweisung zum Kompilieren dieses Dokuments erläutert.
+Die Verwendung einiger grundlegender \LaTeX-Befehle und dieser Vorlage wird im weiteren Verlauf dieses Dokuments kurz erläutert.
+
+\section{Distribution und Editor}
+
+Vorgefertigte Pakete für \LaTeX{} werden in Form von Distributionen angeboten, die \textit{packages} etc.\ bündeln und deren Aktualität gewährleisten. Die Distribution bildet gewissermaßen die Basis für die Verwendung von \LaTeX. Eine Distribution, z.B. MiK\TeX{} sollte zuerst installiert werden (d.h.\ bevor ein Editor installiert wird).
+
+Erst im zweiten Schritt wir ein Editor installiert. Die Auswahl an geeigneter Software ist groß und es kann im Grunde jeder Texteditor verwendet werden. Allerdings haben spezielle Editoren hilfreiche Funktionen wie Syntax-Hervorhebung, Kompilierung innerhalb des Programms, Projekt-Verwaltung (\textit{Master-Datei}) und vieles mehr. Für Einsteiger geeignet ist z.B. Texmaker, der hier verwendet wird.
+
+\subsection{Installation}
+
+Im ersten Schritt wird die Distribution, hier MiK\TeX\footnote{Auch als portable Version verfügbar}, heruntergeladen\footnote{MiK\TeX{} ist herunterzuladen unter \url{http://miktex.org/download}}. Es gibt vollständige Versionen, bei denen bereits viele Pakete enthalten sind, und Basisversionen, die mit einem eingeschränkten Paketumfang geliefert werden. Standardmäßig lädt die Distribution nicht vorhandene Pakete während des Kompilierens eines Dokuments herunter, sodass zunächst die schlanke Version der Distribution ausreicht.
+
+Ist die Distribution installiert kann ein beliebiger Editor installiert werden. Hier sei der Texmaker\footnote{Texmaker ist herunterzuladen unter \url{http://www.xm1math.net/texmaker/download.html}} empfohlen, der wie die o.g.\ Distribution als portable Version verfügbar ist und dementsprechend vollkommen autark auf beliebigen Rechnern oder Workstations verwendet werden kann.
+
+In der Regel ist der Editor korrekt konfiguriert und kann nach der Installation verwendet werden. Im Falle einer portablen Installation muss der Pfad zu den \textit{Engines} unter \texttt{Optionen} $\rightarrow$ \texttt{Texmaker konfigurieren} angepasst werden, z.b. 
+\begin{alltt}
+"/MiKTeX/miktex/bin/pdflatex.exe" -synctex=1 -interaction=nonstopmode \%.tex"
+\end{alltt}%
+(inklusive der Anführungszeichen) für PDF\LaTeX.
+
+\subsection{Erstellen eines Dokuments}
+
+Ein einfaches Dokument muss mindestens eine bestimmte Struktur einhalten. Diese ist wie folgt:
+\lstset{language=TeX, numbers=left, basicstyle=\footnotesize\ttfamily}
+\begin{lstlisting}
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\begin{document}
+Hier beginnt das Dokument
+\end{document}
+\end{lstlisting}
+Wobei das Kompilieren in diesem Fall durch \LaTeX{} oder PDF\LaTeX{} erfolgen würde. 
+
+Es wird zunächst die Art des Dokuments -- hier \texttt{article} -- definiert. Dies hat bereits Einfluss auf die zur Verfügung stehenden Befehle und das Layout. So gibt es neben \texttt{book}, \texttt{report}, \texttt{article} und weiteren Standardklassen aus solche wie \texttt{beamer} oder \texttt{dinbrief} deren Verwendung völlig andere Zwecke verfolgt.
+
+Im zweiten Schritt wird definiert, wie die TEX-Datei kodiert ist. Dies ist abhängig vom verwendeten Editor bzw.\ dort einzustellen. Für die deutsche Sprache bietet sich die Kodierung im Unicode (UTF-8) an, da dann Umlaute nicht als einzelne Glyphen programmiert werden müssen sondern direkt als solche verbatim geschrieben werden können.
+
+Alle Einträge zwischen \texttt{\textbackslash documentclass\{\}} und \texttt{\textbackslash begin\{document\}} wird als Präambel bezeichnet. Hier werden benutzte Pakete eingebunden die weitere Funktionalität bieten (das Angebot ist unüberschaubar -- Google hilft hier) und Einstellungen vorgenommen. Die Umgebung \texttt{\textbackslash begin\{document\}} $\ldots$ \texttt{\textbackslash end\{document\}} umschließt schlussendlich den eigentlichen Text. Weitere Funktionen, wie Inhalts-, Literatur- und andere Verzeichnisse, Listen von Symbolen, Abbildungen und Tabellen und anderes können automatisch generiert werden. Diese Vorlage demonstriert einiges davon.
+
+\subsection{Kompilieren des Dokuments}
+\label{sec:compiling}
+
+Ist das Dokument erstellt, wird es kompiliert. Das heißt, es wird in mehreren Schritten ein formatiertes Dokument  erstellt, in der Regel ein PDF-Dokument. Dabei werden einige Hilfsdateien erzeugt und in späteren Vorgängen wiederverwendet. Die Kompilierung erfolgt von der Komandozeile aus oder innerhalb des Editors. Diese Vorlage wird mit  PDF\LaTeX kompiliert, um das Dokument zu erstellen. Die notwendigen Schritte bei dem ersten Durchlauf sind:
+\begin{lstlisting}
+pdflatex -interaction=nonstopmode -synctex=1 <filename>.tex
+makeindex <filename>.nlo -s nomencl.ist -o <filename>.nls
+bibtex <filename>											 
+pdflatex -interaction=nonstopmode -synctex=1 <filename>.tex
+pdflatex -interaction=nonstopmode -synctex=1 <filename>.tex
+\end{lstlisting}
+Es wird zunächst eine \glqq erste Lesung\grqq\ durchgeführt, anschließend werden das Symbol- und Literaturverzeichnis erstellt. Diese werden im zweiten Durchlauf von PDF\LaTeX verwertet und in einem letzten Durchlauf werden Querverweise hergestellt.
+
+Später müssen \texttt{makeindex} und \texttt{bibtex} nur noch ausgeführt werden, wenn ein Symbol oder eine Literaturangabe hinzugefügt wird. Ansonsten reicht eine einfache oder bei neuen Querverweisen zweifache Ausführung von \texttt{pdflatex} aus.
+
+\subsection{Nützliche Funktionen der Distribution}
+Einige nützliche Funktionen seien im Folgenden erwähnt:
+\begin{description}
+\item[texhash] Werden eigene Dateien dem texmf-tree hinzugefügt (also der Dateistruktur der Distribution) muss das Verzeichnis neu erstellt werden. Wird beispielsweise eine eigener Bibliographie-Stil (\texttt{*.bst}) erstellt, so kann er entweder im gleichen Verzeichnis wie die TEX-Datei liegen oder der Verzeichnisstruktur hinzugefügt werden. Dazu wird in den MiKTeX-Optionen unter \texttt{Roots} ein neues Root-Verzeichnis erstellt. Dies kann ein beliebiger Ordner sein; er darf nur nicht in einem MiKTeX-Rootverzeichnis liegen. Anschließend wird von der Kommandozeile der Befehl
+\begin{verbatim}
+texhash
+\end{verbatim}
+ausgeführt. Zuvor sollte das Verzeichnis \texttt{/miktex/bin} der PATH-Variablen hinzugefügt worden sein.
+\item[luaotfload-tool] Werden mit Hilfe des \texttt{fontspec}-Pakets die Schriftarten im Dokument verändert (bei Verwendung von Lua\LaTeX) müssen der Befehl
+\begin{verbatim}
+luaotfload-tool --update
+\end{verbatim}
+u.U.\ von der Kommandozeile ausgeführt werden, damit \textsc{OpenType}-Schriftarten anhand ihres Namens gefunden werden können.
+\end{description}
+Bei vielen weiteren Problemen helfen Google \& Co sowie \href{http://www.tex.stackexchange.com}{TeX.SX}. Es sei aber noch besonders darauf hingewiesen, dass die Datei für den \textsc{Bib}\TeX-Stil (hier: \texttt{thesis.bst}) in ein eigenes Root-Verzeichnis (z.B. /bibtex/bst/base) kopiert werden kann. Nach der Ausführung von \texttt{texhash} braucht die BST-Datei nicht mehr in das Arbeitsverzeichnis des Dokuments kopiert zu werden.
+
+\section{Verwendung der Vorlage}
+
+Einige grundlegende Verwendungsmöglichkeiten von \LaTeX im Allgemeinen und dieser Vorlage im Besonderen seien im Folgenden vorgestellt. Dies umfasst beispielsweise die Einbindung von Abbildungen, Tabellen, Gleichungen sowie Zitaten. Auf einige Sondereinstellungen dieser Vorlage wird ebenfalls eingegangen.
+
+\subsection{Pakete \& Einstellungen}
+
+\subsection{Grundfunktionen}
+
+Zunächst sei darauf hingewiesen, wie die Eingaben der TEX-Datei von {\LaTeX} interpretiert werden. Mehrfache Leerzeichen werden im Textmodus ignoriert, sodass keine unregelmäßigen Wortabstände entstehen können. Der Textsatz und Zeilenumbruch werden anhand von Kostenfaktoren bewertet. Wenn eine Zeile nicht an geeigneter Stelle umgebrochen werden kann, wird eine Warnung vor einer \texttt{Overfull \textbackslash hbox}\footnote{Entsprechend gibt es auch Warnungen vor dem Auftreten einer \texttt{Underfull \textbackslash hbox}} ausgegeben.
+
+Um einen Absatz im Dokument einzufügen, muss in der TEX-Datei lediglich eine Leerzeile gelassen werden. Zeilenumbrüche in der TEX-Datei allein werden innerhalb des Texts ignoriert. Allerdings kann ein Zeilenumbruch unerwünscht sein. In einem solchen Fall sollte die Zeile ohne Leerzeichen mit einem \%-Zeichen beendet werden. In TEX-Dateien werden alle Eingaben in einer Zeile die dem \%-Zeichen folgen als Kommentare ignoriert.
+
+\subsection{Minipage}
+
+Sollen Elemente nebeneinander auf einer Seite dargestellt werden ist eine Möglichkeit unter Vielen die Verwendung von mehreren \texttt{\textbackslash begin\{minipage\}[t]\{\textit{<width>}\} $\ldots$ \textbackslash end\{minipage\}} Elementen. Im folgenden Beispiel sind zwei Aufzählungen in dieser Weise nebeneinander angeordnet. Es sei angemerkt, dass Aufzählungen verschachtelt werden können, um weitere logische Ebenen zu erzeugen.
+
+\begin{lstlisting}
+\fbox{%
+\begin{minipage}[t]{0.45\textwidth}
+\begin{itemize}
+\item Erstens
+\item Zweitens
+\begin{itemize}
+	\item Position A
+	\item Position B
+\end{itemize}
+\item Drittens
+\end{itemize}
+\end{minipage}}%
+\hspace{\fill}%
+\fbox{%
+\begin{minipage}[t]{0.45\textwidth}
+\begin{itemize}
+\item Erstens
+\item Zweitens
+\begin{itemize}
+	\item Position A
+	\item Position B
+\end{itemize}
+\item Drittens
+\end{itemize}
+\end{minipage}}
+\end{lstlisting}
+
+\fbox{%
+\begin{minipage}[t]{0.45\textwidth}
+\begin{itemize}
+\item Erstens
+\item Zweitens
+\begin{itemize}
+	\item Position A
+	\item Position B
+\end{itemize}
+\item Drittens
+\end{itemize}
+\end{minipage}}%
+\hspace{\fill}%
+\fbox{%
+\begin{minipage}[t]{0.45\textwidth}
+\begin{itemize}
+\item Erstens
+\item Zweitens
+\begin{itemize}
+	\item Position A
+	\item Position B
+\end{itemize}
+\item Drittens
+\end{itemize}
+\end{minipage}}
+
+\subsection{Abbildungen}
+
+Abbildungen werden in i.d.R. Form von Gleitobjekten (\textit{Floats}) in Dokumente eingefügt. Damit bleibt es \LaTeX überlassen, die Abbildung an der passendsten Stellen einzufügen. Gewisse Präferenzen können aber vorgegeben werden. Ein Beispiel dafür ist \autoref{fig:TipVortice}:
+
+\begin{lstlisting}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{title_image}
+\caption[Kurze Beschriftung für TOC]{Eine ausführliche Bildunterschrift für die Abbildung kann für den Eintrag in das Abbildungsverzeichnis abgekürzt werden.}
+\label{fig:TipVortice}
+\end{figure}
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{title_image}
+\caption[Kurze Beschriftung für TOC]{Eine ausführliche Bildunterschrift für die Abbildung kann für den Eintrag in das Abbildungsverzeichnis abgekürzt werden.}
+\label{fig:TipVortice}
+\end{figure}
+
+In den Einstellungen dieses Dokuments wird mindestens ein Ordner definiert, der die zu verwendenden Abbildungen enthält. Der Befehl \texttt{\textbackslash graphicspath\{\}} aus dem Paket \texttt{graphicx} ermöglicht es, auf die explizite Angabe des Pfades bei jeder Abbildung zu verzichten.
+
+Die \texttt{figure}-Umgebung definiert das Gleitobjekt. Die Präferenzen zur Positionierung werden mit den Zeichen \texttt{h} (here), \texttt{t} (top), \texttt{b} (bottom) und \texttt{p} (page, separate Seite) angegeben und, soweit möglich, in der Reihenfolge der Eingabe umgesetzt. Die Abbildung selbst wird durch den Befehl \texttt{\textbackslash includegraphics[\textit{<width>}]\{\textit{<file>}\}} eingefügt. Die Breite ist dabei relativ zum Text (hier 60\% der Textbreite) definiert.
+
+\subsection{Tabellen}
+
+Tabellen können, wie auch Abbildungen, als Gleitobjekte erzeugt werden. Es gibt aber gleichzeitig auch die Möglichkeit mit einer \texttt{tabular}- oder \texttt{tabbing}-Umgebung starre Tabellen zu erzeugen die an einer definierten Position im Dokument verbleiben.
+
+Gut aussehende Tabellen können leicht erzeugt werden, wobei es sich empfiehlt auf vertikale Linien zu verzichten. Texmaker bietet einen Assistenten um Tabellen zu erzeugen und durch das Drücken von \texttt{Alt} und gleichzeitigem markieren mit der Maus können einzelne Spalten markiert werden.
+
+Eine beispielhafte Tabelle ist im Folgenden dargestellt. Der Code für \autoref{tab:LatexPaketeAuszug} verwendet das Paket \texttt{ctable}, welches intern auch das Paket \texttt{booktabs} einbindet. Der Befehl \texttt{\textbackslash otoprule} ist in der Präambel dieser Vorlage definiert.
+
+\input{tables/tab_latex_pakete_auszug}
+
+\subsection{Gleichungen}
+
+Es gibt viele Möglichkeiten, Gleichungen in \LaTeX einzubinden. So können Gleichungen ohne jede Nummerierung im Satz eingefügt werden, wie z.B.\ die Gleichung $\sum_{k=0}^\infty a_0 q^k = \frac{a_0}{1-q}$. Außerdem können Gleichungen ohne Nummerierung im abgesetzten Mathematikmodus dargestellt werden. Die o.g.\ Gleichung sähe dann folgendermaßen aus: \[\sum_{k=0}^\infty a_0 q^k = \frac{a_0}{1-q}.\] Dabei unterscheidet sich u.U. die Schriftgröße oder einzelne Symbole.
+
+In mathematischen Umgebungen können auch nummerierte Gleichungen dargestellt werden. Auf diese kann, wie in \autoref{sec:crossref} dargestellt, im Text Bezug genommen werden. Eine einzelne Gleichung ist z.B. die Navier-Stokes'sche Gleichung
+\begin{equation}
+\rho \frac{D \vec{u}}{D t} = \rho \vec{k} - \nabla p - \frac{2}{3}\nabla \left(\eta \nabla \cdot \vec{u} \right) + \nabla \cdot \left(2\eta\vec{\vec{E}}\right).
+\label{eq:NavierStokes}
+\end{equation}%
+%\nomenclature[grho]{$\rho$}{Dichte\nomunit{$\mathrm{\nicefrac{kg}{m^3}}$}}%
+\nomenclature[ru]{$u$}{Geschwindigkeit\nomunit{$\mathrm{\nicefrac{m}{s}}$}}%
+\nomenclature[rt]{$t$}{Zeit\nomunit{s}}%
+\nomenclature[rk]{$k$}{Körperkraft\nomunit{$\mathrm{\nicefrac{N}{kg}}$}}%
+%\nomenclature[rp]{$p$}{Druck\nomunit{Pa}}%
+\nomenclature[geta]{$\eta$}{Dynamische Viskosität\nomunit{$\mathrm{Pa\,s}$}}%
+\nomenclature[rE]{$E$}{Deformationsgeschwindigkeitstensor\nomunit{$\mathrm{\nicefrac{m}{s^2}}$}}%
+
+Mit dem Paket \texttt{amsmath} können mehrere Gleichungen ausgerichtet dargestellt werden (oder eine Gleichung mit Zeilenumbruch\footnote{Die Nummerierung kann dann mit \texttt{\textbackslash nonumber} unterdrückt werden}). So können die Gleichungen der Massenerhaltung
+\begin{align}
+\frac{D \rho}{D t} + \rho \frac{\partial u_i}{\partial x_i} &= 0 \label{eq:conti1} \\ 
+\frac{D \rho}{D t} + \rho \nabla \cdot \vec{u} &= 0  \label{eq:conti2}
+\intertext{bzw.}
+\frac{D m}{D t} = \iiint_V \frac{\partial \rho}{\partial t} dV + \iint_S \rho u_i n_i dS &= 0 \label{eq:conti3}
+\end{align}%
+\nomenclature[rx]{$x$}{Ortskoordinate(n)\nomunit{m}}%
+\nomenclature[rm]{$m$}{Masse\nomunit{kg}}%
+\nomenclature[ti]{$i$}{Dimensionsindex des Koordinatensystems}%
+\nomenclature[rV]{$V$}{Volumen\nomunit{$\mathrm{m^3}$}}%
+\nomenclature[rS]{$S$}{Oberfläche\nomunit{$\mathrm{m^2}$}}%
+in verschiedenen Schreibweisen dargestellt werden. Im obigen Beispiel ist die Ausrichtung am Gleichheitszeichen bewusst für einen Fall dargestellt, bei dem \autoref{eq:conti1} und \ref{eq:conti2} stark verschoben werden.
+
+\subsection{Zitate}
+
+Zitate können mit Hilfe des \texttt{natbib}-Pakets in den Satz integiert oder in Klammern benutzt werden. Deutlich wird dieser Unterschied aber vor allem bei Zitierstilen die den Autoren und das Jahr der Veröffentlichung nutzen. Beispiele für beide Möglichkeiten sind im Folgenden dargestellt.
+%
+\begin{quote}
+Einen umfassenden Überblick über die Entstehung von Verlusten mit besonderer Beachtung
+der physikalischen Ursachen gibt \citet{Denton1993}, der drei Prozesse der Entropieerzeugung
+definiert: (1) viskose Reibung, inklusive Mischvorgängen, (2) Wärmeübertragung bei finiten
+Temperaturdifferenzen und (3) Prozesse im Ungleichgewicht wie Stöße oder Expansionswellen.
+Der dominante Prozess der Verlusterzeugung durch die betrachteten Phänomene ist die viskose
+Reibung.
+\end{quote}
+%
+Auch können Mehrfachzitate in einer Klammer verwendet werden:
+%
+\begin{quote}
+Auf der Druckseite strömt Fluid von der Kanalmitte nach und aufgrund der Massenerhaltung
+bildet sich in der Kanalmitte eine umgekehrt gerichtete Strömung, also eine Strömung von der
+Saug- zur Druckseite. Saugseitig schließt sich die Zirkulation, indem Fluid von den Seitenwänden
+aus radial zur Kanalmitte hin strömt.
+Auf diese Weise bilden sich im Schaufelkanal zwei gegenläufig rotierende Wirbel, einer gehäuseund
+einer nabenseitig, die während einer Kanalpassage etwa zwei Umdrehungen vollführen \citep{Langston2001}. Der Kanalwirbel wurde bereits 1955 durch eine theoretische Analyse auf Basis
+der Wirbelfaden-Theorie vorhergesagt \citep{Hawthorne1955a, Hawthorne1955b}.
+\end{quote}
+%
+Außerdem kann auf Literatur mit Präfixen und Seitenangaben verwiesen werden. Ein Beispiel wäre das folgende Zitat des \glqq Dubbel\grqq\ \citep[s.][S.\ R1]{Dubbel2007}.
+
+\subsection{Querverweise}
+\label{sec:crossref}
+
+Die Verwendung von Querverweisen setzt einen Referenzbefehl und eine Referenzmarke voraus. Das heißt, dass die zu referenzierende Stelle zunächst mit einem \texttt{\textbackslash label\{\}} markiert wird. Es ist nicht nötig, aber oftmals hilfreich die Marken nach einem bestimmten Muster zu vergeben. Zum Beispiel besteht ein \texttt{label} in dieser Vorlage jeweils aus einem Präfix, der sich nach dem Typ der Marke richtet und einem Bezeichner. Die Präfixe sind:
+\begin{center}
+\begin{tabular}{cc}
+\textbf{Typ der Marke}	& \textbf{Präfix}	\\ \otoprule
+Kapitel					& \texttt{sec:}		\\
+Abschnitt				& \texttt{sec:}		\\
+Gleichung				& \texttt{eg:}		\\
+Abbildung				& \texttt{fig:}		\\
+Tabelle					& \texttt{tab:}		\\
+$\vdots$				& \texttt{$\vdots$}	\\
+\end{tabular}
+\end{center}
+Die Bezeichner sind beliebig, dürfen aber nur ein mal verwendet werden. Umlaute sollten nicht verwendet werden.
+
+Die Verweise können mit dem Befehl \texttt{\textbackslash ref\{\}} erzeugt werden. Dann muss aber der Typ des Verweises noch eingegeben werden. Ein Verweis auf eine Abbildung sähe dann folgendermaßen aus:
+
+\begin{lstlisting}
+\begin{quote}
+\fbox{%
+Der Blattspitzenwirbel ist in Abb.\ \ref{fig:TipVortice} dargestellt.%
+}
+\end{quote}
+\end{lstlisting}
+
+\begin{quote}
+\fbox{%
+Der Blattspitzenwirbel ist in Abb.\ \ref{fig:TipVortice} dargestellt.%
+}
+\end{quote}
+
+Vereinfacht können Querverweise mit dem Befehl  \texttt{\textbackslash autoref\{\}} bzw.\  \texttt{\textbackslash Autoref\{\}} erstellt werden. Diese werden in der Präambel dieser Vorlage angebasst bzw.\ neu definiert. Damit wird der Typ der Referenz in abgekürzter Form ( \texttt{\textbackslash autoref\{\}}) oder in ausgeschriebener Form für den Satzanfang ( \texttt{\textbackslash Autoref\{\}}) automatisch erstellt. Damit können, wie im folgenden Beispiel dargestellt, alle Typen von Marken referenziert werden.
+
+\begin{lstlisting}
+\begin{quote}
+\fbox{%
+\parbox{0.8\textwidth}{% \parbox stellt den Zeilenumbruch sicher
+Der Blattspitzenwirbel ist in \autoref{fig:TipVortice} dargestellt. \\[1em]
+\Autoref{tab:LatexPakete} listet die verwendeten Pakete, während \autoref{tab:LatexPaketeAuszug} nur einen Auszug enthält. \\[1em]
+Die Navier-Stokes'schen Gleichungen (\autoref{eq:NavierStokes}) basieren auf der Impulserhaltung, während \autoref{eq:conti1} und \ref{eq:conti2} die Massenerhaltung formulieren.%
+}}
+\end{quote}
+\end{lstlisting}
+
+\begin{quote}
+\fbox{%
+\parbox{0.8\textwidth}{% \parbox stellt den Zeilenumbruch sicher
+Der Blattspitzenwirbel ist in \autoref{fig:TipVortice} dargestellt. \\[1em]
+\Autoref{tab:LatexPakete} listet die verwendeten Pakete, während \autoref{tab:LatexPaketeAuszug} nur einen Auszug enthält. \\[1em]
+Die Navier-Stokes'schen Gleichungen (\autoref{eq:NavierStokes}) basieren auf der Impulserhaltung, während \autoref{eq:conti1} und \ref{eq:conti2} die Massenerhaltung formulieren.%
+}}
+\end{quote}
+
+\subsection{Symbolverzeichnis}
+
+Eine Nomenklatur bzw.\ ein Verzeichnis der verwendeten Symbole und Formelzeichen kann durch das \texttt{nomencl}-Paket erzeugt werden. Referenzen zu den entsprechenden Gleichungen oder der Seite auf der der Eintrag zuerst auftaucht können automatisch erzeugt werden. Dazu muss nach der entsprechenden Gleichung mit dem Befehl
+\begin{lstlisting}
+\nomenclature[<Präfix>]{<Symbol>}{<Erläuterung>\nomunit{<Einheit>}}%
+\end{lstlisting}%
+der Eintrag in der Nomenklatur erzeugt werden. Der Präfix dient der alphabetischen Sortierung und Einordnung in Untergruppen: Der erste Buchstabe ist \texttt{r} für lateinische Zeichen, \texttt{g} für griechische, \texttt{t} für tiefgestellte Indices und \texttt{h} für hochgestellte Zeichen. Auf das erste Zeichen folgt die alphabetische Einordnung wie in dem folgenden Beispiel demonstiert:
+\begin{lstlisting}
+\begin{equation}
+\frac{p}{\rho} = R T
+\end{equation}%
+\nomenclature[rp]{$p$}{Druck\nomunit{Pa}}%
+\nomenclature[grho]{$\rho$}{Dichte\nomunit{$\mathrm{\nicefrac{kg}{m^3}}$}}%
+\nomenclature[rR]{$R$}{Spezifische Gaskonstante\nomunit{$\mathrm{\nicefrac{J}{kg\,K}}$}}%
+\nomenclature[rT]{$T$}{Temperatur\nomunit{K}}%
+\end{lstlisting}
+
+\begin{equation}
+\frac{p}{\rho} = R T
+\end{equation}%
+\nomenclature[rp]{$p$}{Druck\nomunit{Pa}}%
+\nomenclature[grho]{$\rho$}{Dichte\nomunit{$\mathrm{\nicefrac{kg}{m^3}}$}}%
+\nomenclature[rR]{$R$}{Spezifische Gaskonstante\nomunit{$\mathrm{\nicefrac{J}{kg\,K}}$}}%
+\nomenclature[rT]{$T$}{Temperatur\nomunit{K}}%
+
+Wenn sich die Gleichung innerhalb eines Absatzes  befindet, ist auf das \%-Zeichen nach \texttt{\textbackslash end\{equation\}} zu achten, damit nach den Nomenklaturdefinitionen nicht ein neuer Absatz begonnen wird (wie in diesem Absatz). Ein Beispiel für eine solche Gleichung ist in \autoref{eq:conti3} zu finden.
+
+\section{Weitere Informationen}
+
+Im Anhang können weitere Kapitel eingefügt werden. Die Nummerierung wird durch den Befehl \texttt{\textbackslash appendix} angepasst.
+
+\subsection{Verwendete Pakete}
+
+Die \LaTeX-Pakete, die in dieser Vorlage Verwendung finden sind in \autoref{tab:LatexPakete} dargestellt und jeweils kurz erläutert. Geneigt gedruckte Pakete werden vom Autor als hilfreich erachtet, finden aber bislang keine Anwendung und sind deshalb auskommentiert. Die Verwendung einer großen Anzahl an Paketen kann immer auch zu \glqq Unverträglichkeiten\grqq\ und damit zu Fehlern führen.
+
+\input{tables/tab_latex_pakete.tex}
+
+\subsection{Nummerierung im Anhang}
+
+Die Nummerierung wird im Anhang (sämtliche Abschnitte, die auf den Befehl \texttt{\text appendix} folgen) verändert. Auch der Anhang wird bei den aktuellen Einstellungen  im Inhaltsverzeichnis aufgeführt.
