@@ -9,7 +9,7 @@ import pandas as pd
 plt.style.use("bmh")
 plt.rcParams["mathtext.fontset"] = "dejavusans"
 
-DEFAULT_RESULTS_DIR = Path.home() / "Desktop" / "Studienarbeit" / "results"
+DEFAULT_RESULTS_DIR = Path("/home/jarc/Desktop/studienarbeit/Results")
 DEFAULT_REF_DIR = DEFAULT_RESULTS_DIR / "Reference_Setup"
 DEFAULT_SEARCH_DIR = DEFAULT_RESULTS_DIR / "VBH_TH"
 DEFAULT_SAVE_DIR = Path(

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.15)  4 DEC 2026 14:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.15)  12 DEC 2026 07:43
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1446,16 +1446,46 @@ ut line 51.
 File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/ma
 thkerncmss.
 )
+
+LaTeX Warning: Citation 'farokhi2014' on page 4 undefined on input line 51.
+
 [4
 
-] [5
+]
 
-] [6
+LaTeX Warning: Citation 'palkus2023low' on page 5 undefined on input line 63.
+
+
+LaTeX Warning: Citation 'camareropueyo2025reducing' on page 5 undefined on inpu
+t line 63.
+
+
+LaTeX Warning: Citation 'camareropueyo2026comparison' on page 5 undefined on in
+put line 63.
+
+
+LaTeX Warning: Citation 'camareropueyo2026robustness' on page 5 undefined on in
+put line 63.
+
+
+LaTeX Warning: Citation 'Bittner2020' on page 5 undefined on input line 63.
+
+
+Overfull \vbox (42.7569pt too high) detected at line 63
+ []
+
+[5
+
+]
+
+LaTeX Warning: Citation 'Bittner2020' on page 6 undefined on input line 71.
+
+[6
 
 ] (./template_Beamer.toc) [7
 
 ]
-<graphics/referenz_setup.png, id=381, 967.615pt x 871.255pt>
+<graphics/referenz_setup.png, id=359, 967.615pt x 871.255pt>
 File: graphics/referenz_setup.png Graphic file (type png)
 <use graphics/referenz_setup.png>
 Package pdftex.def Info: graphics/referenz_setup.png  used on input line 86.
@@ -1463,22 +1493,30 @@ Package pdftex.def Info: graphics/referenz_setup.png  used on input line 86.
  [8
 
  <./graphics/referenz_setup.png>]
+
+LaTeX Warning: Citation 'Bittner2020' on page 9 undefined on input line 111.
+
 [9
 
-] [10
+]
+
+LaTeX Warning: Citation 'palkus2023low' on page 10 undefined on input line 121.
+
+
+[10
 
 ]
-<graphics/LE2_TH.png, id=506, 3517.14pt x 2487.2925pt>
+<graphics/LE2_TH.png, id=480, 3517.14pt x 2487.2925pt>
 File: graphics/LE2_TH.png Graphic file (type png)
 <use graphics/LE2_TH.png>
 Package pdftex.def Info: graphics/LE2_TH.png  used on input line 146.
 (pdftex.def)             Requested size: 112.64737pt x 79.6633pt.
-<graphics/LE2_IP.png, id=507, 3517.14pt x 2487.2925pt>
+<graphics/LE2_IP.png, id=481, 3517.14pt x 2487.2925pt>
 File: graphics/LE2_IP.png Graphic file (type png)
 <use graphics/LE2_IP.png>
 Package pdftex.def Info: graphics/LE2_IP.png  used on input line 146.
 (pdftex.def)             Requested size: 112.64737pt x 79.6633pt.
-<graphics/LE2_wCAV.png, id=508, 2637.855pt x 1865.46938pt>
+<graphics/LE2_wCAV.png, id=482, 2637.855pt x 1865.46938pt>
 File: graphics/LE2_wCAV.png Graphic file (type png)
 <use graphics/LE2_wCAV.png>
 Package pdftex.def Info: graphics/LE2_wCAV.png  used on input line 146.
@@ -1486,37 +1524,45 @@ Package pdftex.def Info: graphics/LE2_wCAV.png  used on input line 146.
  [11
 
  <./graphics/LE2_TH.png> <./graphics/LE2_IP.png> <./graphics/LE2_wCAV.png>]
-<graphics/mesh_convergence.png, id=551, 462.528pt x 346.896pt>
+
+LaTeX Warning: Citation 'herbst2012richtlinie' on page 12 undefined on input li
+ne 160.
+
+<graphics/mesh_convergence.png, id=523, 462.528pt x 346.896pt>
 File: graphics/mesh_convergence.png Graphic file (type png)
 <use graphics/mesh_convergence.png>
 Package pdftex.def Info: graphics/mesh_convergence.png  used on input line 160.
 
 (pdftex.def)             Requested size: 133.72809pt x 100.29555pt.
- [12
+[12
 
  <./graphics/mesh_convergence.png>] [13
 
-] (./template_Beamer.toc)
-[14
+] (./template_Beamer.toc) [14
 
 ]
 \openout4 = `template_Beamer.vrb'.
 
- (./template_Beamer.vrb) [15
+
+(./template_Beamer.vrb) [15
 
 ] (./template_Beamer.toc) [16
 
 ]
-<graphics/VBH_massflow_ratio_VBH_TH.png, id=772, 462.528pt x 346.896pt>
+
+LaTeX Warning: Citation 'palkus2023low' on page 17 undefined on input line 280.
+
+
+<graphics/VBH_massflow_ratio_VBH_TH.png, id=737, 462.528pt x 346.896pt>
 File: graphics/VBH_massflow_ratio_VBH_TH.png Graphic file (type png)
 <use graphics/VBH_massflow_ratio_VBH_TH.png>
 Package pdftex.def Info: graphics/VBH_massflow_ratio_VBH_TH.png  used on input 
 line 280.
 (pdftex.def)             Requested size: 133.72809pt x 100.29555pt.
- [17
+[17
 
  <./graphics/VBH_massflow_ratio_VBH_TH.png>]
-<graphics/LE2_outlet_H2S_LE2_vs_LE2-LE3_vs_LE2-LE4_vs_LE2-LE3-LE4.png, id=813, 
+<graphics/LE2_outlet_H2S_LE2_vs_LE2-LE3_vs_LE2-LE4_vs_LE2-LE3-LE4.png, id=776, 
 462.528pt x 346.896pt>
 File: graphics/LE2_outlet_H2S_LE2_vs_LE2-LE3_vs_LE2-LE4_vs_LE2-LE3-LE4.png Grap
 hic file (type png)
@@ -1527,13 +1573,13 @@ E2-LE3-LE4.png  used on input line 293.
  [18
 
  <./graphics/LE2_outlet_H2S_LE2_vs_LE2-LE3_vs_LE2-LE4_vs_LE2-LE3-LE4.png>]
-<graphics/Ptot_BL050_LE2_LE2-LE3-LE4.png, id=853, 462.528pt x 346.896pt>
+<graphics/Ptot_BL050_LE2_LE2-LE3-LE4.png, id=816, 462.528pt x 346.896pt>
 File: graphics/Ptot_BL050_LE2_LE2-LE3-LE4.png Graphic file (type png)
 <use graphics/Ptot_BL050_LE2_LE2-LE3-LE4.png>
 Package pdftex.def Info: graphics/Ptot_BL050_LE2_LE2-LE3-LE4.png  used on input
  line 310.
 (pdftex.def)             Requested size: 128.37773pt x 96.2833pt.
-<graphics/Ptot_BL080_LE2_LE2-LE3-LE4.png, id=854, 462.528pt x 346.896pt>
+<graphics/Ptot_BL080_LE2_LE2-LE3-LE4.png, id=817, 462.528pt x 346.896pt>
 File: graphics/Ptot_BL080_LE2_LE2-LE3-LE4.png Graphic file (type png)
 <use graphics/Ptot_BL080_LE2_LE2-LE3-LE4.png>
 Package pdftex.def Info: graphics/Ptot_BL080_LE2_LE2-LE3-LE4.png  used on input
@@ -1542,20 +1588,16 @@ Package pdftex.def Info: graphics/Ptot_BL080_LE2_LE2-LE3-LE4.png  used on input
  [19
 
  <./graphics/Ptot_BL050_LE2_LE2-LE3-LE4.png> <./graphics/Ptot_BL080_LE2_LE2-LE3
--LE4.png>] (./template_Beamer.toc) [20
+-LE4.png>]
+(./template_Beamer.toc) [20
+
+] [21
 
 ]
-[21
 
-]
-
-LaTeX Font Warning: Font shape `T1/cmss/m/sc' in size <8> not available
-(Font)              Font shape `T1/cmr/m/sc' tried instead on input line 324.
+LaTeX Warning: Empty bibliography on input line 324.
 
 [22
-
-] [23
-
 
 ]
 \tf@nav=\write7
@@ -1572,18 +1614,27 @@ LaTeX Font Warning: Font shape `T1/cmss/m/sc' in size <8> not available
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `template_Beamer.out' has not changed.
-(rerunfilecheck)             Checksum: 6418087686712C6DE8EFF8D4BBB6E967;1754.
+(rerunfilecheck)             Checksum: 58B5AC7ABE8E1D3A4D44C3530855D1B8;1665.
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                template_Beamer
+(biblatex)                and rerun LaTeX afterwards.
+
 Package logreq Info: Writing requests to 'template_Beamer.run.xml'.
 \openout1 = `template_Beamer.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 41728 strings out of 469388
- 888800 string characters out of 5466080
- 1659862 words of memory out of 5000000
- 69674 multiletter control sequences out of 15000+600000
- 651276 words of font info for 100 fonts, out of 8000000 for 9000
+ 41613 strings out of 469388
+ 885200 string characters out of 5466080
+ 1659616 words of memory out of 5000000
+ 69572 multiletter control sequences out of 15000+600000
+ 649474 words of font info for 97 fonts, out of 8000000 for 9000
  61 hyphenation exceptions out of 8191
  128i,15n,123p,704b,2389s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr
@@ -1593,21 +1644,19 @@ texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive
 dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/share/texlive/texmf-dist/fo
 nts/type1/public/amsfonts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/fonts/ty
 pe1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/amsfonts/cm/cmsy6.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfcc08
-00.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfsi0800.pfb></usr/share/t
-exmf/fonts/type1/public/cm-super/sfss0500.pfb></usr/share/texmf/fonts/type1/pub
-lic/cm-super/sfss0600.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss080
-0.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss0900.pfb></usr/share/te
-xmf/fonts/type1/public/cm-super/sfss1000.pfb></usr/share/texmf/fonts/type1/publ
-ic/cm-super/sfss1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss1440
-.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfsx0800.pfb></usr/share/tex
-mf/fonts/type1/public/cm-super/sfsx0900.pfb></usr/share/texmf/fonts/type1/publi
-c/cm-super/sftt0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1095.
-pfb>
-Output written on template_Beamer.pdf (23 pages, 9193903 bytes).
+blic/amsfonts/cm/cmsy6.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss05
+00.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss0600.pfb></usr/share/t
+exmf/fonts/type1/public/cm-super/sfss0800.pfb></usr/share/texmf/fonts/type1/pub
+lic/cm-super/sfss0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss100
+0.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfss1095.pfb></usr/share/te
+xmf/fonts/type1/public/cm-super/sfss1440.pfb></usr/share/texmf/fonts/type1/publ
+ic/cm-super/sfsx0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfsx0900
+.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfsx1095.pfb></usr/share/tex
+mf/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on template_Beamer.pdf (22 pages, 9140423 bytes).
 PDF statistics:
- 1170 PDF objects out of 1200 (max. 8388607)
- 1068 compressed objects within 11 object streams
- 71 named destinations out of 1000 (max. 500000)
- 184 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1077 PDF objects out of 1200 (max. 8388607)
+ 981 compressed objects within 10 object streams
+ 61 named destinations out of 1000 (max. 500000)
+ 176 words of extra memory for PDF output out of 10000 (max. 10000000)
 
