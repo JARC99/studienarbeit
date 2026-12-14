@@ -1,0 +1,61 @@
+This is BibTeX, Version 0.99d (TeX Live 2025/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: thesis.aux
+The style file: thesis.bst
+Database file #1: sections/literature.bib
+Warning--I'm ignoring Denton1993's extra "number" field
+--line 37 of file sections/literature.bib
+Warning--entry type for "herbst2012richtlinie" isn't style-file defined
+--line 434 of file sections/literature.bib
+Warning--entry type for "Bittner2020" isn't style-file defined
+--line 444 of file sections/literature.bib
+Warning--entry type for "iea_weo2026" isn't style-file defined
+--line 454 of file sections/literature.bib
+Repeated entry---line 466 of file sections/literature.bib
+ : @inproceedings{Denton1993
+ :                          ,
+I'm skipping whatever remains of this entry
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Warning--there's a number but no volume in Denton1993
+You've used 9 entries,
+            3330 wiz_defined-function locations,
+            720 strings with 7356 characters,
+and the built_in function-call counts, 5422 in all, are:
+= -- 405
+> -- 203
+< -- 9
++ -- 79
+- -- 69
+* -- 358
+:= -- 804
+add.period$ -- 25
+call.type$ -- 9
+change.case$ -- 71
+chr.to.int$ -- 11
+cite$ -- 10
+duplicate$ -- 489
+empty$ -- 459
+format.name$ -- 84
+if$ -- 1094
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 103
+newline$ -- 50
+num.names$ -- 36
+pop$ -- 246
+preamble$ -- 1
+purify$ -- 59
+quote$ -- 0
+skip$ -- 174
+stack$ -- 0
+substring$ -- 135
+swap$ -- 199
+text.length$ -- 2
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 78
+warning$ -- 1
+while$ -- 31
+width$ -- 0
+write$ -- 125
+(There was 1 error message)

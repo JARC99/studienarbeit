@@ -1,0 +1,61 @@
+% Font & Language
+\usepackage[utf8]{inputenc}                   % Input encoding (UTF-8), German characters
+\usepackage[T1]{fontenc}                      % T1-type font encoding
+\usepackage{lmodern}                          % Lazn Modern font
+\usepackage[ngerman]{babel}                   % German localization (figure, table, etc.)
+\usepackage{microtype}                        % Improved typography & justification
+\usepackage[intlimits]{amsmath}               % Additional math operators / environments
+\usepackage{amssymb}                          % Additional math symbols (e.g., \iiint)
+\usepackage{siunitx}                          % SI units and number formatting
+
+% Graphics & Plots
+\usepackage{graphicx}                         % Inclusion of graphics
+\usepackage[x11names]{xcolor}                 % Advanced color definitions
+\usepackage{caption}                          % Custom caption layout
+\usepackage{subcaption}                       % Subfigure and subtable environments
+\usepackage{pdfpages}                         % Include external PDFs
+\usepackage{pgfplots}                         % Plots and graphs in LaTeX
+\pgfplotsset{compat=1.18}                     % Modern pgfplots behavior
+
+% Tables
+\usepackage{ctable}                           % Additional table formatting options
+\usepackage{array}                            % Enhanced column formatting
+\usepackage{ragged2e}                         % Improved ragged text alignment
+\usepackage{longtable}                        % Multi-page tables
+
+% Layout & Code
+\usepackage{geometry}                         % Page layout
+\usepackage{fancyhdr}                         % Header / footer layout
+\usepackage{setspace}                         % Line spacing definitions
+\usepackage{alltt}                            % Verbatim environment with commands
+\usepackage{listings}                         % Syntax highlighting
+
+% Bibliography, Nomenclature & Utilities
+\usepackage[sort,round]{natbib}               % Citation commands (e.g., \citep, \citet)
+\usepackage{ifthen}                           % Logical expressions (\ifthenelse)
+\usepackage{xspace}                           % Smart spacing in custom macros
+\usepackage{url}                              % URL typesetting
+\usepackage[refpage,prefix,german]{nomencl}   % Nomenclature
+\usepackage{lipsum}                           % Placeholder text
+
+% Hyperlinks & Cross-References (Load Last)
+\colorlet{linkblue}{blue!70!black}
+\usepackage[
+colorlinks=true,
+linkcolor=linkblue,
+citecolor=linkblue,
+urlcolor=linkblue
+]{hyperref}
+\usepackage{cleveref}
+\usepackage{csquotes}
+
+\AtBeginDocument{%
+	\hypersetup{
+		colorlinks=true,
+		linkcolor=linkblue,
+		citecolor=linkblue,
+		urlcolor=linkblue
+	}%
+}
+
+\usepackage{pifont}           % Checkmarks and crosses (\ding{51}, \ding{55})

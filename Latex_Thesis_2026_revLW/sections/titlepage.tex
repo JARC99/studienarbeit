@@ -1,0 +1,56 @@
+% Title page
+
+\newcommand{\monthword}[1]{\ifcase#1\or Januar\or Februar\or M\"arz\or April\or Mai\or Juni\or Juli\or August\or September\or Oktober\or November\or Dezember\fi}
+\newcommand{\datum}{\monthword{\the\month}~\the\year}
+
+\thispagestyle{empty}
+
+% LOGO
+\begin{flushright}
+\includegraphics[height=8ex]{LUH_logo.png}%
+\hspace{0.5em}%
+\includegraphics[height=8ex]{TFD_logo_de.pdf}%
+\end{flushright}
+
+\vspace*{5mm}
+
+% TYPE & TITLE
+\begin{center}
+\begin{minipage}{0.95\textwidth}
+\begin{center}
+	\textbf{\LARGE \typ} \\[15mm]
+	\begin{spacing}{1.5}
+		\textbf{\Large \titel}\\[15mm]
+	\end{spacing}
+	\large{\datum}
+\end{center}
+\end{minipage}
+\end{center}
+
+% TITEL PICTURE
+\begin{center}
+\includegraphics[width=0.6\textwidth]{graphics/LE2_wCAV.png}
+\end{center}
+
+
+% MATRIKELNUMMER
+\begin{center}
+  \large{\autor} \\
+  Matrikelnummer: \matrikelnummer
+\end{center}
+
+\vspace*{\fill}
+
+% SUPERVISOR
+\begin{tabular}[h]{ll}
+    Betreuer:  	& \betreuer \\
+	       		& Leibniz Universität Hannover \\
+	       		& Institut für Turbomaschinen und Fluid-Dynamik (TFD) \\
+	       		& An der Universität 1 \\
+	       		& 30823 Garbsen \\
+	       		& \\
+    Prüfer:  	& \erstpruefer \\
+	       	   	& \zweitpruefer \\
+\end{tabular}
+
+
