@@ -1,0 +1,1139 @@
+COMMAND FILE:
+  CFX Post Version = 25.2
+END
+
+# ================= LA1 =================
+# --- SPAN 0.50 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA1
+  Value = 0.50
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA1
+  Option = Boundary Intersection
+  Boundary List = LA1_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA1
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA1
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL050_LA1.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.80 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA1
+  Value = 0.80
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA1
+  Option = Boundary Intersection
+  Boundary List = LA1_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA1
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA1
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL080_LA1.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.95 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA1
+  Value = 0.95
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA1
+  Option = Boundary Intersection
+  Boundary List = LA1_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA1
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA1
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL095_LA1.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# ================= LA2 =================
+# --- SPAN 0.50 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA2
+  Value = 0.50
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA2
+  Option = Boundary Intersection
+  Boundary List = LA2_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA2
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA2
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL050_LA2.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.80 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA2
+  Value = 0.80
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA2
+  Option = Boundary Intersection
+  Boundary List = LA2_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA2
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA2
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL080_LA2.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.95 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA2
+  Value = 0.95
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA2
+  Option = Boundary Intersection
+  Boundary List = LA2_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA2
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA2
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL095_LA2.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# ================= LA3 =================
+# --- SPAN 0.50 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA3
+  Value = 0.50
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA3
+  Option = Boundary Intersection
+  Boundary List = LA3_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA3
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA3
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL050_LA3.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.80 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA3
+  Value = 0.80
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA3
+  Option = Boundary Intersection
+  Boundary List = LA3_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA3
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA3
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL080_LA3.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.95 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA3
+  Value = 0.95
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA3
+  Option = Boundary Intersection
+  Boundary List = LA3_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA3
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA3
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL095_LA3.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# ================= LA4 =================
+# --- SPAN 0.50 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA4
+  Value = 0.50
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA4
+  Option = Boundary Intersection
+  Boundary List = LA4_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA4
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA4
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL050_LA4.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.80 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA4
+  Value = 0.80
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA4
+  Option = Boundary Intersection
+  Boundary List = LA4_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA4
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA4
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL080_LA4.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.95 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LA4
+  Value = 0.95
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LA4
+  Option = Boundary Intersection
+  Boundary List = LA4_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLA4
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLA4
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL095_LA4.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# ================= LE1 =================
+# --- SPAN 0.50 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE1
+  Value = 0.50
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE1
+  Option = Boundary Intersection
+  Boundary List = LE1_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE1
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE1
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL050_LE1.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.80 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE1
+  Value = 0.80
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE1
+  Option = Boundary Intersection
+  Boundary List = LE1_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE1
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE1
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL080_LE1.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.95 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE1
+  Value = 0.95
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE1
+  Option = Boundary Intersection
+  Boundary List = LE1_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE1
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE1
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL095_LE1.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# ================= LE2 =================
+# --- SPAN 0.50 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE2
+  Value = 0.50
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE2
+  Option = Boundary Intersection
+  Boundary List = LE2_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE2
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE2
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL050_LE2.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.80 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE2
+  Value = 0.80
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE2
+  Option = Boundary Intersection
+  Boundary List = LE2_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE2
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE2
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL080_LE2.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.95 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE2
+  Value = 0.95
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE2
+  Option = Boundary Intersection
+  Boundary List = LE2_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE2
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE2
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL095_LE2.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# ================= LE3 =================
+# --- SPAN 0.50 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE3
+  Value = 0.50
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE3
+  Option = Boundary Intersection
+  Boundary List = LE3_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE3
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE3
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL050_LE3.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.80 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE3
+  Value = 0.80
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE3
+  Option = Boundary Intersection
+  Boundary List = LE3_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE3
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE3
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL080_LE3.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.95 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE3
+  Value = 0.95
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE3
+  Option = Boundary Intersection
+  Boundary List = LE3_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE3
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE3
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL095_LE3.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# ================= LE4 =================
+# --- SPAN 0.50 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE4
+  Value = 0.50
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE4
+  Option = Boundary Intersection
+  Boundary List = LE4_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE4
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE4
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL050_LE4.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.80 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE4
+  Value = 0.80
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE4
+  Option = Boundary Intersection
+  Boundary List = LE4_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE4
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE4
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL080_LE4.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
+
+# --- SPAN 0.95 ---
+> delete Blade Loading Surface, Blade Loading Line, Blade Loading Chart
+
+INTERNAL ISOSURFACE:Blade Loading Surface
+  Domain List = LE4
+  Value = 0.95
+  Variable = Span Normalized
+END
+INTERNAL POLYLINE:Blade Loading Line
+  Domain List = LE4
+  Option = Boundary Intersection
+  Boundary List = LE4_Blade
+  Location = Blade Loading Surface
+  Line Width = 2
+END
+CHART:Blade Loading Chart
+  Chart Type = XY
+  Chart Title = Blade Loading Chart
+  Chart X Axis Label = Streamwise (0-1)
+  Chart Y Axis Label = CpLE4
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Streamwise (0-1)
+    Chart Y Variable = CpLE4
+    Series Name = Blade Loading Chart Line
+    Location = Blade Loading Line
+    CHART LINE: Chart Line 1
+      Line Name = Blade Loading Chart Line
+      Chart Line Style = None
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+
+>hide /INTERNAL POLYLINE:Blade Loading Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/studienarbeit_10081575_V2_TH_files/user_files/Cp_BL095_LE4.csv
+  Export Chart Name = Blade Loading Chart
+  Overwrite = On
+END
+>export chart
