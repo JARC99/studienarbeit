@@ -1,0 +1,1190 @@
+# Session file started:  2026/12/18 13:52:00
+# CFX-25.2
+
+COMMAND FILE:
+  CFX Post Version = 25.2
+END
+
+# =====================================================================
+# LE2 (Streamwise Location: 5.01 in / 5.99 out)
+# =====================================================================
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 5.01
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Static Entropy
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Static Entropy ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/s_in_H2S_LE2.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 5.99
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Static Entropy
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Static Entropy ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/s_out_H2S_LE2.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 5.01
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Total Temperature
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Total Temperature ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/Ttot_in_H2S_LE2.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 5.99
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Total Temperature
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Total Temperature ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/Ttot_out_H2S_LE2.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 5.01
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Isentropic Expansion Efficiency
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Isentropic Expansion Efficiency ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/eta_is_in_H2S_LE2.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 5.99
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Isentropic Expansion Efficiency
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Isentropic Expansion Efficiency ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/eta_is_out_H2S_LE2.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# =====================================================================
+# LE3 (Streamwise Location: 7.01 in / 7.99 out)
+# =====================================================================
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 7.01
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Static Entropy
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Static Entropy ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/s_in_H2S_LE3.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 7.99
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Static Entropy
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Static Entropy ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/s_out_H2S_LE3.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 7.01
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Total Temperature
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Total Temperature ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/Ttot_in_H2S_LE3.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 7.99
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Total Temperature
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Total Temperature ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/Ttot_out_H2S_LE3.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 7.01
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Isentropic Expansion Efficiency
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Isentropic Expansion Efficiency ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/eta_is_in_H2S_LE3.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 7.99
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Isentropic Expansion Efficiency
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Isentropic Expansion Efficiency ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/eta_is_out_H2S_LE3.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# =====================================================================
+# LE4 (Streamwise Location: 9.01 in / 9.99 out)
+# =====================================================================
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 9.01
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Static Entropy
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Static Entropy ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/s_in_H2S_LE4.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 9.99
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Static Entropy
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Static Entropy ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/s_out_H2S_LE4.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 9.01
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Total Temperature
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Total Temperature ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/Ttot_in_H2S_LE4.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 9.99
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Total Temperature
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Total Temperature ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/Ttot_out_H2S_LE4.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 9.01
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Isentropic Expansion Efficiency
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Isentropic Expansion Efficiency ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/eta_is_in_H2S_LE4.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# CCL from Turbo Chart Macro begins (execute)
+> delete Hub to Shroud Surface, Hub to Shroud Line, Hub to Shroud Chart
+
+INTERNAL TURBO LINE:Hub to Shroud Line
+  Turbo Domain List = /DOMAIN GROUP:All Domains
+  Option = Hub to Shroud
+  Streamwise Location = 9.99
+  Span = 0.5
+  Span Points = 100
+  Streamwise Points = 10
+  Theta Points = 10
+  Point Distribution Method = Equal Distance
+  Include Boundary Points = On
+  Reduction or Max Number = Max Number
+  Reduction Factor = 1.0
+  Maximum Number of Items = 10
+  Turbo Line Mode= Streamwise Location
+  Point Type = AR
+  Point 1 = 0 [m], 0 [m]
+  Point 2 = 1 [m], 0 [m]
+  Position 1 = 0.5
+  Position 2 = 0.5
+  Colour Mode = Variable
+  Colour Variable = Isentropic Expansion Efficiency
+  Circumferential Average Mode = Area
+  Maximum Number of Sampling Points = 20
+  Line Width = 2
+END
+CHART:Hub to Shroud Chart
+  Chart Type = XY
+  Chart Title = Hub to Shroud Chart
+  Chart X Axis Label = (Area Average)
+  Chart Y Axis Label = Span Normalized
+  CHART SERIES: Series 1
+    Chart Line Custom Data Selection = True
+    Chart X Variable = Isentropic Expansion Efficiency ACA on Hub to Shroud Line
+    Chart Y Variable = Span Normalized
+    Series Name = Hub to Shroud Chart Line
+    Location = Hub to Shroud Line
+    CHART LINE: Chart Line 1
+      Line Name = Hub to Shroud Chart Line
+      Chart Line Style = Solid
+      Auto Chart Line Colour = false
+      Auto Chart Symbol Colour = false
+      Chart Line Colour = 0, 0, 1
+      Chart Symbol Colour = 0, 0, 1
+      Chart Symbol Style = Ellipse
+    END
+  END
+END
+TURBO PLOTS: Hub to Shroud Chart State
+  Turbo HS Chart Plot Type = Single Line
+  Turbo HS Chart Display Option = Separate Lines
+  Turbo HS Chart Compare Axis Option = X
+END
+>hide /INTERNAL TURBO LINE:Hub to Shroud Line, view=/VIEW:Turbo Regions View
+
+EXPORT:
+  Export File = C:/Users/PEY-YTF/Desktop/Studienarbeit/\
+studienarbeit_10081575_V2_TH_files/user_files/eta_is_out_H2S_LE4.csv
+  Export Chart Name = Hub to Shroud Chart
+  Overwrite = On
+END
+>export chart
+
+# Session file stopped:  2026/12/18 13:55:00
