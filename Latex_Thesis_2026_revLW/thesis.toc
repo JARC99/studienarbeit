@@ -22,9 +22,9 @@
 \contentsline {subsection}{\numberline {4.3.1}Leitschaufelreihe 2}{18}{subsection.4.3.1}%
 \contentsline {subsection}{\numberline {4.3.2}Leitschufelreihe 3}{21}{subsection.4.3.2}%
 \contentsline {subsection}{\numberline {4.3.3}Leitschufelreihe 4}{22}{subsection.4.3.3}%
-\contentsline {section}{\numberline {4.4}Cummultive Cases}{23}{section.4.4}%
+\contentsline {section}{\numberline {4.4}Ausgewählte Kumulative Fälle}{23}{section.4.4}%
 \contentsline {subsection}{\numberline {4.4.1}Machine Operating Point}{24}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Entropy Analysis}{24}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.2}Spezifische Entropie Analyse}{24}{subsection.4.4.2}%
 \contentsline {subsection}{\numberline {4.4.3}Blade \& Vane Loading}{27}{subsection.4.4.3}%
 \contentsline {chapter}{\numberline {5}Schlussfolgerungen}{30}{chapter.5}%
 \def \@chapapp {\appendixname }
