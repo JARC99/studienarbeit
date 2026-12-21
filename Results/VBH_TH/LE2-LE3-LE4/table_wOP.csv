@@ -47,7 +47,7 @@ totalDeltaEntropy CAV2 VBH LE2,ERROR in cell expression!
 totalDeltaEntropy CAV4 VBH LE3,ERROR in cell expression!
 totalDeltaEntropy CAV6 VBH LE4, 1.249e+00 [kg m^2 s^-3 K^-1]
 total2staticPressureRatio-machine, 3.657e-01
-total2staticPressureRatio-LE2, 1.772e+05 [Pa]
+total2staticPressureRatio-LE2, 0.778
 total2staticPressureRatio-machine-LE3, 7.435e-01
 total2staticPressureRatio-machine-LE4, 7.464e-01
 machine_massflow, 5.836e+00 [kg s^-1]

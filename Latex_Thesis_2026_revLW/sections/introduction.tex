@@ -1,85 +1,79 @@
 \chapter{Einleitung}
 
-	\label{ch:einleitung}
-	\section{Motivation}
-		Trotz des in allen Gegenden des Lebens immer beschleunigenden Fortschritts der Dekarbonisierung, wird die Verwendung von Gasturbinen in der unmittelbaren Zukunft immer noch eine wichtige Rolle spielen.  Das ist der Fall besonders bei wirtschaftlichen Branchen, wo infolge physikalischer Grenzen alternative Lösungen wie die Elektrifizierung schwer zu verwirklichen sind; zwei repräsentative Beispiele sind die elektrische Grundlastversorgung und die Langstreckenluftfahrt.
-		
-		In \cite{iea_weo2026} wird von der International Energy Agency berichtet, dass sogar bei ihrem am optimistischsten Dekarbonisieungsszenario, welches Netto-Null Emissionen im Jahr 2050 annimmt, konventionelle Kraftwerke noch circa \qty{7}{\percent} der globalen installierten Kapazität betragen werden. In dieser selben Prognose beträgt der Anteil der Nachfrage an Flugtreibstoff, der von nachhaltigen Quellen (z.B. synthetische Kraftstoffe, Biokraftstoffe, usw.) bedeckt ist, maximal \qty{65}{\percent} des Gesamtbedarfs. In dieser Hinsicht bleibt die kontinuierliche Verbesserung von Gasturbinenleistung eine Notwendigkeit, um kurz- zbis mittelfristige Emissionsreduktionsziele erreichen zu können.
-		
-		Effizienzgewinne auf der Systemebene können gezielt angestrebt werden, indem man Leistungsverbesserungen an den einzelnen Komponenten der Maschine verwirklicht. Bei axialen Gasturbinen bieten die komplexen Strömungsfelder innerhalb der Verdichter- und Turbinenabschnitte immer noch Möglichkeiten, Verluste zu reduzieren.  Konzentriert man sich auf den Expansionsprozess kann man mehrere Verlustquellen finden. In \cite{farokhi2014} wird die folgende Zerlegung erwähnt:
-		\begin{itemize}
-			\item Profilverluste, die anhand zweidimensionaler Gitterstudien zu bestimmen sind;
-			\item Sekundärverluste, ein Produkt der komplexe Wechselwirkung zwischen nicht zur Arbeit beitragenden Strömungen;
-			\item Gehäuseverluste, inklusive Blattspitzverluste und andere negative Effekte, die von der Präsenz der Gehäusegrenzschicht verursacht werden;
-			\item Verluste wegen Kühlbedarf;
-			\item Wechselwirkungen zwischen Grenzschichten und Stöße in Strömungen mit hohen Machzahlen.
-			\item Instationäre Effekte und der damit verbundene Wirbelabstoßung.
-		\end{itemize}
-		
-		Im echten Leben ist die saubere Aufgliederung von verlustbringenden Mechanismen im Allgemeinen nicht möglich. Die komplexen Strömungsfelder innerhalb einer Maschine beinhalten mehrere oder alle von den vorgenannten Phänomenen, deren Zusammenwirkung zu der Erhöhung der Entropie der Strömung und somit die Verschlechterung der Maschinenleistung führt. Dieser Tatsache ungeachtet kann die Aufteilung von verlustbringenden Mechanismen ein hilfreiches konzeptuelles Rahmenwerk sein, um die Entwicklung Ad-Hoc Lösungen zu unterstützen, die ganzheitliche Verbesserungen ermöglichen.
-		
-		Wie in \cite{palkus2023low} angegeben und im Gegensatz zu anderen schon ausführlich erforschten Pfaden, stellt die Minimierung von Sekundärströmungen in der Nähe von der OAS im Turbinenabschnitt noch eine vielversprechende Effizienzgewinnmöglichkeit dar. In diesem Sinne sind verschiedene Studien zu diesem Thema am Institut für Turbomaschinen und Fluid-Dynamik durchgeführt worden, welche das Ziel hatten, das Verständnis der Effekte und Wechselwirkungen diverser Änderungen in dieser Region zu erhöhen. Zwei bedeutende Ergebnisse solcher Untersuchungen sind die Entwicklung und Umsetzung von \textit{Vane Bleed Holes} für Niederdruckturbinen, die in \cite{palkus2023low} dargelegt wurden und die Konturierung der Gehäusewände, die in \cite{Bittner2020} für eine vierstufige Hochdruckturbine beschrieben wurde. Diese zwei Ansätze bilden die Grundlage von der vorliegenden Arbeit und werden deswegen folgend ausführlicher dargestellt.
-		
-	\section{Vane Bleed Holes}
-		\label{sec:vane_bleed_holes}
-		Als einer der zwei in \cite{palkus2023low} vorgestellten Entwicklungen zur Beherrschung Sekundärströmungen bieten VBHs den möglichen Sekundärströmungen, die aus der vorherigen Rotorkavität ausströmen, einen zusätzliche Strömungsweg, dessen Austritt direkt an die nachfolgende Leitschaufel eine verlustarme Wiedervereinigung mit der Primarströmung ermöglichen soll. \Cref{fig:vbh_digram} zeigt ein konzeptionelles Diagramm eines VBH. Die Funktionsweise des Geräts besteht darin, ungünstige Geschwindigkeitskomponenten des einzufügenden Fluides abzuschwächen. Dadurch ermöglicht eine vernünftige Konstruktion der Kanäle eine Reduktion der durch Mischung generierten Entropie. Darüber hinaus lassen sich laut \cite{palkus2023low} sowohl Strömungsabriss an der Profilvorderkante als auch die Entwicklung von weitere Sekundärströmungen im Leitschaufelkanal durch die Umsetzung von VBHs verringern; ihr Zusammenwirken führt zu einer günstigeren Strömung durch die jeweilige Leitschaufelstufe.
-		\begin{figure}[h!]
-			\centering
-			\includegraphics[width=0.5\linewidth]{graphics/vbh_diagram.png}
-			\caption{Schaubild einer VBH-Konstruktion \cite{palkus2023low}.}
-			\label{fig:vbh_digram}
-		\end{figure}
-		
-		Um verschiedene VBH-Entwicklungen objektiv vergleichen zu können, wurde in \cite{palkus2023low} mittels einer Dimensionsanalyse eine Gruppe von Kennzahlen ermittelt, deren Werte genutzt werden können, um die Wirksamkeit einer bestimmten Konfiguration zu kennzeichnen. Die drei wichtigsten Kennzahlen sind:
-		\begin{itemize}
-			\item Das Massenstromverhältnis zwischen VBH und der entsprechenden Kavität, $\frac{\dot{m}_{VBH}}{\dot{m}_{cav}}$.
-			\item Das Totaldruckverhältnis im VBH, $\pi_{VBH} = \left(\frac{p_{t,out}}{p_{t,in}}\right)_{VBH}$.
-			\item Die tangentialen und radialen Strömungswinkel an der VBH-Austrittsfläche, $\alpha_{VBH,out}$ und $\epsilon_{VBH,out}$.
-		\end{itemize}
-		
-		Darüber hinaus wurde in \cite{palkus2023low} eine Reihe von Sensitivitätsstudien anhand eines vereinfachten Turbinenmodell durchgeführt, um die Effekte von u.a. der Strömungs Mach-Zahl, der Lage der Austrittsfläche, dem Massenstromverhältnis und den tangentialen und radialen Strömungswinkel auf die erreichbare Effizienzgewinne besser zu verstehen. Von den erprobten Variablen haben sich die letzten drei als die einflussreichsten erwiesen und stellen somit die Parameter dar,  auf den man achten muss, wenn man die Umsetzung von VBHs in Betracht zieht. Insgesamt waren die Haupterkenntnisse dieser vereinfachten Sensitivitätsstudien und einer nachfolgenden Simulationsreihe eines komplexeren 1,5-stufigen LPT Setups, dass sich die erzielbare Effiziengewinn durch eine möglichst weitgehende Erhöhung des Massenstromverhältnis steigern lässt (Verhältnisse größer als 1 sind möglich und diesen Ergebnissen zufolge sogar wünschenswert). Gleichzeitig muss die Wiedereinführung der VBH-Strömung so tangential zur Primärstromung wie möglich erfolgen, damit die Entropieproduktion durch Mischung möglichst begrenzt bleibt. Diese beiden Bedingungen können widersprüchlich sein, was die Möglichkeit bietet, dass z.B. die durch ein hohes Massenstromverhältnis gewonnene Effizienzerhöhung durch eine ungünstige Strömungswinkelkonstellation am VBH-Austritt zunichte gemacht wird.
-		
-		Schließlich wurden in \cite{palkus2023low} eine etwa raffinierte VBH Konstruktion zu der ersten zwei Stufen einer detaillierten dreistufigen  LPT-Modell hinzugefügt. Diese Modifikation resultierte in einer Steigerung des isentropisches Wirkungsgrad um $\Delta \eta_{s} = \qty{0.21}{\percent}$ im Vergleich zum Referenzfall. Eine gewisser Unabhängigkeit zwischen den individuellen VBH darf man auch hervorheben, da mindestens laut dieser Ergebnisse, scheinen Wechselwirkungen zwischen Stufen begrenzt zu sein
-		
-		Weitere Untersuchungen zur weiter Aufklärung der Verhalten und die mögliche Konstruktionsverfahren von VBHs sind in jüngster Vergangenheit durchgeführt worden. In \cite{camareropueyo2025reducing} wird die Geometrie eines VBHs innerhalb einer 1.5-stufigen LPT mittels eines genetischen Algorithmus optimiert. Die Ergebnisse zeigen die Erschaffung eines günstigeres Strömungsfeld und eine Effizienzgewinn von $\eta_{s} = \qty{0.86}{\percent}$. Zusätzlich, sowohl die Äquivalenz von RANS und URANS Lösungen als auch die Robusheit der Geräte unter \textit{Off-Design} Bedingungen wurde in \cite{camareropueyo2026comparison} bzw.  \cite{camareropueyo2026robustness} validiert.
-		
-	\section{Wandkontour Optimierung}
-		Wie bei jedem Gebiet, das eine Schnittstelle zwischen verschiedenen Domänen darstellt, 
-		zwischen physikalischen Phänomenen geprägt. Die von diesen Wechselwirkungen resultierenden Druckverteilungen üben einen großen Einfluss auf die Entwicklung viskoser Grenzschichten und haben die Entstehung von vielseitiger Wirbelstrukturen als Folge \cite{Denton1993}.
-		
-		Ähnlich wie bei der Fall der Zerlegung von Verlustarten gibt es unterschiedliche Weisen, in Turbomaschinen auftretende wirbelartige Sekundärströmungsstrukturen aufzuteilen. In \cite{Bittner2020} und demzufolge in der vorliegenden Arbeit wird die Aufteilung nach Kawai [CITAR] übernommen, welche die Sekundärströmungsstrukturen in Kanalwirbel, Hufeisenwirbel, Eckwirbel, Hinterkantenwirbel sowie Radialspaltwirbel unterteilt; wobei die Kanal- und Hufeisenwirbel für diese Arbeit am relevantesten sind. Ein Diagramm der verschiedenen Wirbelarten ist in \cref{fig:wandkontourierung} zu sehen.
-		\begin{figure}[h!]
-			\centering
-			\includegraphics[width=0.7\linewidth]{graphics/wandkontourierung.png}
-			\caption{Sekundärströmungsmodell nach Kawai et al. [CITAR].}
-			\label{fig:wandkontourierung}
-		\end{figure}
-		
-		Unabhängig von der betrachteten Aufteilung lassen sich die negativen Effekte von Sekundärströmungen auf die Maschinenleistung deutlich durch eine Erhöhung der aerodynamische Belastung verstärken. Eine größere Leistungsdichte bzw. eine kompaktere Maschine ist aber eine wünschenswerte Anpassung bei Anwendungen, wo eine niedrige Masse oder Trägheit vorteilhaft ist.
-		
-		Die in \cite{Bittner2020} durchgeführten Untersuchungen versuchen eine optimiert Gestaltung der Strömungskanal im Innere des Maschinengehäuse, um die Entstehung von für die Leistung schädlich wirbelartigen Sekundärströmungen soweit wie möglich zu minimieren. Anfangspunkt der Optimierungsverfahren war eine vierstufige Hochdruckturbine mit einer Dampfstoffturbine-ähnlichen Beschaufelung, die durch die Erhöhung der aerodynamische Belastung einer siebenstufige Turbine entstanden ist. Das verfolgte Ziel war die Rückgewinnung der durch die Erhöhung der Belastung verlorenen Effizienz anhand der Anpassung der inneren Gehäusegeometrie und der damit verbundenen Druckverteilungen, welche ein günstiges Strömungsverhalten entlang der Maschine ermoglichen sollten.
-		
-		Vor jegliche Art von Optimierung wurde die Gültigkeit des numerischen Setups mittels experimenteller Versuche am konfigurierbaren Prüfstand am TFD. Darunter enthalten war eine Reihe von Sensitivitätstudien, die dem nachfolgenden Optimierungsprozess als Orientierung dienen sollten. Auf die gleiche Weise wurden die numerischen Ergebnisse der erhaltenen optimierten Geometrie auch experimentell validiert, was zukünftigen Studien wie der vorliegenden Arbeit eine solide Grundlage bietet, um weiter Untersuchungen durchführen zu können.
-		
-		Die Konturierung der Seitenwände hat die Rückgewinnung von circa zwei Dritteln des verlorenen Wirkungsgrads ermöglicht. Die Effekte der Optimierung können auch erfasst werden, indem man berücksichtigt, dass die Wirbelstärke entlang der Rotorblätter \qty{45}{\percent} niedriger im Vergleich zu dem Referenzfall ist.  
-		
-		\section{Ziele}
-		Den zwei vorgestellten Strategien zur Verlustminimierung zufolge ist das Ziel dieser Arbeit die Erforschung der gleichzeitigen Umsetzung beider Ansätze in einer mehrstufigen Maschine. Von besonderem Interesse sind die möglichen durch synergetische Wirkungen entstandenen Effekte sowie jegliche positiven oder negativen Wechselwirkungen zwischen stufenspezifischen Geräten. Darüber hinaus ist der Einsatz von VBHs bisher noch nie in einer Hochdruckturbine erprobt; dementsprechend wird die Erweiterung des Verständnis ihres Betriebsverhalten unter diesen neuartigen Bedingungen auch ebenfalls angestrebt.
-		
-		Die Hypothese für diese Arbeit lautet:
-		\begin{quote}
-			\textit{\enquote{Der isentrope Wirkungsgraddes mit optimierten Wandkonturierung Referenz-Setups kann durch den zusätzlichen Einsatz von VBHs in allen seinen Stufen verbessert werden. Das Verhalten der VBHs ist zwischen Stufen weitgehend unabhängig und die früher gemachten Erkenntnisse bezüglich der erfolgreiche Umsetzung von VBHs bei Niederdruckturbinen können direkt auf Hochdruckturbinen direkt übertragen werden.}}
-		\end{quote}
-		
-	\section{Gliederung der Arbeit}
-		Die folgenden Kapitel dieses Berichtes dokumentieren die Arbeit die hinter den Untersuchungen, die ausgeführt wurden, um die Gültigkeit der Hypothese zu überprüfen. Von Kapitel 2 ausgehend wird erstmals das verwendete numerische Setup beschrieben: das Referenzmodell und seine Eigenschaften werden neben den entworfenen VBH-Konstruktionen vorgestellt und die Validierung einer netztunabhängige Lösung wird auch besprochen. Kapitel 3 beschreibt und begründet sowohl den festgestellte Simulationsplan als auch die verwendeten Auswertungsmethoden bei der Nachbearbeitung der Ergebnisse. Die Ergebnisse werden in Kapitel 4 präsentiert und besprochen. Schließlich sind in Kapitel 5 die Schlussfolgerungen und mögliche zukünftige Aufgaben zur Erweiterung des Verständnisses dieses Thema zu dargelegt. 
-		
-	%\begin{itemize}
-	% \item Ausgangssituation \& Themendarstellung:	Mit einem spannenden ‚Köder‘ führst du ins Thema ein. Du gibst erste Informationen zum Thema und Forschungsgegenstand und erläuterst den bisherigen Forschungsstand.
-	% \item Relevanz des Themas \& Motivation:	Du begründest die Relevanz deines Themas (wissenschaftlich) und ordnest es in den Rahmen deines Fachgebietes ein. Zusätzlich wird oft verlangt, dass du deine persönliche Motivation offenlegst.
-	% \item Problembeschreibung und thematische Abgrenzung:	Durch eine spezifische Forschungsfrage (oder Hypothese) stellst du dein explizites Forschungsinteresse dar. Wenn nötig, erklärst du Fachbegriffe.
-	% \item Zielsetzung:	Aus deiner Einleitung sollte klar hervorgehen, was das Ziel deiner Arbeit ist und welches Ergebnis du dir bei Beendigung der Arbeit erhoffst.
-	% \item Methode:	Du erklärst die Vorgehensweise und begründest die Wahl der Methode.
-	%\item Aufbau der Arbeit:	Schlussendlich gibst du dem Lesenden einen Gesamtüberblick über deine Arbeit, indem du den Aufbau erläuterst, den roten Faden erkennen lässt und darstellst, wie die Forschungsfrage beantwortet wird.
-	%
-	%\end{itemize}
+\label{ch:einleitung}
+\section{Motivation}
+Trotz des in allen Gegenden des Lebens immer beschleunigenden Fortschritts der Dekarbonisierung wird die Verwendung von Gasturbinen in der unmittelbaren Zukunft immer noch eine wichtige Rolle spielen. Das ist der Fall besonders bei wirtschaftlichen Branchen, wo infolge physikalischer Grenzen alternative Lösungen wie die Elektrifizierung schwer zu verwirklichen sind; zwei repräsentative Beispiele sind die elektrische Grundlastversorgung und die Langstreckenluftfahrt.
+
+In \cite{iea_weo2026} wird von der IEA berichtet, dass sogar bei ihrem am optimistischsten Dekarbonisierungsszenario, welches Netto-Null-Emissionen im Jahr 2050 annimmt, konventionelle Kraftwerke noch circa \qty{7}{\percent} der globalen installierten Kapazität betragen werden. In dieser selben Prognose beträgt der Anteil der Nachfrage an Flugtreibstoff, der von nachhaltigen Quellen (z.B. synthetische Kraftstoffe, Biokraftstoffe, usw.) bedeckt ist, maximal \qty{65}{\percent} des Gesamtbedarfs. In dieser Hinsicht bleibt die kontinuierliche Verbesserung von Gasturbinenleistung eine Notwendigkeit, um kurz- bis mittelfristige Emissionsreduktionsziele erreichen zu können.
+
+
+%		\section{Verlustquellen in Gasturbinen}
+Effizienzgewinne auf der Systemebene können gezielt angestrebt werden, indem man Leistungsverbesserungen an den einzelnen Komponenten der Maschine verwirklicht. Bei axialen Gasturbinen bieten die komplexen Strömungsfelder innerhalb der Verdichter- und Turbinenabschnitte immer noch Möglichkeiten, Verluste zu reduzieren. Konzentriert man sich auf den Expansionsprozess, kann man zahlreiche Verlustquellen finden. \cite{Denton1993} deutet an die traditionelle Aufteilung in Profil-, Sekundär- und Blattspitzverluste. In \cite{farokhi2014} wird die folgende ausführlichere Zerlegung erwähnt:
+\begin{itemize}
+	\item Profilverluste, die anhand zweidimensionaler Gitterstudien bestimmt werden können;
+	\item Sekundärverluste, die ein Produkt der komplexen Wechselwirkung zwischen nicht zur Arbeit beitragenden Strömungen sind;
+	\item Gehäuseverluste, inklusive Blattspitzverluste und andere negative Effekte, die von der Präsenz der Gehäusegrenzschicht verursacht werden;
+	\item Verluste wegen Kühlbedarf;
+	\item Wechselwirkungen zwischen Grenzschichten und Verdichtungsstöße in Strömungen mit hohen Machzahlen.
+	\item Instationäre Effekte und der damit verbundene Wirbelabstoßung an verschiedenen Teilen der Maschine.
+\end{itemize}
+
+Wie bei \cite{Denton1993} ausführlich erklärt, ist im echten Leben die saubere Aufgliederung von verlustbringenden Mechanismen im Allgemeinen nicht möglich. Die komplexen Strömungsfelder innerhalb einer Maschine beinhalten mehrere oder alle der vorgenannten Phänomene, deren Zusammenwirkung zu der Erhöhung der Entropie der Strömung und somit zu einer Verschlechterung der Maschinenleistung führt. Dieser Tatsache ungeachtet kann die Aufteilung von verlustbringenden Mechanismen ein hilfreiches konzeptuelles Rahmenwerk sein, um die Entwicklung Ad-hoc-Lösungen zu unterstützen, die ganzheitliche Verbesserungen ermöglichen.
+
+Wie in \cite{palkus2023low} angegeben und im Gegensatz zu anderen schon ausführlich erforschten Pfaden, stellt die Minimierung von Sekundärströmungen in der Nähe der OAS im Turbinenabschnitt noch eine vielversprechende Effizienzgewinnmöglichkeit dar. In diesem Sinne sind verschiedene Studien zu diesem Thema am Institut für Turbomaschinen und Fluid-Dynamik durchgeführt worden, welche das Ziel hatten, das Verständnis der Effekte und Wechselwirkungen diverser Änderungen in dieser Region zu erhöhen. Zwei bedeutende Ergebnisse solcher Untersuchungen sind die Entwicklung und Umsetzung von \textit{Vane Bleed Holes} für Niederdruckturbinen, die in \cite{palkus2023low} dargelegt wurden, und die Konturierung der Gehäusewände, die in \cite{Bittner2020} für eine vierstufige Hochdruckturbine beschrieben wurde. Diese zwei Ansätze bilden die Grundlage der vorliegenden Arbeit und werden deswegen folgend ausführlicher dargestellt.
+
+\section{Vane Bleed Holes}
+\label{sec:vane_bleed_holes}
+Als einer der zwei in \cite{palkus2023low} vorgestellten Entwicklungen zur Beherrschung von Sekundärströmungen bieten VBHs den möglichen Sekundärströmungen, die aus der vorherigen Rotorkavität ausströmen, einen zusätzlichen Strömungsweg, dessen Austritt direkt an die nachfolgende Leitschaufel eine verlustarme Wiedervereinigung mit der Primärströmung ermöglichen soll. \Cref{fig:vbh_digram} zeigt ein konzeptionelles Diagramm eines VBH. Die Funktionsweise des Geräts besteht darin, ungünstige Geschwindigkeitskomponenten des einzufügenden Fluides abzuschwächen. Dadurch ermöglicht eine vernünftige Konstruktion der Kanäle eine Reduktion der durch Mischung generierten Entropie. Darüber hinaus lassen sich laut \cite{palkus2023low} sowohl Strömungsabriss an der Profilvorderkante als auch die Entwicklung von weiter Sekundärströmungen im Leitschaufelkanal durch die Umsetzung von VBHs verringern; deren Zusammenwirken zu einer günstigeren Strömung durch die jeweilige Leitschaufelstufe führt.
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.5\linewidth]{graphics/vbh_diagram.png}
+	\caption{Schaubild einer VBH-Konstruktion. Entnommen von \cite{palkus2023low}.}
+	\label{fig:vbh_digram}
+\end{figure}
+
+Um verschiedene VBH-Entwicklungen objektiv vergleichen zu können, wurde in \cite{palkus2023low} mittels einer Dimensionsanalyse eine Gruppe von Kennzahlen ermittelt, deren Werte genutzt werden können, um die Wirksamkeit einer bestimmten Konfiguration zu kennzeichnen. Die drei wichtigsten Kennzahlen sind:
+\begin{itemize}
+	\item Das Massenstromverhältnis zwischen VBH und der entsprechenden Kavität, $\frac{\dot{m}_{VBH}}{\dot{m}_{cav}}$.
+	\item Das Totaldruckverhältnis im VBH, $\pi_{t,VBH} = \left(\frac{p_{t,out}}{p_{t,in}}\right)_{VBH}$.
+	\item Die tangentialen und radialen Strömungswinkel an der VBH-Austrittsfläche, $\alpha_{VBH,out}$ und $\epsilon_{VBH,out}$.
+\end{itemize}
+
+Darüber hinaus wurde in \cite{palkus2023low} eine Reihe von Sensitivitätsstudien anhand eines vereinfachten Turbinenmodell durchgeführt, um die Effekte von u.a. der Strömungsmachzahl, der Lage der Austrittsfläche, dem Massenstromverhältnis und den tangentialen und radialen Strömungswinkel auf die erreichbare Effizienzgewinne besser zu verstehen. Von den erprobten Variablen haben sich die letzten drei als die einflussreichsten erwiesen und stellen somit die Parameter dar, auf die man achten muss, wenn man die Umsetzung von VBHs in Betracht zieht. Insgesamt waren die Haupterkenntnisse dieser vereinfachten Sensitivitätsstudien und einer nachfolgenden Simulationsreihe eines komplexeren 1,5-stufigen LPT-Setups, dass sich der erzielbare Effizienzgewinn durch eine möglichst weitgehende Erhöhung des Massenstromverhältnisses steigern lässt (Verhältnisse größer als 1 sind möglich und diesen Ergebnissen zufolge sogar wünschenswert). Gleichzeitig muss die Wiedereinführung der VBH-Strömung so tangential zur Primärströmung wie möglich erfolgen, damit die Entropieproduktion durch Mischung möglichst begrenzt bleibt. Diese beiden Bedingungen können widersprüchlich sein, was die Möglichkeit bietet, dass z.B. die durch ein hohes Massenstromverhältnis gewonnene Effizienzerhöhung durch eine ungünstige Strömungswinkelkonstellation am VBH-Austritt zunichte gemacht wird.
+
+Schließlich wurde in \cite{palkus2023low} eine etwas raffiniertere VBH-Konstruktion zu den ersten zwei Stufen einer detaillierten dreistufigen LPT-Modell hinzugefügt. Diese Modifikation resultierte in einer Steigerung des isentropischen Wirkungsgrads um $\Delta \eta_{s} = \qty{0.21}{\percent}$ im Vergleich zum Referenzfall. Eine gewisse Unabhängigkeit zwischen den individuellen VBH darf man auch hervorheben, da zumindest diesen Ergebnissen zufolge Wechselwirkungen zwischen Stufen begrenzt zu sein scheinen.
+
+Weitere Untersuchungen zur weiteren Aufklärung des Verhaltens und möglicher Konstruktionsverfahren von VBHs sind in jüngster Vergangenheit durchgeführt worden. In \cite{camareropueyo2025reducing} wird die Geometrie eines VBHs innerhalb einer 1.5-stufigen LPT mittels eines genetischen Algorithmus optimiert. Die Ergebnisse zeigen die Erschaffung eines günstigeres Strömungsfeld und einen Effizienzgewinn von $\eta_{s} = \qty{0.86}{\percent}$. Zusätzlich, sowohl die Äquivalenz von RANS und URANS Lösungen als auch die Robustheit der Geräte unter \textit{Off-Design} Bedingungen wurde in \cite{camareropueyo2026comparison} bzw. \cite{camareropueyo2026robustness} validiert.
+
+\section{Wandkontour Optimierung}
+Wie bei jedem Gebiet, das eine Schnittstelle zwischen verschiedenen Domänen darstellt, 
+ist die Strömung in der Nähe der Maschinengehäuse stark von komplexen physikalischen Phänomenen geprägt. Die von diesen Wechselwirkungen resultierenden Druckverteilungen üben einen großen Einfluss auf die Entwicklung viskoser Grenzschichten und haben die Entstehung von vielseitige Wirbelstrukturen als Folge, die eine starke Wirkung auf die Betriebsgüte der Stufe haben können.
+
+Ähnlich wie im Fall der Zerlegung von Verlustarten gibt es unterschiedliche Weisen, in Turbomaschinen auftretende wirbelartige Sekundärströmungsstrukturen aufzuteilen. In \cite{Bittner2020} und demzufolge in der vorliegenden Arbeit wird die Aufteilung nach \cite{Kawai1989SecondaryFlow} übernommen, welche die Sekundärströmungsstrukturen in Kanalwirbel, Hufeisenwirbel, Eckwirbel, Hinterkantenwirbel sowie Radialspaltwirbel unterteilt; wobei die Kanal- und Hufeisenwirbel für diese Arbeit am relevantesten sind. Ein Diagramm der verschiedenen Wirbelarten ist in \cref{fig:wandkontourierung} zu sehen.
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.7\linewidth]{graphics/wandkontourierung.png}
+	\caption{Auftretende Sekundärströmungsstrukturen nach \cite{Kawai1989SecondaryFlow}. Entnommen von \cite{Restemeier2012Einfluss}.}
+	\label{fig:wandkontourierung}
+\end{figure}
+
+Unabhängig von der betrachteten Aufteilung lassen sich die negativen Effekte von Sekundärströmungen auf die Maschinenleistung deutlich durch eine Erhöhung der aerodynamischen Belastung verstärken. Eine größere Leistungsdichte bzw. eine kompaktere Maschine ist aber eine wünschenswerte Anpassung bei Anwendungen, wo eine niedrige Masse oder Trägheit vorteilhaft ist.
+
+Die in \cite{Bittner2020} durchgeführten Untersuchungen versuchen eine optimierte Gestaltung des Strömungskanals im Inneren des Maschinengehäuses, um die Entstehung von für die Leistung schädlich wirbelartigen Sekundärströmungen soweit wie möglich zu minimieren. Anfangspunkt der Optimierungsverfahren war eine vierstufige Hochdruckturbine mit einer Dampfstoffturbine-ähnlichen Beschaufelung, die durch die Erhöhung der aerodynamischen Belastung einer siebenstufigen Turbine entstanden ist. Das verfolgte Ziel war die Rückgewinnung der durch die Erhöhung der Belastung verlorenen Effizienz anhand der Anpassung der inneren Gehäusegeometrie und der damit verbundenen Druckverteilungen, welche ein günstiges Strömungsverhalten entlang der Maschine ermöglichen sollte.
+
+Vor jeglicher Art von Optimierung wurde die Gültigkeit des numerischen Setups mittels experimenteller Versuche am konfigurierbaren Prüfstand am TFD. Darunter enthalten war eine Reihe von Sensitivitätsstudien, die dem nachfolgenden Optimierungsprozess als Orientierung dienen sollten. Auf die gleiche Weise wurden die numerischen Ergebnisse der erhaltenen optimierten Geometrie auch experimentell validiert, was zukünftigen Studien wie der vorliegenden Arbeit eine solide Grundlage bietet, um weitere Untersuchungen durchführen zu können.
+
+Die Konturierung der Seitenwände hat die Rückgewinnung von circa zwei Dritteln des verlorenen Wirkungsgrads ermöglicht. Die Effekte der Optimierung können auch erfasst werden, indem man berücksichtigt, dass die Wirbelstärke entlang der Rotorblätter \qty{45}{\percent} niedriger als im Referenzfall ist.  
+
+%		\clipsum[1-8]
+
+\section{Ziele}
+Den zwei vorgestellten Strategien zur Verlustminimierung zufolge ist das Ziel dieser Arbeit die Erforschung der gleichzeitigen Umsetzung beider Ansätze in einer mehrstufigen Maschine. Von besonderem Interesse sind die möglichen durch synergetische Wirkungen entstandenen Effekte sowie jegliche positiven oder negativen Wechselwirkungen zwischen stufenspezifischen Geräten. Darüber hinaus ist der Einsatz von VBHs bisher noch nie in einer Hochdruckturbine erprobt; dementsprechend wird die Erweiterung des Verständnis ihres Betriebsverhaltens unter diesen neuartigen Bedingungen ebenfalls angestrebt.
+
+Die Hypothese für diese Arbeit lautet:
+\begin{quote}
+	\textit{\enquote{Der isentrope Wirkungsgrads des Referenz-Setups mit optimierter Wandkonturierung kann durch den zusätzlichen Einsatz von VBHs in allen seinen Stufen verbessert werden. Das Verhalten der VBHs ist zwischen Stufen weitgehend unabhängig und die früher gemachten Erkenntnisse bezüglich der erfolgreichen Umsetzung von VBHs bei Niederdruckturbinen können direkt auf Hochdruckturbinen übertragen werden.}}
+\end{quote}
+
+\section{Gliederung der Arbeit}
+Die folgenden Kapitel dieses Berichtes dokumentieren die Arbeit, die hinter den Untersuchungen, die ausgeführt wurden, um die Gültigkeit der Hypothese zu überprüfen. Von Kapitel 2 ausgehend wird erstmals das verwendete numerische Setup beschrieben: das Referenzmodell und seine Eigenschaften werden neben den entworfenen VBH-Konstruktionen vorgestellt und die Validierung einer netzunabhängige Lösung wird auch besprochen. Kapitel 3 beschreibt und begründet sowohl den festgelegten Simulationsplan als auch die verwendeten Auswertungsmethoden bei der Nachbearbeitung der Ergebnisse. Die Ergebnisse werden in Kapitel 4 präsentiert und besprochen. Schließlich werden in Kapitel 5 die Schlussfolgerungen und mögliche zukünftige Aufgaben zur Erweiterung des Verständnisses dieses Themas dargelegt.

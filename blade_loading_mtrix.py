@@ -37,11 +37,12 @@ plt.rcParams.update(
 )
 
 DEFAULT_RESULTS_DIR = Path("/home/jarc/Desktop/studienarbeit/Results")
-DEFAULT_VBH_CASES = ("VBH_IP", "VBH_TH", "VBH_wCAV")
+DEFAULT_VBH_CASES = ("VBH_IP", "VBH_TH", "VBH_wCAV", "VBH_G")
 DISPLAY_NAMES: dict[str, str] = {
     "VBH_IP": "VBH IP",
-    "VBH_TH": "VBH TH",
+    "VBH_TH": "VBH k",
     "VBH_wCAV": "VBH mCAV",
+    "VBH_G": "VBH G",
 }
 REF_LABEL = "Referenz"
 
@@ -50,7 +51,7 @@ DEFAULT_SAVE_DIR = (
         r"C:\Users\PEY-YTF\Desktop\Studienarbeit\studienarbeit\halbzeit_besprechung\graphics"
     )
     if os.name == "nt"
-    else Path("/home/jarc/Desktop/studienarbeit/Latex_Thesis_2026_revLW./graphics")
+    else Path("/home/jarc/Desktop/studienarbeit/Latex_Thesis_2026_revLW/graphics")
 )
 
 LEGEND_ORDER = (
@@ -105,6 +106,80 @@ def format_vbh_display_name(vbh_key: str) -> str:
     if vbh_key in DISPLAY_NAMES:
         return DISPLAY_NAMES[vbh_key]
     return re.sub(r"\bwCAV\b", "mCAV", vbh_key.replace("_", " "), flags=re.IGNORECASE)
+
+
+def _normalize_vbh_token(raw: str) -> str:
+    """Normalize user-entered VBH design token to canonical folder key where possible."""
+    cleaned = raw.strip()
+    if not cleaned:
+        return ""
+    lowered = cleaned.lower().replace("-", "_").replace(" ", "_")
+    alias_map = {
+        "vbh_ip": "VBH_IP",
+        "vbhip": "VBH_IP",
+        "ip": "VBH_IP",
+        "vbh_th": "VBH_TH",
+        "vbhth": "VBH_TH",
+        "vbh_k": "VBH_TH",
+        "vbhk": "VBH_TH",
+        "th": "VBH_TH",
+        "k": "VBH_TH",
+        "vbh_wcav": "VBH_wCAV",
+        "vbh_mcav": "VBH_wCAV",
+        "vbhwcav": "VBH_wCAV",
+        "vbhmcav": "VBH_wCAV",
+        "wcav": "VBH_wCAV",
+        "mcav": "VBH_wCAV",
+        "vbh_g": "VBH_G",
+        "vbhg": "VBH_G",
+        "g": "VBH_G",
+    }
+    return alias_map.get(lowered, cleaned)
+
+
+def prompt_vbh_selection(
+    parent: tk.Misc,
+    available_cases: list[tuple[str, Path]],
+) -> list[tuple[str, Path]] | None:
+    """Prompt user to pick which VBH designs to plot (comma-separated or 'all')."""
+    if not available_cases:
+        return None
+
+    available_keys = [name for name, _ in available_cases]
+    default_input = ", ".join(available_keys)
+    options_lines = "\n".join(
+        f"  - {name} ({format_vbh_display_name(name)})" for name, _ in available_cases
+    )
+
+    response = simpledialog.askstring(
+        "Select VBH Designs",
+        f"Enter VBH designs to plot (comma-separated, or 'all'):\n"
+        f"Available:\n{options_lines}",
+        initialvalue=default_input,
+        parent=parent,
+    )
+    if response is None:
+        return None
+
+    text = response.strip()
+    if not text or text.lower() in {"all", "*"}:
+        return available_cases
+
+    requested_tokens = [
+        _normalize_vbh_token(tok) for tok in re.split(r"[,\s;]+", text) if tok.strip()
+    ]
+    selected_set = set(requested_tokens)
+    filtered = [(name, path) for name, path in available_cases if name in selected_set]
+
+    for tok in requested_tokens:
+        if tok not in available_keys:
+            print(f"[Warning] Requested VBH design '{tok}' not found in available folders.")
+
+    if not filtered:
+        print("[Warning] No matching VBH designs selected; plotting all available designs.")
+        return available_cases
+
+    return filtered
 
 
 def load_cfx_csv(filepath: Path) -> pd.DataFrame:
@@ -261,7 +336,7 @@ def load_bl_series(
 def resolve_results_and_stage_tag(
     results_dir: Path = DEFAULT_RESULTS_DIR,
 ) -> tuple[Path, Path | None, list[tuple[str, Path]], str] | None:
-    """Locate Results, Reference_Setup, the 3 VBH folders, and prompt for LE/LA stage."""
+    """Locate Results, Reference_Setup, selected VBH folders, and prompt for LE/LA stage."""
     root = tk.Tk()
     root.withdraw()
     root.attributes("-topmost", True)
@@ -280,32 +355,32 @@ def resolve_results_and_stage_tag(
     ref_dir = active_results / "Reference_Setup"
     ref_existing = ref_dir if ref_dir.exists() else None
 
-    vbh_cases: list[tuple[str, Path]] = []
+    available_cases: list[tuple[str, Path]] = []
     for name in DEFAULT_VBH_CASES:
         p = active_results / name
         if p.is_dir():
-            vbh_cases.append((name, p))
+            available_cases.append((name, p))
 
-    if len(vbh_cases) < 3:
-        for p in sorted(active_results.iterdir()):
-            if (
-                p.is_dir()
-                and p.name != "Reference_Setup"
-                and (p.name, p) not in vbh_cases
-            ):
-                vbh_cases.append((p.name, p))
-            if len(vbh_cases) == 3:
-                break
+    for p in sorted(active_results.iterdir()):
+        if (
+            p.is_dir()
+            and p.name != "Reference_Setup"
+            and (p.name, p) not in available_cases
+        ):
+            available_cases.append((p.name, p))
 
-    if len(vbh_cases) < 3:
+    if not available_cases:
         root.destroy()
-        print(
-            f"[Error] Expected 3 VBH folders in {active_results}, found {len(vbh_cases)}."
-        )
+        print(f"[Error] No VBH folders found in {active_results}.")
+        return None
+
+    selected_cases = prompt_vbh_selection(root, available_cases)
+    if selected_cases is None:
+        root.destroy()
         return None
 
     discovered_stages: list[str] = []
-    for _, case_path in vbh_cases[:3]:
+    for _, case_path in selected_cases:
         for sub in sorted(case_path.iterdir()):
             if not sub.is_dir():
                 continue
@@ -350,23 +425,25 @@ def resolve_results_and_stage_tag(
         return None
 
     stage_label = selected_stage.strip().upper() or default_stage
-    return active_results, ref_existing, vbh_cases[:3], stage_label
+    return active_results, ref_existing, selected_cases, stage_label
 
 
-def plot_blade_loading_3x3(
+def plot_blade_loading_matrix(
     ref_dir: Path | None,
     vbh_cases: list[tuple[str, Path]],
     stage_tag: str = "LA4",
     include_ref: bool = True,
     save_path: Path | None = None,
 ) -> None:
-    """3x3 blade loading matrix: rows = VBH designs, columns = 0.50, 0.80, 0.95 span."""
+    """Blade loading matrix: rows = selected VBH designs, columns = 0.50, 0.80, 0.95 span."""
+    nrows = max(len(vbh_cases), 1)
     fig, axes = plt.subplots(
-        nrows=3,
+        nrows=nrows,
         ncols=3,
         sharex="col",
         sharey="row",
-        figsize=(10.5, 9.5),
+        figsize=(10.5, 3.0 * nrows),
+        squeeze=False,
     )
 
     all_case_labels: list[str] = []
@@ -472,7 +549,7 @@ def plot_blade_loading_3x3(
             if row_idx == 0:
                 ax.set_title(col_title, fontsize=10, pad=6)
 
-            if row_idx == 2:
+            if row_idx == nrows - 1:
                 ax.set_xlabel("Normierte Sehnenlänge [-]", labelpad=3)
 
             if col_idx == 0:
@@ -487,10 +564,10 @@ def plot_blade_loading_3x3(
     fig.subplots_adjust(
         left=0.095,
         right=0.99,
-        top=0.90,
-        bottom=0.07,
+        top=0.91,
+        bottom=0.06,
         wspace=0.14,
-        hspace=0.16,
+        hspace=0.15,
     )
 
     if sorted_legend_handles:
@@ -530,8 +607,11 @@ if __name__ == "__main__":
     if resolved is not None:
         _, ref_folder, vbh_folders, chosen_stage = resolved
         safe_stage = re.sub(r"[^A-Za-z0-9_-]+", "_", chosen_stage)
-        out_file = DEFAULT_SAVE_DIR / f"blade_loading_3x3_{safe_stage}_all_cases.pdf"
-        plot_blade_loading_3x3(
+        out_file = (
+            DEFAULT_SAVE_DIR
+            / f"blade_loading_{len(vbh_folders)}x3_{safe_stage}_all_cases.pdf"
+        )
+        plot_blade_loading_matrix(
             ref_dir=ref_folder,
             vbh_cases=vbh_folders,
             stage_tag=chosen_stage,

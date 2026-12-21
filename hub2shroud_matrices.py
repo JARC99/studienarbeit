@@ -5,6 +5,7 @@ import tkinter as tk
 from tkinter import filedialog, simpledialog
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
+import numpy as np
 import pandas as pd
 
 plt.rcParams.update(
@@ -37,12 +38,24 @@ plt.rcParams.update(
     }
 )
 
+# Set to True to include a figure suptitle above the legend, or False to omit it
+SHOW_SUPTITLE = True
+
+# Use identical x-axis limits across 'in' and 'out' matrices for each metric,
+# except for the flow angle ("alpha").
+SHARED_X_SCALE_IN_OUT = True
+SHARED_X_EXCLUDED_METRICS = {"alpha"}
+
+# Also generate an 'out - in' (Austritt - Eintritt) matrix alongside 'out' and 'in'
+PLOT_OUT_MINUS_IN = True
+
 DEFAULT_RESULTS_DIR = Path("/home/jarc/Desktop/studienarbeit/Results")
-DEFAULT_VBH_CASES = ("VBH_IP", "VBH_TH", "VBH_wCAV")
+DEFAULT_VBH_CASES = ("VBH_IP", "VBH_TH", "VBH_wCAV", "VBH_G")
 DISPLAY_NAMES: dict[str, str] = {
     "VBH_IP": "VBH IP",
-    "VBH_TH": "VBH TH",
+    "VBH_TH": "VBH k",
     "VBH_wCAV": "VBH mCAV",
+    "VBH_G": "VBH G",
 }
 REF_LABEL = "Referenz"
 
@@ -51,7 +64,7 @@ DEFAULT_SAVE_DIR = (
         r"C:\Users\PEY-YTF\Desktop\Studienarbeit\studienarbeit\halbzeit_besprechung\graphics"
     )
     if os.name == "nt"
-    else Path("/home/jarc/Desktop/studienarbeit/Latex_Thesis_2026_revLW./graphics")
+    else Path("/home/jarc/Desktop/studienarbeit/Latex_Thesis_2026_revLW/graphics")
 )
 
 LEGEND_ORDER = (
@@ -88,60 +101,94 @@ FALLBACK_COLORS = (
 FALLBACK_LINESTYLES = ("-", "--", "-.", ":")
 FALLBACK_MARKERS = ("D", "s", "^", "o", "v", "P", "X", "d")
 
+# Each entry: (metric_key, out_templates, in_templates, xlabel, delta_xlabel, scale_factor, max_xticks)
+# Templates with "{tag}" are tried first with the user-selected stage_tag.
 METRICS = [
     (
-        "alpha_out",
+        "alpha",
         (
-            "alpha_out_H2S_LE2.csv",
-            "alpha_out_LE2.csv",
             "alpha_out_H2S_{tag}.csv",
             "alpha_out_{tag}.csv",
+            "alpha_out_H2S_LE2.csv",
+            "alpha_out_LE2.csv",
+        ),
+        (
+            "alpha_in_H2S_{tag}.csv",
+            "alpha_in_{tag}.csv",
+            "alpha_in_H2S_LE2.csv",
+            "alpha_in_LE2.csv",
         ),
         r"$\alpha$ [°]",
+        r"$\Delta\alpha_{\mathrm{out}-\mathrm{in}}$ [°]",
         1.0,
         None,
     ),
     (
-        "ma_out",
+        "ma",
         (
-            "Ma_out_H2S_LE2.csv",
-            "ma_out_H2S_LE2.csv",
-            "Ma_out_LE2.csv",
             "Ma_out_H2S_{tag}.csv",
             "ma_out_H2S_{tag}.csv",
             "Ma_out_{tag}.csv",
+            "Ma_out_H2S_LE2.csv",
+            "ma_out_H2S_LE2.csv",
+            "Ma_out_LE2.csv",
+        ),
+        (
+            "Ma_in_H2S_{tag}.csv",
+            "ma_in_H2S_{tag}.csv",
+            "Ma_in_{tag}.csv",
+            "Ma_in_H2S_LE2.csv",
+            "ma_in_H2S_LE2.csv",
+            "Ma_in_LE2.csv",
         ),
         r"$\mathrm{Ma}$",
+        r"$\Delta\mathrm{Ma}_{\mathrm{out}-\mathrm{in}}$",
         1.0,
         None,
     ),
     (
-        "ptot_out",
+        "ptot",
         (
-            "Ptot_out_H2S_LE2.csv",
-            "ptot_out_H2S_LE2.csv",
-            "Ptot_out_LE2.csv",
             "Ptot_out_H2S_{tag}.csv",
             "ptot_out_H2S_{tag}.csv",
             "Ptot_out_{tag}.csv",
+            "Ptot_out_H2S_LE2.csv",
+            "ptot_out_H2S_LE2.csv",
+            "Ptot_out_LE2.csv",
+        ),
+        (
+            "Ptot_in_H2S_{tag}.csv",
+            "ptot_in_H2S_{tag}.csv",
+            "Ptot_in_{tag}.csv",
+            "Ptot_in_H2S_LE2.csv",
+            "ptot_in_H2S_LE2.csv",
+            "Ptot_in_LE2.csv",
         ),
         r"$p_t$ [$10^5\ \mathrm{Pa}$]",
+        r"$\Delta p_{t,\mathrm{out}-\mathrm{in}}$ [$10^5\ \mathrm{Pa}$]",
         1e5,
         3,
     ),
     (
         "tke",
         (
-            "TurbKE_out_H2S_LE2.csv",
-            "TurbKE_in_H2S_LE2.csv",
-            "tke_out_H2S_LE2.csv",
-            "TKE_out_H2S_LE2.csv",
             "TurbKE_out_H2S_{tag}.csv",
-            "TurbKE_in_H2S_{tag}.csv",
             "tke_out_H2S_{tag}.csv",
             "TKE_out_H2S_{tag}.csv",
+            "TurbKE_out_H2S_LE2.csv",
+            "tke_out_H2S_LE2.csv",
+            "TKE_out_H2S_LE2.csv",
+        ),
+        (
+            "TurbKE_in_H2S_{tag}.csv",
+            "tke_in_H2S_{tag}.csv",
+            "TKE_in_H2S_{tag}.csv",
+            "TurbKE_in_H2S_LE2.csv",
+            "tke_in_H2S_LE2.csv",
+            "TKE_in_H2S_LE2.csv",
         ),
         r"$\mathrm{TKE}$ [$\mathrm{m}^2/\mathrm{s}^2$]",
+        r"$\Delta\mathrm{TKE}_{\mathrm{out}-\mathrm{in}}$ [$\mathrm{m}^2/\mathrm{s}^2$]",
         1.0,
         3,
     ),
@@ -153,6 +200,80 @@ def format_vbh_display_name(vbh_key: str) -> str:
     if vbh_key in DISPLAY_NAMES:
         return DISPLAY_NAMES[vbh_key]
     return re.sub(r"\bwCAV\b", "mCAV", vbh_key.replace("_", " "), flags=re.IGNORECASE)
+
+
+def _normalize_vbh_token(raw: str) -> str:
+    """Normalize user-entered VBH design token to canonical folder key where possible."""
+    cleaned = raw.strip()
+    if not cleaned:
+        return ""
+    lowered = cleaned.lower().replace("-", "_").replace(" ", "_")
+    alias_map = {
+        "vbh_ip": "VBH_IP",
+        "vbhip": "VBH_IP",
+        "ip": "VBH_IP",
+        "vbh_th": "VBH_TH",
+        "vbhth": "VBH_TH",
+        "vbh_k": "VBH_TH",
+        "vbhk": "VBH_TH",
+        "th": "VBH_TH",
+        "k": "VBH_TH",
+        "vbh_wcav": "VBH_wCAV",
+        "vbh_mcav": "VBH_wCAV",
+        "vbhwcav": "VBH_wCAV",
+        "vbhmcav": "VBH_wCAV",
+        "wcav": "VBH_wCAV",
+        "mcav": "VBH_wCAV",
+        "vbh_g": "VBH_G",
+        "vbhg": "VBH_G",
+        "g": "VBH_G",
+    }
+    return alias_map.get(lowered, cleaned)
+
+
+def prompt_vbh_selection(
+    parent: tk.Misc,
+    available_cases: list[tuple[str, Path]],
+) -> list[tuple[str, Path]] | None:
+    """Prompt user to pick which VBH designs to plot (comma-separated or 'all')."""
+    if not available_cases:
+        return None
+
+    available_keys = [name for name, _ in available_cases]
+    default_input = ", ".join(available_keys)
+    options_lines = "\n".join(
+        f"  - {name} ({format_vbh_display_name(name)})" for name, _ in available_cases
+    )
+
+    response = simpledialog.askstring(
+        "Select VBH Designs",
+        f"Enter VBH designs to plot (comma-separated, or 'all'):\n"
+        f"Available:\n{options_lines}",
+        initialvalue=default_input,
+        parent=parent,
+    )
+    if response is None:
+        return None
+
+    text = response.strip()
+    if not text or text.lower() in {"all", "*"}:
+        return available_cases
+
+    requested_tokens = [
+        _normalize_vbh_token(tok) for tok in re.split(r"[,\s;]+", text) if tok.strip()
+    ]
+    selected_set = set(requested_tokens)
+    filtered = [(name, path) for name, path in available_cases if name in selected_set]
+
+    for tok in requested_tokens:
+        if tok not in available_keys:
+            print(f"[Warning] Requested VBH design '{tok}' not found in available folders.")
+
+    if not filtered:
+        print("[Warning] No matching VBH designs selected; plotting all available designs.")
+        return available_cases
+
+    return filtered
 
 
 def load_cfx_csv(filepath: Path) -> pd.DataFrame:
@@ -208,8 +329,8 @@ def get_style_for_case(
     return color, linestyle, marker, markevery
 
 
-def candidate_tags_for_folder(folder_name: str) -> list[str]:
-    """Build ordered station/config tags for fallback after LE2 templates."""
+def candidate_tags_for_folder(stage_tag: str, folder_name: str) -> list[str]:
+    """Build ordered station/config tags prioritizing stage_tag before LE2 fallback."""
     tags: list[str] = []
 
     def add_tag(val: str | None) -> None:
@@ -219,11 +340,12 @@ def candidate_tags_for_folder(folder_name: str) -> list[str]:
             if variant and variant not in tags:
                 tags.append(variant)
 
-    add_tag("LE2")
+    add_tag(stage_tag)
     add_tag(folder_name)
     add_tag(canonical_case_label(folder_name))
     for tok in re.findall(r"LE?\d+", folder_name, flags=re.IGNORECASE):
         add_tag(tok)
+    add_tag("LE2")
     return tags
 
 
@@ -231,11 +353,20 @@ def resolve_metric_file(
     folder_dir: Path,
     prefix_key: str,
     templates: tuple[str, ...],
+    stage_tag: str,
     context_name: str,
+    station: str = "out",
 ) -> Path | None:
-    """Find the matching metric CSV inside folder_dir, prioritizing LE2 hub-to-shroud files."""
+    """Find the matching metric CSV ('in' or 'out') inside folder_dir for stage_tag."""
     if not folder_dir.exists() or not folder_dir.is_dir():
         return None
+
+    for tag in candidate_tags_for_folder(stage_tag, context_name):
+        for tpl in templates:
+            if "{tag}" in tpl:
+                candidate = folder_dir / tpl.format(tag=tag)
+                if candidate.exists():
+                    return candidate
 
     for tpl in templates:
         if "{tag}" not in tpl:
@@ -243,28 +374,34 @@ def resolve_metric_file(
             if candidate.exists():
                 return candidate
 
-    for tag in candidate_tags_for_folder(context_name):
-        for tpl in templates:
-            if "{tag}" in tpl:
-                candidate = folder_dir / tpl.format(tag=tag)
-                if candidate.exists():
-                    return candidate
-
     csv_files = sorted(folder_dir.glob("*.csv"))
+    station_low = station.lower()
+    stage_low = stage_tag.strip().lower()
 
-    def matches_metric(stem_low: str) -> bool:
+    def matches_metric_and_station(stem_low: str) -> bool:
+        has_station = bool(
+            re.search(rf"(?:^|[_-])({re.escape(station_low)})(?:$|[_-])", stem_low)
+        )
+        if not has_station:
+            return False
         if prefix_key == "tke":
             return any(k in stem_low for k in ("turbke", "tke"))
-        return stem_low.startswith(prefix_key)
+        return stem_low.startswith(f"{prefix_key}_{station_low}")
+
+    if stage_low:
+        for csv_file in csv_files:
+            stem_low = csv_file.stem.lower()
+            if stage_low in stem_low and matches_metric_and_station(stem_low):
+                return csv_file
 
     for csv_file in csv_files:
         stem_low = csv_file.stem.lower()
-        if "le2" in stem_low and matches_metric(stem_low):
+        if "le2" in stem_low and matches_metric_and_station(stem_low):
             return csv_file
 
     for csv_file in csv_files:
         stem_low = csv_file.stem.lower()
-        if matches_metric(stem_low):
+        if matches_metric_and_station(stem_low):
             return csv_file
 
     return None
@@ -275,10 +412,19 @@ def load_spanwise_series(
     prefix_key: str,
     templates: tuple[str, ...],
     scale_factor: float,
+    stage_tag: str,
     context_name: str,
+    station: str = "out",
 ) -> tuple[pd.Series, pd.Series] | None:
-    """Load and clean (x_scaled, span_normalized) from folder_dir."""
-    csv_path = resolve_metric_file(folder_dir, prefix_key, templates, context_name)
+    """Load and clean (x_scaled, span_normalized) from folder_dir for 'in' or 'out'."""
+    csv_path = resolve_metric_file(
+        folder_dir,
+        prefix_key,
+        templates,
+        stage_tag=stage_tag,
+        context_name=context_name,
+        station=station,
+    )
     if csv_path is None:
         return None
 
@@ -303,10 +449,56 @@ def load_spanwise_series(
     return df[val_col] / scale_factor, df[span_col]
 
 
+def compute_out_minus_in_series(
+    out_series: tuple[pd.Series, pd.Series] | None,
+    in_series: tuple[pd.Series, pd.Series] | None,
+) -> tuple[pd.Series, pd.Series] | None:
+    """Interpolate 'out' and 'in' onto a common span grid and return (delta_x, span_grid)."""
+    if out_series is None or in_series is None:
+        return None
+
+    out_x, out_span = out_series
+    in_x, in_span = in_series
+    if out_x.empty or in_x.empty or out_span.empty or in_span.empty:
+        return None
+
+    out_df = (
+        pd.DataFrame({"span": out_span.to_numpy(dtype=float), "x": out_x.to_numpy(dtype=float)})
+        .groupby("span", as_index=False)["x"]
+        .mean()
+        .sort_values("span")
+    )
+    in_df = (
+        pd.DataFrame({"span": in_span.to_numpy(dtype=float), "x": in_x.to_numpy(dtype=float)})
+        .groupby("span", as_index=False)["x"]
+        .mean()
+        .sort_values("span")
+    )
+
+    low_span = max(float(out_df["span"].min()), float(in_df["span"].min()))
+    high_span = min(float(out_df["span"].max()), float(in_df["span"].max()))
+    if high_span <= low_span:
+        return None
+
+    # Combine unique span points within the overlap for high resolution
+    combined_spans = np.unique(
+        np.concatenate([out_df["span"].to_numpy(), in_df["span"].to_numpy()])
+    )
+    common_span = combined_spans[(combined_spans >= low_span) & (combined_spans <= high_span)]
+    if len(common_span) < 2:
+        common_span = np.linspace(low_span, high_span, 100)
+
+    out_interp = np.interp(common_span, out_df["span"].to_numpy(), out_df["x"].to_numpy())
+    in_interp = np.interp(common_span, in_df["span"].to_numpy(), in_df["x"].to_numpy())
+    delta_x = out_interp - in_interp
+
+    return pd.Series(delta_x), pd.Series(common_span)
+
+
 def resolve_results_and_stage_tag(
     results_dir: Path = DEFAULT_RESULTS_DIR,
 ) -> tuple[Path, Path | None, list[tuple[str, Path]], str] | None:
-    """Locate Results, Reference_Setup, the 3 VBH folders, and prompt for stage label."""
+    """Locate Results, Reference_Setup, selected VBH folders, and prompt for stage label."""
     root = tk.Tk()
     root.withdraw()
     root.attributes("-topmost", True)
@@ -325,33 +517,33 @@ def resolve_results_and_stage_tag(
     ref_dir = active_results / "Reference_Setup"
     ref_existing = ref_dir if ref_dir.exists() else None
 
-    vbh_cases: list[tuple[str, Path]] = []
+    available_cases: list[tuple[str, Path]] = []
     for name in DEFAULT_VBH_CASES:
         p = active_results / name
         if p.is_dir():
-            vbh_cases.append((name, p))
+            available_cases.append((name, p))
 
-    if len(vbh_cases) < 3:
-        for p in sorted(active_results.iterdir()):
-            if (
-                p.is_dir()
-                and p.name != "Reference_Setup"
-                and (p.name, p) not in vbh_cases
-            ):
-                vbh_cases.append((p.name, p))
-            if len(vbh_cases) == 3:
-                break
+    for p in sorted(active_results.iterdir()):
+        if (
+            p.is_dir()
+            and p.name != "Reference_Setup"
+            and (p.name, p) not in available_cases
+        ):
+            available_cases.append((p.name, p))
 
-    if len(vbh_cases) < 3:
+    if not available_cases:
         root.destroy()
-        print(
-            f"[Error] Expected 3 VBH folders in {active_results}, found {len(vbh_cases)}."
-        )
+        print(f"[Error] No VBH folders found in {active_results}.")
+        return None
+
+    selected_cases = prompt_vbh_selection(root, available_cases)
+    if selected_cases is None:
+        root.destroy()
         return None
 
     discovered_cases: list[str] = []
     discovered_stages: list[str] = []
-    for _, case_path in vbh_cases[:3]:
+    for _, case_path in selected_cases:
         for sub in sorted(case_path.iterdir()):
             if sub.is_dir():
                 canon = canonical_case_label(sub.name)
@@ -376,7 +568,7 @@ def resolve_results_and_stage_tag(
 
     selected_stage = simpledialog.askstring(
         "Select LE Stage Tag",
-        f"Select LE stage tag for filename (all cases will still be plotted):\n"
+        f"Select LE stage tag to plot:\n"
         f"Stages: {stage_options_str}\n"
         f"All cases: {cases_hint_str}",
         initialvalue=default_stage,
@@ -388,25 +580,94 @@ def resolve_results_and_stage_tag(
         return None
 
     stage_label = selected_stage.strip() or default_stage
-    return active_results, ref_existing, vbh_cases[:3], stage_label
+    return active_results, ref_existing, selected_cases, stage_label
 
 
-def plot_all_cases_3x4(
-    ref_dir: Path | None,
-    vbh_cases: list[tuple[str, Path]],
-    stage_tag: str = "LE2",
-    include_ref: bool = True,
-    save_path: Path | None = None,
+def _plot_series_on_ax(
+    ax: plt.Axes,
+    x_vals: pd.Series,
+    y_vals: pd.Series,
+    label: str,
+    color: str,
+    linestyle: str,
+    marker: str | None,
+    markevery: int | None,
+    legend_entries: dict[str, object],
+    is_ref: bool = False,
 ) -> None:
-    """Compact 3x4 hub-to-shroud matrix using the serif/dotted-grid/framed-legend style."""
-    fig, axes = plt.subplots(
-        nrows=3,
-        ncols=4,
-        sharex="col",
-        sharey="row",
-        figsize=(10.0, 12),
+    """Plot a curve onto ax and register its legend handle if not already present."""
+    if is_ref:
+        (line,) = ax.plot(
+            x_vals,
+            y_vals,
+            linestyle=(0, (4, 2.5)),
+            linewidth=1.4,
+            color="#111111",
+            zorder=10,
+            label=label,
+        )
+    else:
+        (line,) = ax.plot(
+            x_vals,
+            y_vals,
+            linestyle=linestyle,
+            marker=marker,
+            markevery=markevery,
+            markersize=3.4 if marker else None,
+            markerfacecolor=color if marker else None,
+            markeredgecolor="#1A1A1A" if marker else None,
+            markeredgewidth=0.5 if marker else None,
+            linewidth=1.15,
+            alpha=0.95,
+            color=color,
+            zorder=2,
+            label=label,
+        )
+    legend_entries.setdefault(label, line)
+
+
+def _find_ref_series(
+    ref_dir: Path | None,
+    sub_folders: list[tuple[str, str, Path]],
+    prefix_key: str,
+    templates: tuple[str, ...],
+    scale_factor: float,
+    stage_tag: str,
+    station: str,
+) -> tuple[pd.Series, pd.Series] | None:
+    """Locate matching reference data in matching case subfolders or root ref_dir."""
+    if ref_dir is None:
+        return None
+
+    for _, raw_folder_name, _ in sub_folders:
+        ref_subdir = ref_dir / raw_folder_name
+        if ref_subdir.is_dir():
+            series = load_spanwise_series(
+                ref_subdir,
+                prefix_key,
+                templates,
+                scale_factor,
+                stage_tag=stage_tag,
+                context_name=raw_folder_name,
+                station=station,
+            )
+            if series is not None:
+                return series
+
+    return load_spanwise_series(
+        ref_dir,
+        prefix_key,
+        templates,
+        scale_factor,
+        stage_tag=stage_tag,
+        context_name="Reference_Setup",
+        station=station,
     )
 
+
+def _build_subfolders_by_row(
+    vbh_cases: list[tuple[str, Path]],
+) -> tuple[list[list[tuple[str, str, Path]]], list[str]]:
     all_case_labels: list[str] = []
     subfolders_by_row: list[list[tuple[str, str, Path]]] = []
     for _, case_dir in vbh_cases:
@@ -419,8 +680,103 @@ def plot_all_cases_3x4(
                     all_case_labels.append(canon_label)
         subs.sort(key=lambda item: sort_case_labels([item[0]]).index(item[0]))
         subfolders_by_row.append(subs)
+    return subfolders_by_row, sort_case_labels(all_case_labels)
 
-    ordered_case_labels = sort_case_labels(all_case_labels)
+
+def compute_shared_x_limits_for_metric(
+    ref_dir: Path | None,
+    subfolders_by_row: list[list[tuple[str, str, Path]]],
+    prefix_key: str,
+    out_templates: tuple[str, ...],
+    in_templates: tuple[str, ...],
+    scale_factor: float,
+    stage_tag: str,
+    include_ref: bool = True,
+) -> tuple[float, float] | None:
+    """Compute common (xmin, xmax) across both 'in' and 'out' data for a given metric."""
+    x_min_val: float | None = None
+    x_max_val: float | None = None
+
+    for station, templates in (("out", out_templates), ("in", in_templates)):
+        for sub_folders in subfolders_by_row:
+            for _, raw_folder_name, sub_dir in sub_folders:
+                series = load_spanwise_series(
+                    sub_dir,
+                    prefix_key,
+                    templates,
+                    scale_factor,
+                    stage_tag=stage_tag,
+                    context_name=raw_folder_name,
+                    station=station,
+                )
+                if series is None:
+                    continue
+                x_vals, _ = series
+                if not x_vals.empty:
+                    cur_min = float(x_vals.min())
+                    cur_max = float(x_vals.max())
+                    x_min_val = cur_min if x_min_val is None else min(x_min_val, cur_min)
+                    x_max_val = cur_max if x_max_val is None else max(x_max_val, cur_max)
+
+            if include_ref:
+                ref_series = _find_ref_series(
+                    ref_dir,
+                    sub_folders,
+                    prefix_key,
+                    templates,
+                    scale_factor,
+                    stage_tag=stage_tag,
+                    station=station,
+                )
+                if ref_series is not None:
+                    rx, _ = ref_series
+                    if not rx.empty:
+                        cur_min = float(rx.min())
+                        cur_max = float(rx.max())
+                        x_min_val = cur_min if x_min_val is None else min(x_min_val, cur_min)
+                        x_max_val = cur_max if x_max_val is None else max(x_max_val, cur_max)
+
+    if x_min_val is None or x_max_val is None:
+        return None
+
+    if x_max_val == x_min_val:
+        pad = max(abs(x_min_val) * 0.05, 1e-3)
+        return x_min_val - pad, x_max_val + pad
+
+    pad = 0.02 * (x_max_val - x_min_val)
+    return x_min_val - pad, x_max_val + pad
+
+
+def plot_all_cases_matrix(
+    ref_dir: Path | None,
+    vbh_cases: list[tuple[str, Path]],
+    stage_tag: str = "LE2",
+    include_ref: bool = True,
+    save_path: Path | None = None,
+    station: str = "out",
+    show_suptitle: bool = SHOW_SUPTITLE,
+    shared_x_limits_by_metric: dict[str, tuple[float, float]] | None = None,
+    precomputed_subfolders: tuple[list[list[tuple[str, str, Path]]], list[str]] | None = None,
+) -> None:
+    """Hub-to-shroud matrix (rows = selected VBH designs, cols = 4 metrics) for 'out', 'in', or 'out_minus_in'."""
+    station_norm = station.lower()
+    is_delta = station_norm in {"out_minus_in", "delta", "out-in"}
+
+    nrows = max(len(vbh_cases), 1)
+    fig, axes = plt.subplots(
+        nrows=nrows,
+        ncols=4,
+        sharex="col",
+        sharey="row",
+        figsize=(9, 3 * nrows),
+        squeeze=False,
+    )
+
+    if precomputed_subfolders is None:
+        subfolders_by_row, ordered_case_labels = _build_subfolders_by_row(vbh_cases)
+    else:
+        subfolders_by_row, ordered_case_labels = precomputed_subfolders
+
     case_style_map = {
         lbl: get_style_for_case(lbl, idx)
         for idx, lbl in enumerate(ordered_case_labels)
@@ -434,8 +790,10 @@ def plot_all_cases_3x4(
         disp_row_label = format_vbh_display_name(vbh_label)
         for col_idx, (
             prefix_key,
-            templates,
+            out_templates,
+            in_templates,
             xlabel,
+            delta_xlabel,
             scale_factor,
             max_xticks,
         ) in enumerate(METRICS):
@@ -443,79 +801,113 @@ def plot_all_cases_3x4(
             ax.spines["top"].set_visible(False)
             ax.spines["right"].set_visible(False)
 
+            if is_delta:
+                ax.axvline(0.0, color="#777777", linestyle="-", linewidth=0.75, zorder=1)
+
             for canon_label, raw_folder_name, sub_dir in sub_folders:
-                series = load_spanwise_series(
-                    sub_dir,
-                    prefix_key,
-                    templates,
-                    scale_factor,
-                    context_name=raw_folder_name,
-                )
+                if is_delta:
+                    out_s = load_spanwise_series(
+                        sub_dir,
+                        prefix_key,
+                        out_templates,
+                        scale_factor,
+                        stage_tag=stage_tag,
+                        context_name=raw_folder_name,
+                        station="out",
+                    )
+                    in_s = load_spanwise_series(
+                        sub_dir,
+                        prefix_key,
+                        in_templates,
+                        scale_factor,
+                        stage_tag=stage_tag,
+                        context_name=raw_folder_name,
+                        station="in",
+                    )
+                    series = compute_out_minus_in_series(out_s, in_s)
+                else:
+                    templates = in_templates if station_norm == "in" else out_templates
+                    series = load_spanwise_series(
+                        sub_dir,
+                        prefix_key,
+                        templates,
+                        scale_factor,
+                        stage_tag=stage_tag,
+                        context_name=raw_folder_name,
+                        station=station_norm,
+                    )
+
                 if series is None:
                     print(
-                        f"[Warning] Missing {prefix_key} in '{vbh_label}/{raw_folder_name}'"
+                        f"[Warning] Missing {prefix_key}_{station_norm} ({stage_tag}) in '{vbh_label}/{raw_folder_name}'"
                     )
                     continue
 
                 x_vals, y_vals = series
                 color, linestyle, marker, markevery = case_style_map[canon_label]
-                (line,) = ax.plot(
+                _plot_series_on_ax(
+                    ax,
                     x_vals,
                     y_vals,
+                    label=canon_label,
+                    color=color,
                     linestyle=linestyle,
                     marker=marker,
                     markevery=markevery,
-                    markersize=3.4 if marker else None,
-                    markerfacecolor=color if marker else None,
-                    markeredgecolor="#1A1A1A" if marker else None,
-                    markeredgewidth=0.5 if marker else None,
-                    linewidth=1.15,
-                    alpha=0.95,
-                    color=color,
-                    zorder=2,
-                    label=canon_label,
+                    legend_entries=legend_entries,
+                    is_ref=False,
                 )
-                legend_entries.setdefault(canon_label, line)
 
-            if include_ref and ref_dir is not None:
-                ref_series = None
-                for _, raw_folder_name, _ in sub_folders:
-                    ref_subdir = ref_dir / raw_folder_name
-                    if ref_subdir.is_dir():
-                        ref_series = load_spanwise_series(
-                            ref_subdir,
-                            prefix_key,
-                            templates,
-                            scale_factor,
-                            context_name=raw_folder_name,
-                        )
-                        if ref_series is not None:
-                            break
-
-                if ref_series is None:
-                    ref_series = load_spanwise_series(
+            if include_ref:
+                if is_delta:
+                    ref_out = _find_ref_series(
                         ref_dir,
+                        sub_folders,
+                        prefix_key,
+                        out_templates,
+                        scale_factor,
+                        stage_tag=stage_tag,
+                        station="out",
+                    )
+                    ref_in = _find_ref_series(
+                        ref_dir,
+                        sub_folders,
+                        prefix_key,
+                        in_templates,
+                        scale_factor,
+                        stage_tag=stage_tag,
+                        station="in",
+                    )
+                    ref_series = compute_out_minus_in_series(ref_out, ref_in)
+                else:
+                    templates = in_templates if station_norm == "in" else out_templates
+                    ref_series = _find_ref_series(
+                        ref_dir,
+                        sub_folders,
                         prefix_key,
                         templates,
                         scale_factor,
-                        context_name="Reference_Setup",
+                        stage_tag=stage_tag,
+                        station=station_norm,
                     )
 
                 if ref_series is not None:
                     rx, ry = ref_series
-                    (ref_line,) = ax.plot(
+                    _plot_series_on_ax(
+                        ax,
                         rx,
                         ry,
-                        linestyle=(0, (4, 2.5)),
-                        linewidth=1.4,
-                        color="#111111",
-                        zorder=10,
                         label=REF_LABEL,
+                        color="#111111",
+                        linestyle=(0, (4, 2.5)),
+                        marker=None,
+                        markevery=None,
+                        legend_entries=legend_entries,
+                        is_ref=True,
                     )
-                    legend_entries.setdefault(REF_LABEL, ref_line)
 
-            if row_idx == 2:
-                ax.set_xlabel(xlabel, labelpad=3)
+            if row_idx == nrows - 1:
+                ax.set_xlabel(delta_xlabel if is_delta else xlabel, labelpad=3)
 
             if col_idx == 0:
                 ax.set_ylabel(
@@ -525,8 +917,30 @@ def plot_all_cases_3x4(
 
             ax.set_ylim(0.0, 1.0)
 
+            if (
+                not is_delta
+                and shared_x_limits_by_metric
+                and prefix_key in shared_x_limits_by_metric
+                and prefix_key.lower() not in {m.lower() for m in SHARED_X_EXCLUDED_METRICS}
+            ):
+                ax.set_xlim(shared_x_limits_by_metric[prefix_key])
+
             if max_xticks is not None:
                 ax.xaxis.set_major_locator(ticker.MaxNLocator(nbins=max_xticks))
+
+    if show_suptitle:
+        if is_delta:
+            station_label = f"{stage_tag} Austritt − Eintritt"
+        elif station_norm == "in":
+            station_label = f"{stage_tag} Eintritt"
+        else:
+            station_label = f"{stage_tag} Austritt"
+        fig.suptitle(station_label, fontsize=11, y=0.992)
+        legend_y = 0.968
+        top_adjust = 0.918
+    else:
+        legend_y = 0.995
+        top_adjust = 0.945
 
     sorted_legend_labels = sort_case_labels(list(legend_entries.keys()))
     sorted_legend_handles = [legend_entries[lbl] for lbl in sorted_legend_labels]
@@ -534,8 +948,8 @@ def plot_all_cases_3x4(
     fig.subplots_adjust(
         left=0.075,
         right=0.992,
-        top=0.945,
-        bottom=0.07,
+        top=top_adjust,
+        bottom=0.06,
         wspace=0.11,
         hspace=0.13,
     )
@@ -554,7 +968,7 @@ def plot_all_cases_3x4(
             handletextpad=0.45,
             columnspacing=1.0,
             borderpad=0.35,
-            bbox_to_anchor=(0.53, 0.995),
+            bbox_to_anchor=(0.53, legend_y),
         )
         leg.get_frame().set_linewidth(0.75)
 
@@ -569,19 +983,86 @@ def plot_all_cases_3x4(
         )
         print(f"Saved high-resolution PDF to: {save_path.resolve()}")
 
-    plt.show()
-
 
 if __name__ == "__main__":
     resolved = resolve_results_and_stage_tag(DEFAULT_RESULTS_DIR)
     if resolved is not None:
         _, ref_folder, vbh_folders, chosen_stage = resolved
         safe_stage = re.sub(r"[^A-Za-z0-9_-]+", "_", chosen_stage)
-        out_file = DEFAULT_SAVE_DIR / f"matrix_3x4_{safe_stage}_all_cases.pdf"
-        plot_all_cases_3x4(
+
+        subfolders_info = _build_subfolders_by_row(vbh_folders)
+        shared_x_limits: dict[str, tuple[float, float]] = {}
+        if SHARED_X_SCALE_IN_OUT:
+            excluded_low = {m.lower() for m in SHARED_X_EXCLUDED_METRICS}
+            for (
+                prefix_key,
+                out_templates,
+                in_templates,
+                _,
+                _,
+                scale_factor,
+                _,
+            ) in METRICS:
+                if prefix_key.lower() in excluded_low:
+                    continue
+                xlim = compute_shared_x_limits_for_metric(
+                    ref_dir=ref_folder,
+                    subfolders_by_row=subfolders_info[0],
+                    prefix_key=prefix_key,
+                    out_templates=out_templates,
+                    in_templates=in_templates,
+                    scale_factor=scale_factor,
+                    stage_tag=chosen_stage,
+                    include_ref=True,
+                )
+                if xlim is not None:
+                    shared_x_limits[prefix_key] = xlim
+
+        out_file = (
+            DEFAULT_SAVE_DIR / f"matrix_{len(vbh_folders)}x4_out_{safe_stage}_all_cases.pdf"
+        )
+        plot_all_cases_matrix(
             ref_dir=ref_folder,
             vbh_cases=vbh_folders,
             stage_tag=chosen_stage,
             include_ref=True,
             save_path=out_file,
+            station="out",
+            show_suptitle=SHOW_SUPTITLE,
+            shared_x_limits_by_metric=shared_x_limits if SHARED_X_SCALE_IN_OUT else None,
+            precomputed_subfolders=subfolders_info,
         )
+
+        in_file = (
+            DEFAULT_SAVE_DIR / f"matrix_{len(vbh_folders)}x4_in_{safe_stage}_all_cases.pdf"
+        )
+        plot_all_cases_matrix(
+            ref_dir=ref_folder,
+            vbh_cases=vbh_folders,
+            stage_tag=chosen_stage,
+            include_ref=True,
+            save_path=in_file,
+            station="in",
+            show_suptitle=SHOW_SUPTITLE,
+            shared_x_limits_by_metric=shared_x_limits if SHARED_X_SCALE_IN_OUT else None,
+            precomputed_subfolders=subfolders_info,
+        )
+
+        if PLOT_OUT_MINUS_IN:
+            delta_file = (
+                DEFAULT_SAVE_DIR
+                / f"matrix_{len(vbh_folders)}x4_out_minus_in_{safe_stage}_all_cases.pdf"
+            )
+            plot_all_cases_matrix(
+                ref_dir=ref_folder,
+                vbh_cases=vbh_folders,
+                stage_tag=chosen_stage,
+                include_ref=True,
+                save_path=delta_file,
+                station="out_minus_in",
+                show_suptitle=SHOW_SUPTITLE,
+                shared_x_limits_by_metric=None,
+                precomputed_subfolders=subfolders_info,
+            )
+
+        plt.show()

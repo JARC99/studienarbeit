@@ -1,8 +1,15 @@
-\documentclass[12pt, a4paper, titlepage, final, twoside=true]{scrreport}
+\documentclass[12pt, a4paper, titlepage, final, ngerman]{scrreport}
 
 % Load packages
 
 \input{thesis_packages}
+\usepackage{lipsum}
+
+% Define neon green using HTML hex code
+\definecolor{neongreen}{HTML}{39FF14}
+
+% Optional: custom command for convenience
+\newcommand{\clipsum}[1][1-3]{{\color{neongreen}\lipsum[#1]}}
 
 % Load settings
 
@@ -21,6 +28,7 @@
 % Shorthand commands for table cells
 \newcommand{\cmark}{\ding{51}}
 \newcommand{\activele}{\textbf{\textbullet}}
+\newcommand{\xmark}{\ding{55}}
 
 
 
@@ -53,15 +61,17 @@
 \input{sections/fundamentals}
 \input{sections/methods}
 \input{sections/results}
-\input{sections/discussion}
+%\input{sections/discussion}
 \input{sections/conclusions}
 
 \appendix
 
-% \input{sections/appendix}
-% \input{sections/appendix_usage}
+
 
 %\nocite{*}
 \bibliography{sections/literature}
 
+
+%\input{sections/appendix}
+% \input{sections/appendix_usage}
 \end{document}

@@ -1,23 +1,25 @@
 \babel@toc {ngerman}{}\relax 
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces Schaubild einer VBH-Konstruktion \cite {palkus2023low}.}}{3}{figure.caption.8}%
-\contentsline {figure}{\numberline {1.2}{\ignorespaces Sekundärströmungsmodell nach Kawai et al. [CITAR].}}{5}{figure.caption.9}%
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Schaubild einer VBH-Konstruktion. Entnommen von \cite {palkus2023low}.}}{3}{figure.caption.8}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Auftretende Sekundärströmungsstrukturen nach \cite {Kawai1989SecondaryFlow}. Entnommen von \cite {Restemeier2012Einfluss}.}}{5}{figure.caption.9}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Schaufelpfad- und Kavitätgeometrie des vierstufigen Referenzturbine.}}{7}{figure.caption.10}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Ablössungsgebiet innerhalb eines VBH mit ungünstiger Geometrie.}}{9}{figure.caption.12}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Die drei untersuchten VBH-Konstruktionen: Austrittsfläche am (a) Engpass (\textit {Throat}) und (b) Wendepunkt (\textit {Inflection Point}) der Leitschaufelreihe und (c) Eintrittsfläche mittig an der Kavität.}}{9}{figure.caption.13}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Schaufelpfad- und Kavitätgeometrie der vierstufigen Referenzturbine.}}{7}{figure.caption.10}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Zwei beispielhafte VBH-Entwürfe (a) mit und (b) ohne Ablösungsgebiet am Eintritt.}}{9}{figure.caption.12}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Die drei untersuchten VBH-Konstruktionen: Austrittsfläche (a) Engpass (\textit {Schmal}) (b) Eintrittsfläche mittig an der Kavität (c) große Eintrittsfläche.}}{10}{figure.caption.13}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Resultierende isentrope Wirkungsgradwerte für drei verschiedene Vernetzungsfeinheitsgrade.}}{10}{figure.caption.14}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Für die Auswertung verwendete axiale und radiale Schnittebenen. Adaptiert von \cite {Bittner2020}.}}{12}{figure.caption.16}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Für die Auswertung verwendete axiale und radiale Schnittebenen. Adaptiert von \cite {Bittner2020}.}}{13}{figure.caption.17}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces \relax }}{13}{figure.caption.17}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces \relax }}{14}{figure.caption.18}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces \relax }}{15}{figure.caption.19}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces \relax }}{16}{figure.caption.20}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces \relax }}{17}{figure.caption.21}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces \relax }}{18}{figure.caption.22}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces \relax }}{19}{figure.caption.23}%
-\contentsline {figure}{\numberline {4.8}{\ignorespaces \relax }}{20}{figure.caption.24}%
-\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Kavität-VBH Massenstromverhältnis für alle erprobten Konstellationen der jeweiligen Konstruktionen.}}{15}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces VBH Totaldruckverhältnis für alle erprobten Konstellationen der jeweiligen Konstruktionen.}}{17}{figure.caption.19}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Isentrope Wirkungsgrad änderungen bezüglich des Referenzfalls für alle untersuchte VBH-Konstellationen.}}{17}{figure.caption.20}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Hub-to-shroud Diagramme an der Austrittsfläche der LE2 Stufe für alle der erprobten Fälle.}}{19}{figure.caption.21}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Hub-to-shroud plot at the outlet of the LE3 stator row.}}{21}{figure.caption.22}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Hub-to-shroud plot at the outlet of the LE4 stator row.}}{23}{figure.caption.23}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Change in specific entropy along the flow path for the representative cases of the three tested VBH geometries.}}{25}{figure.caption.25}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Radial plot of the entropy increase.}}{26}{figure.caption.26}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Blade loading plots at the \qtylist {50;80;95}{\percent } relative channel height for all rotor blade rows.}}{28}{figure.caption.27}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Blade loading plots at the \qtylist {50;80;95}{\percent } relative channel height for all stator vane rows.}}{29}{figure.caption.28}%
 \addvspace {10\p@ }
 \def \@chapapp {\appendixname }
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

@@ -8,16 +8,24 @@
 \contentsline {section}{\numberline {1.5}Gliederung der Arbeit}{6}{section.1.5}%
 \contentsline {chapter}{\numberline {2}Numerisches Setup}{7}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Referenzmodell}{7}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Entwickelte VBH-Konstruktionen}{8}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Netzkonvergenzstudie}{9}{section.2.3}%
-\contentsline {chapter}{\numberline {3}Methodik}{11}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Simulation Plan}{11}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Ergebnisse Auswertung}{11}{section.3.2}%
-\contentsline {chapter}{\numberline {4}Ergebnisse}{13}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Gesamtwirkungen}{13}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Hub-to-Shroud}{13}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Blade Loading}{13}{section.4.3}%
-\contentsline {chapter}{\numberline {5}Diskussion}{21}{chapter.5}%
-\contentsline {chapter}{\numberline {6}Schlussfolgerungen}{22}{chapter.6}%
+\contentsline {section}{\numberline {2.2}VBH-Konstruktionen}{8}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Netzkonvergenzstudie}{10}{section.2.3}%
+\contentsline {chapter}{\numberline {3}Methodik}{12}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Simulation Plan}{12}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Ergebnisse Auswertung}{13}{section.3.2}%
+\contentsline {chapter}{\numberline {4}Ergebnisse \& Diskussion}{15}{chapter.4}%
+\contentsline {section}{\numberline {4.1}VBH-Kennzahlen}{15}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Kavität-VBH Massenstromverhältnis}{15}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}VBH Druckverhältnis}{16}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Wirkunsgradunterschiede}{17}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Hub-to-Shroud Diagrmme}{18}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Leitschaufelreihe 2}{18}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Leitschufelreihe 3}{21}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Leitschufelreihe 4}{22}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Cummultive Cases}{23}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Machine Operating Point}{24}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Entropy Analysis}{24}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Blade \& Vane Loading}{27}{subsection.4.4.3}%
+\contentsline {chapter}{\numberline {5}Schlussfolgerungen}{30}{chapter.5}%
 \def \@chapapp {\appendixname }
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

@@ -1,0 +1,5 @@
+Case,total2staticPressureRatio-LE2,total2staticPressureRatio-LE2_diff_pct,total2staticPressureRatio-machine-LE3,total2staticPressureRatio-machine-LE3_diff_pct,total2staticPressureRatio-machine-LE4,total2staticPressureRatio-machine-LE4_diff_pct,total2staticPressureRatio-machine,total2staticPressureRatio-machine_diff_pct,machine_massflow,machine_massflow_diff_pct
+Referenz,0.778,0.0,0.7433,0.0,0.7465,0.0,0.3657,0.0,5.834,0.0
+VBH k,0.778,0.0,0.7435,0.02690703618997565,0.7464,-0.01339584728735432,0.3657,0.0,5.836,0.03428179636614104
+VBH mCAV,0.779,0.12853470437018005,0.7434,0.013453518094980356,0.7463,-0.02679169457469377,0.3657,0.0,5.852,0.30853616729517797
+VBH G,0.778,0.0,0.7457,0.32288443427957336,0.7502,0.4956463496316042,0.3657,0.0,5.923,1.5255399382927737
