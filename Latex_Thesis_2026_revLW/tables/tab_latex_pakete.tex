@@ -1,0 +1,69 @@
+{%
+\centering%
+\footnotesize%
+\begin{longtable}{llP{0.55\textwidth}}
+\caption[Verwendung von Paketen in dieser Vorlage]%
+	{Verwendung von Paketen in dieser Vorlage. Pakete deren Bezeichungen in geneigter Schrift abgedruckt sind, sind aktuell auskommentiert.}		\\
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\toprule%
+\multicolumn{3}{c}{\rule[1mm]{10em}{.5pt} \textbf{\LaTeX-Pakete \rule[1mm]{10em}{.5pt}}}															\\
+Kategorie 				& Bezeichnung			& Beschreibung																						\\
+\otoprule
+\endfirsthead
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\multicolumn{3}{l}{{\scriptsize [Fortsetzung von vorheriger Seite]}}																				\\ \\
+\toprule
+\textbf{Kategorie}		& \multicolumn{2}{c}{\textbf{--------------------------- \LaTeX-Pakete ---------------------------}}						\\
+{} 						& Bezeichnung			& Beschreibung																						\\
+\otoprule%
+\endhead
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\\ \multicolumn{3}{r}{{\scriptsize [Fortsetzung auf nächster Seite]}}																				\\
+\endfoot
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bottomrule 																																		\\
+\label{tab:LatexPakete}%
+\endlastfoot
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Schriftart \& Sprache	& etex					& Erweiterte Allokation von Registern für \texttt{\textbackslash newdimen} Def.						\\ \cmidrule{2-3}
+{}						& inputenc				& Definition der Kodierung des Quelltexts															\\ \cmidrule{2-3}
+{}						& fontenc				& Encoding der Schriftart für T1-Schriftfamilien													\\ \cmidrule{2-3}
+{}						& lmodern				& Nutzung der Latin Modern Schriftart (statt dem LaTeX-Standard Computer Modern)					\\ \cmidrule{2-3}
+{}						& babel					& Übersetzung der Bezeichnungen für Abschnitte, Abbildungen etc. ins Deutsche						\\ \cmidrule{2-3}
+{}						& microtype				& Verbesserung des Schriftbilds (v.a. Zeilenumbruch)												\\ \cmidrule{2-3}
+{}						& amsmath				& Zusätzliche Mathematikbefehle und -umgebungen														\\ \cmidrule{2-3}
+{}						& amssymb				& Zusätzliche Mathematiksymbole																		\\ \midrule
+Grafiken, Graphen etc.	& graphicx				& Einbindung von Abbildungen																		\\ \cmidrule{2-3}
+{}						& xcolor				& Erweiterte Farboptionen																			\\ \cmidrule{2-3}
+{}						& \textsl{epstopdf}		& Automatisierte Umwandlung von EPS- in PDF-Dateien													\\ \cmidrule{2-3}
+{}						& subfigure				& Unter-Abbildungen in einer Abbildung																\\ \cmidrule{2-3}
+{}						& caption				& Beschriftungen für Gleitobjekte (Abbildungen, Tabellen, ...)										\\ \cmidrule{2-3}
+{}						& pdfpages				& Einfügen von Seiten aus PDF-Dateien																\\ \cmidrule{2-3}
+{}						& \textsl{rotating}		& Rotieren von Gleitobjekten: sidewaysfigure, sidewaystable etc.									\\ \cmidrule{2-3}
+{}						& \textsl{pgfplots}		& Erstellung von Diagrammen in \LaTeX																\\ \midrule
+Tables					& array					& Erweiterte \texttt{array} und \texttt{tabular} Umgebungen, nötig for P-Spalten					\\ \cmidrule{2-3}
+{}						& ragged2e				& Neue Umgebungen für Flattersatz (mit Silbentrennung)												\\ \cmidrule{2-3}
+{}						& \textsl{multicol}		& Horizontal verbundene Zellen in Tabllen															\\ \cmidrule{2-3}
+{}						& \textsl{multirow}		& Vertikal verbundene Zellen in Tabllen																\\ \cmidrule{2-3}
+{}						& longtable				& Tabellen mit Seitenumbruch																		\\ \midrule
+Layout					& geometry				& Definition von Seitenrändern, Kopf- und Fußzeilenhöhen etc.										\\ \cmidrule{2-3}
+{}						& fancyhdr				& Erstellen von Kopf- und Fußzeilen																	\\ \cmidrule{2-3}
+{}						& setspace				& Definition von Zeilenabständen																	\\ \cmidrule{2-3}
+{}						& alltt					& Erweiterte Verbatim-Umgebung 																		\\ \cmidrule{2-3}
+{}						& listings				& Syntax-Hevorhebung für Code-Auszüge																\\ \cmidrule{2-3}
+{}						& \textsl{lastpage}		& Querverweis zur letzten Seite																		\\ \cmidrule{2-3}
+{}						& \textsl{enumitem}		& Alternative Einstellungen der Aufzählungsumgebungen												\\ \cmidrule{2-3}
+{}						& \textsl{enumerate}	& Alternative Aufzählungsumgebung																	\\ \cmidrule{2-3}
+{}						& \textsl{desclist}		& Alternative Beschreibungsumgebung																	\\ \cmidrule{2-3}
+{}						& \textsl{layout}		& Befehl \texttt{\textbackslash layout} visualisiert Layout in PDF-Datei							\\ \cmidrule{2-3}
+{}						& \textsl{lscape}		& Horizontales Seitenlayout im Dokument (z.B. für mehrere horizontale Tabellen)						\\ \midrule
+Verschiedene			& natbib				& Erweitere Zitierbefehle (v.a. \texttt{\textbackslash citep} und \texttt{\textbackslash citet})	\\ \cmidrule{2-3}
+{}						& ifthen				& Wenn-Dann-Bedingungen																				\\ \cmidrule{2-3}
+{}						& xspace				& Optionales Leerzeichen in neu definierten Befehlen und Makros										\\ \cmidrule{2-3}
+{}						& url					& Textsatz von Internetadressen																		\\ \cmidrule{2-3}
+{}						& nomencl				& Erstellung einer Nomenklatur der Formelzeichen													\\ \cmidrule{2-3}
+{}						& units					& Textsatz für Werte mit Einheiten																	\\ \cmidrule{2-3}
+{}						& lipsum				& Blindtext zum Testen des Layouts																	\\ \cmidrule{2-3}
+{}						& hyperref				& Erstellung von Links und Hyperlinks in der PDF-Datei												\\
+\end{longtable}%
+}
