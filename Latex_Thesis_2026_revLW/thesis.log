@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.15)  12 DEC 2026 19:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.15)  21 DEC 2026 17:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -83,8 +83,8 @@ Package typearea Info: These are the values describing the layout:
 (typearea)             \paperwidth      = 597.50793pt
 (typearea)              \textwidth      = 448.13095pt
 (typearea)              DIV departure   = -6%
-(typearea)              \evensidemargin = 27.31467pt
-(typearea)              \oddsidemargin  = -22.47766pt
+(typearea)              \evensidemargin = 2.4185pt
+(typearea)              \oddsidemargin  = 2.4185pt
 (typearea)             \paperheight     = 845.04694pt
 (typearea)              \textheight     = 635.5pt
 (typearea)              \topmargin      = -41.72441pt
@@ -1299,6 +1299,12 @@ File: upsy.fd 2001/06/04 font definitions for U/psy.
 ))
 (./thesis_settings.tex
 
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 52.
+
+
 Package array Warning: Redefining primitive column ! on input line 83.
 
 \@nomenclaturefile=\write4
@@ -1319,7 +1325,7 @@ Class scrreprt Info: loading recommended package `bookmark'.
 (scrreprt)           `bookmarkpackage=false' before \begin{document} and
 (scrreprt)           you can avoid this message adding:
 (scrreprt)             \usepackage{bookmark}
-(scrreprt)           before \begin{document} on input line 29.
+(scrreprt)           before \begin{document} on input line 37.
  (/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
 Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
 
@@ -1332,7 +1338,7 @@ Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'ngerman'.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 29
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 37
 .
 
 (/usr/share/texmf/tex/latex/lm/t1lmr.fd
@@ -1343,31 +1349,31 @@ Package babel Info: 'ngerman' activates 'ngerman' shorthands.
 )
 \openout1 = `thesis.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 29.
-LaTeX Font Info:    ... okay on input line 29.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 29.
-LaTeX Font Info:    ... okay on input line 29.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 29.
-LaTeX Font Info:    ... okay on input line 29.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 29.
-LaTeX Font Info:    ... okay on input line 29.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 29.
-LaTeX Font Info:    ... okay on input line 29.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 29.
-LaTeX Font Info:    ... okay on input line 29.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 29.
-LaTeX Font Info:    ... okay on input line 29.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 29.
-LaTeX Font Info:    ... okay on input line 29.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 29.
-LaTeX Font Info:    ... okay on input line 29.
-LaTeX Info: Redefining \microtypecontext on input line 29.
-Package microtype Info: Applying patch `item' on input line 29.
-Package microtype Info: Applying patch `toc' on input line 29.
-Package microtype Info: Applying patch `eqnum' on input line 29.
-Package microtype Info: Applying patch `footnote' on input line 29.
-Package microtype Info: Applying patch `verbatim' on input line 29.
-LaTeX Info: Redefining \microtypesetup on input line 29.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 37.
+LaTeX Font Info:    ... okay on input line 37.
+LaTeX Info: Redefining \microtypecontext on input line 37.
+Package microtype Info: Applying patch `item' on input line 37.
+Package microtype Info: Applying patch `toc' on input line 37.
+Package microtype Info: Applying patch `eqnum' on input line 37.
+Package microtype Info: Applying patch `footnote' on input line 37.
+Package microtype Info: Applying patch `verbatim' on input line 37.
+LaTeX Info: Redefining \microtypesetup on input line 37.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1389,7 +1395,7 @@ File: translations-basic-dictionary-german.trsl (german translation file `trans
 lations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `german'. on input line 29.
+or `german'. on input line 37.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -1447,21 +1453,21 @@ s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 * layout: <custom>
 * layout(width,height): (597.50787pt,845.04684pt)
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
-* modes: includehead includefoot includemp twoside 
+* modes: includehead includefoot includemp 
 * h-part:(L,W,R)=(72.0pt, 515.50787pt, 10.0pt)
 * v-part:(T,H,B)=(72.0pt, 703.04684pt, 70.0pt)
 * \paperwidth=597.50787pt
 * \paperheight=845.04684pt
-* \textwidth=427.97928pt
+* \textwidth=452.87544pt
 * \textheight=612.42184pt
 * \oddsidemargin=-0.26999pt
-* \evensidemargin=25.2586pt
+* \evensidemargin=-0.26999pt
 * \topmargin=-0.26999pt
 * \headheight=15.0pt
 * \headsep=21.75pt
 * \topskip=12.0pt
 * \footskip=50.75pt
-* \marginparwidth=74.68849pt
+* \marginparwidth=49.79233pt
 * \marginparsep=12.8401pt
 * \columnsep=10.0pt
 * \skip\footins=10.8pt plus 4.0pt minus 2.0pt
@@ -1469,18 +1475,18 @@ s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 * \voffset=0.0pt
 * \mag=1000
 * \@twocolumnfalse
-* \@twosidetrue
-* \@mparswitchtrue
+* \@twosidefalse
+* \@mparswitchfalse
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 \c@lstlisting=\count406
-Package tocbasic Info: setting babel extension for `lol' on input line 29.
+Package tocbasic Info: setting babel extension for `lol' on input line 37.
 \scr@dte@lstlisting@maxnumwidth=\skip113
-Package hyperref Info: Link coloring ON on input line 29.
+Package hyperref Info: Link coloring ON on input line 37.
 
 Package hyperref Warning: Option `colorlinks' has already been used,
-(hyperref)                setting the option has no effect on input line 29.
+(hyperref)                setting the option has no effect on input line 37.
 
 (./sections/titlepage.tex
 <./graphics/LUH_logo.png, id=7, 711.65875pt x 204.765pt>
@@ -1540,17 +1546,17 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-<graphics/LE2_wCAV.png, id=10, 2253.16782pt x 1334.73656pt>
-File: graphics/LE2_wCAV.png Graphic file (type png)
-<use graphics/LE2_wCAV.png>
-Package pdftex.def Info: graphics/LE2_wCAV.png  used on input line 32.
-(pdftex.def)             Requested size: 256.79018pt x 152.11674pt.
+<graphics/cover.png, id=10, 721.94719pt x 418.56375pt>
+File: graphics/cover.png Graphic file (type png)
+<use graphics/cover.png>
+Package pdftex.def Info: graphics/cover.png  used on input line 32.
+(pdftex.def)             Requested size: 317.01141pt x 183.7918pt.
 )
 (./sections/abstract.tex [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
 dvips/lm/lm-ec.enc} <./graphics/LUH_logo.png> <./graphics/TFD_logo_de.pdf> <./g
-raphics/LE2_wCAV.png>]
+raphics/cover.png>]
 LaTeX Font Info:    Trying to load font information for T1+lmss on input line 1
 .
 
@@ -1561,223 +1567,383 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmss' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [2
-
-]) (./sections/affidavit.tex
-[3
 
 
-]) [4
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 25.
+
+[2
+
+]) (./sections/affidavit.tex [3
+
+
+])
+
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 49.
+
+[4
 
 ]
-Package tocbasic Info: character protrusion at toc deactivated on input line 41
+Package tocbasic Info: character protrusion at toc deactivated on input line 49
 .
- (./thesis.toc)
+ (./thesis.toc
+Package cleveref Info: loaded `ngerman' language definitions on input line 1.
+)
 \tf@toc=\write5
 \openout5 = `thesis.toc'.
 
- [5
+
+
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 50.
+
+[5
 
 ]
-Package tocbasic Info: character protrusion at lof deactivated on input line 42
+Package tocbasic Info: character protrusion at lof deactivated on input line 50
 .
- (./thesis.lof)
+ (./thesis.lof
+Package cleveref Info: loaded `ngerman' language definitions on input line 1.
+)
 \tf@lof=\write6
 \openout6 = `thesis.lof'.
 
- [6
 
-]
-Package tocbasic Info: character protrusion at lot deactivated on input line 43
+
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 51.
+
+[6
+
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}]
+Package tocbasic Info: character protrusion at lot deactivated on input line 51
 .
- (./thesis.lot)
+ (./thesis.lot
+Package cleveref Info: loaded `ngerman' language definitions on input line 1.
+)
 \tf@lot=\write7
 \openout7 = `thesis.lot'.
 
- [7
 
-]
-(./sections/nomenclature.tex
+
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 52.
+
+[7
+
+] (./sections/nomenclature.tex
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 3
 6.
  (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-ignored error: Infinite glue shrinkage found in box being split [8
+ignored error: Infinite glue shrinkage found in box being split
+
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 40.
+
+[8
 
 
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/
-dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
+dvips/lm/lm-ts1.enc}]
 Package babel Info: 'ngerman' activates 'ngerman' shorthands.
 (babel)             Reported on input line 71.
+Package cleveref Info: loaded `ngerman' language definitions on input line 71.
  [9{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]) (./sections/introducti
 on.tex
 chapter 1.
+
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 19.
+
 [1
 
 
 ]
-<graphics/vbh_diagram.png, id=190, 577.15625pt x 507.8975pt>
+<graphics/vbh_diagram.png, id=237, 577.15625pt x 507.8975pt>
 File: graphics/vbh_diagram.png Graphic file (type png)
 <use graphics/vbh_diagram.png>
-Package pdftex.def Info: graphics/vbh_diagram.png  used on input line 28.
-(pdftex.def)             Requested size: 213.98964pt x 188.31438pt.
+Package pdftex.def Info: graphics/vbh_diagram.png  used on input line 30.
+(pdftex.def)             Requested size: 226.43771pt x 199.26495pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[2] [3{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc} <./graphics/vbh_diagr
-am.png>]
-<graphics/wandkontourierung.png, id=225, 371.13657pt x 240.9pt>
+Package cleveref Info: loaded `ngerman' language definitions on input line 39.
+[2]
+Package cleveref Info: loaded `ngerman' language definitions on input line 46.
+ [3{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc} <./graphics/vbh_diagram.
+png>]
+<graphics/wandkontourierung.png, id=272, 371.13657pt x 240.9pt>
 File: graphics/wandkontourierung.png Graphic file (type png)
 <use graphics/wandkontourierung.png>
-Package pdftex.def Info: graphics/wandkontourierung.png  used on input line 53.
+Package pdftex.def Info: graphics/wandkontourierung.png  used on input line 55.
 
-(pdftex.def)             Requested size: 299.58418pt x 194.45891pt.
+(pdftex.def)             Requested size: 317.01141pt x 205.77313pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
+Package cleveref Info: loaded `ngerman' language definitions on input line 65.
 [4]
-Overfull \hbox (14.44476pt too wide) in paragraph at lines 71--72
-[]\T1/lmr/m/it/12 (-20) ^^R  Der isen-tro-pe Wir-kungs-grad-des mit op-ti-mier-
-ten Wand-kon-tu-rie-rung Referenz-
- []
+Package cleveref Info: loaded `ngerman' language definitions on input line 76.
+ [5 <./graphics/wandkontourierung.png>]) (./sections/fundamentals.tex
+Package cleveref Info: loaded `ngerman' language definitions on input line 1.
 
-[5 <./graphics/wandkontourierung.png>]) (./sections/fundamentals.tex [6]
+[6]
 chapter 2.
-<graphics/referenz_setup.png, id=250, 808.52063pt x 469.755pt>
+<graphics/referenz_setup.png, id=304, 808.52063pt x 469.755pt>
 File: graphics/referenz_setup.png Graphic file (type png)
 <use graphics/referenz_setup.png>
 Package pdftex.def Info: graphics/referenz_setup.png  used on input line 8.
-(pdftex.def)             Requested size: 342.38472pt x 198.93002pt.
+(pdftex.def)             Requested size: 407.58513pt x 236.81226pt.
+
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 14.
+
 [7
 
  <./graphics/referenz_setup.png>]
-<example-image-a.pdf, id=268, 321.2pt x 240.9pt>
-File: example-image-a.pdf Graphic file (type pdf)
-<use example-image-a.pdf>
-Package pdftex.def Info: example-image-a.pdf  used on input line 42.
-(pdftex.def)             Requested size: 213.98964pt x 160.4979pt.
-<graphics/LE2_TH.png, id=274, 1975.38pt x 1255.69125pt>
+<graphics/bad.png, id=323, 1078.0275pt x 871.255pt>
+File: graphics/bad.png Graphic file (type png)
+<use graphics/bad.png>
+Package pdftex.def Info: graphics/bad.png  used on input line 44.
+(pdftex.def)             Requested size: 217.37827pt x 175.68369pt.
+<graphics/good.png, id=324, 1078.0275pt x 871.255pt>
+File: graphics/good.png Graphic file (type png)
+<use graphics/good.png>
+Package pdftex.def Info: graphics/good.png  used on input line 51.
+(pdftex.def)             Requested size: 217.37827pt x 175.68369pt.
+Package cleveref Info: loaded `ngerman' language definitions on input line 62.
+ [8]
+<graphics/LE2_TH.png, id=337, 1975.38pt x 1255.69125pt>
 File: graphics/LE2_TH.png Graphic file (type png)
 <use graphics/LE2_TH.png>
-Package pdftex.def Info: graphics/LE2_TH.png  used on input line 54.
-(pdftex.def)             Requested size: 136.9565pt x 87.04515pt.
-<graphics/LE2_IP.png, id=275, 1918.16624pt x 1233.85968pt>
-File: graphics/LE2_IP.png Graphic file (type png)
-<use graphics/LE2_IP.png>
-Package pdftex.def Info: graphics/LE2_IP.png  used on input line 61.
-(pdftex.def)             Requested size: 136.9565pt x 88.09227pt.
+Package pdftex.def Info: graphics/LE2_TH.png  used on input line 70.
+(pdftex.def)             Requested size: 144.92345pt x 92.12262pt.
+<graphics/LE2_wCAV.png, id=338, 2276.505pt x 1356.56813pt>
 File: graphics/LE2_wCAV.png Graphic file (type png)
 <use graphics/LE2_wCAV.png>
-Package pdftex.def Info: graphics/LE2_wCAV.png  used on input line 68.
-(pdftex.def)             Requested size: 136.9565pt x 81.11942pt.
- [8] [9 </usr/share/texlive/texmf-dist/tex/latex/mwe/example-image-a.pdf> <./gr
-aphics/LE2_TH.png> <./graphics/LE2_IP.png>]) (./sections/methods.tex [10]
+Package pdftex.def Info: graphics/LE2_wCAV.png  used on input line 77.
+(pdftex.def)             Requested size: 144.92345pt x 86.35846pt.
+<graphics/LE2_G.png, id=339, 2116.15594pt x 1277.52281pt>
+File: graphics/LE2_G.png Graphic file (type png)
+<use graphics/LE2_G.png>
+Package pdftex.def Info: graphics/LE2_G.png  used on input line 84.
+(pdftex.def)             Requested size: 144.92345pt x 87.48639pt.
+Package cleveref Info: loaded `ngerman' language definitions on input line 96.
+ [9 <./graphics/bad.png> <./graphics/good.png>]
+<example-image-a.pdf, id=351, 321.2pt x 240.9pt>
+File: example-image-a.pdf Graphic file (type pdf)
+<use example-image-a.pdf>
+Package pdftex.def Info: example-image-a.pdf  used on input line 100.
+(pdftex.def)             Requested size: 226.43771pt x 169.83084pt.
+Package cleveref Info: loaded `ngerman' language definitions on input line 142.
+
+ [10 <./graphics/LE2_TH.png> <./graphics/LE2_wCAV.png> <./graphics/LE2_G.png> <
+/usr/share/texlive/texmf-dist/tex/latex/mwe/example-image-a.pdf>])
+(./sections/methods.tex
+Package cleveref Info: loaded `ngerman' language definitions on input line 1.
+ [11]
 chapter 3.
 
-Overfull \hbox (12.78807pt too wide) in paragraph at lines 6--23
+Overfull \hbox (37.85185pt too wide) in paragraph at lines 10--27
  [][] 
  []
 
-<graphics/ebenen.pdf, id=309, 361.35pt x 120.45pt>
+
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 34.
+
+[12
+
+]
+<graphics/ebenen.pdf, id=387, 360.34625pt x 146.5475pt>
 File: graphics/ebenen.pdf Graphic file (type pdf)
 <use graphics/ebenen.pdf>
-Package pdftex.def Info: graphics/ebenen.pdf  used on input line 34.
-(pdftex.def)             Requested size: 385.17873pt x 128.39316pt.
-[11
-
-]) (./sections/results.tex [12 <./graphics/ebenen.pdf>]
+Package pdftex.def Info: graphics/ebenen.pdf  used on input line 44.
+(pdftex.def)             Requested size: 407.58513pt x 165.75772pt.
+Package cleveref Info: loaded `ngerman' language definitions on input line 50.
+ [13 <./graphics/ebenen.pdf>]) (./sections/results.tex
+Package cleveref Info: loaded `ngerman' language definitions on input line 1.
+ [14]
 chapter 4.
-<graphics/grouped_efficiency_delta.pdf, id=341, 696.33778pt x 269.70764pt>
-File: graphics/grouped_efficiency_delta.pdf Graphic file (type pdf)
-<use graphics/grouped_efficiency_delta.pdf>
-Package pdftex.def Info: graphics/grouped_efficiency_delta.pdf  used on input l
-ine 5.
-(pdftex.def)             Requested size: 427.97928pt x 165.76837pt.
-<graphics/grouped_massflow_ratio_3x1.pdf, id=342, 687.94803pt x 412.80223pt>
+<graphics/grouped_massflow_ratio_3x1.pdf, id=425, 557.72324pt x 275.48921pt>
 File: graphics/grouped_massflow_ratio_3x1.pdf Graphic file (type pdf)
 <use graphics/grouped_massflow_ratio_3x1.pdf>
 Package pdftex.def Info: graphics/grouped_massflow_ratio_3x1.pdf  used on input
- line 11.
-(pdftex.def)             Requested size: 427.97928pt x 256.81027pt.
+ line 7.
+(pdftex.def)             Requested size: 362.30173pt x 178.96077pt.
+
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 16.
+
+[15
+
+ <./graphics/grouped_massflow_ratio_3x1.pdf>]
+<graphics/grouped_pressure_ratio_3x1.pdf, id=455, 560.75017pt x 275.48921pt>
+File: graphics/grouped_pressure_ratio_3x1.pdf Graphic file (type pdf)
+<use graphics/grouped_pressure_ratio_3x1.pdf>
+Package pdftex.def Info: graphics/grouped_pressure_ratio_3x1.pdf  used on input
+ line 24.
+(pdftex.def)             Requested size: 362.30173pt x 178.00235pt.
+
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<graphics/matrix_3x4_LE2_all_cases.pdf, id=343, 713.08345pt x 829.61948pt>
-File: graphics/matrix_3x4_LE2_all_cases.pdf Graphic file (type pdf)
-<use graphics/matrix_3x4_LE2_all_cases.pdf>
-Package pdftex.def Info: graphics/matrix_3x4_LE2_all_cases.pdf  used on input l
-ine 20.
-(pdftex.def)             Requested size: 427.97928pt x 497.92744pt.
 
-LaTeX Warning: `!h' float specifier changed to `!ht'.
+Underfull \hbox (badness 10000) in paragraph at lines 29--30
 
-<graphics/matrix_3x4_LE3_all_cases.pdf, id=344, 713.08345pt x 829.61948pt>
-File: graphics/matrix_3x4_LE3_all_cases.pdf Graphic file (type pdf)
-<use graphics/matrix_3x4_LE3_all_cases.pdf>
-Package pdftex.def Info: graphics/matrix_3x4_LE3_all_cases.pdf  used on input l
-ine 28.
-(pdftex.def)             Requested size: 427.97928pt x 497.92744pt.
+ []
 
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-<graphics/matrix_3x4_LE4_all_cases.pdf, id=345, 713.08345pt x 829.61948pt>
-File: graphics/matrix_3x4_LE4_all_cases.pdf Graphic file (type pdf)
-<use graphics/matrix_3x4_LE4_all_cases.pdf>
-Package pdftex.def Info: graphics/matrix_3x4_LE4_all_cases.pdf  used on input l
+<graphics/grouped_efficiency_delta.pdf, id=457, 562.63937pt x 269.70764pt>
+File: graphics/grouped_efficiency_delta.pdf Graphic file (type pdf)
+<use graphics/grouped_efficiency_delta.pdf>
+Package pdftex.def Info: graphics/grouped_efficiency_delta.pdf  used on input l
 ine 36.
-(pdftex.def)             Requested size: 427.97928pt x 497.92744pt.
+(pdftex.def)             Requested size: 362.30173pt x 173.67406pt.
+Package cleveref Info: loaded `ngerman' language definitions on input line 40.
+[16]
+Package cleveref Info: loaded `ngerman' language definitions on input line 42.
+ [17 <./graphics/grouped_pressure_ratio_3x1.pdf> <./graphics/grouped_efficiency
+_delta.pdf>]
+<graphics/matrix_3x4_out_LE2_all_cases.pdf, id=518, 646.81187pt x 638.14006pt>
+File: graphics/matrix_3x4_out_LE2_all_cases.pdf Graphic file (type pdf)
+<use graphics/matrix_3x4_out_LE2_all_cases.pdf>
+Package pdftex.def Info: graphics/matrix_3x4_out_LE2_all_cases.pdf  used on inp
+ut line 56.
+(pdftex.def)             Requested size: 407.58513pt x 402.13748pt.
+
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<graphics/blade_loading_3x3_LE2_all_cases.pdf, id=346, 736.61386pt x 660.5464pt
->
-File: graphics/blade_loading_3x3_LE2_all_cases.pdf Graphic file (type pdf)
-<use graphics/blade_loading_3x3_LE2_all_cases.pdf>
-Package pdftex.def Info: graphics/blade_loading_3x3_LE2_all_cases.pdf  used on 
-input line 44.
-(pdftex.def)             Requested size: 427.97928pt x 383.79248pt.
+Package cleveref Info: loaded `ngerman' language definitions on input line 61.
+[18]
+Package cleveref Info: loaded `ngerman' language definitions on input line 63.
+ [19 <./graphics/matrix_3x4_out_LE2_all_cases.pdf>]
+Package cleveref Info: loaded `ngerman' language definitions on input line 73.
+ [20]
+<graphics/matrix_3x4_out_LE3_all_cases.pdf, id=627, 646.81187pt x 638.14006pt>
+File: graphics/matrix_3x4_out_LE3_all_cases.pdf Graphic file (type pdf)
+<use graphics/matrix_3x4_out_LE3_all_cases.pdf>
+Package pdftex.def Info: graphics/matrix_3x4_out_LE3_all_cases.pdf  used on inp
+ut line 79.
+(pdftex.def)             Requested size: 407.58513pt x 402.13748pt.
+Package cleveref Info: loaded `ngerman' language definitions on input line 85.
+ [21 <./graphics/matrix_3x4_out_LE3_all_cases.pdf>]
+<graphics/matrix_3x4_out_LE4_all_cases.pdf, id=725, 653.70389pt x 638.14006pt>
+File: graphics/matrix_3x4_out_LE4_all_cases.pdf Graphic file (type pdf)
+<use graphics/matrix_3x4_out_LE4_all_cases.pdf>
+Package pdftex.def Info: graphics/matrix_3x4_out_LE4_all_cases.pdf  used on inp
+ut line 98.
+(pdftex.def)             Requested size: 407.58513pt x 397.88231pt.
+
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<graphics/blade_loading_3x3_LE3_all_cases.pdf, id=347, 730.87366pt x 660.5464pt
->
-File: graphics/blade_loading_3x3_LE3_all_cases.pdf Graphic file (type pdf)
-<use graphics/blade_loading_3x3_LE3_all_cases.pdf>
-Package pdftex.def Info: graphics/blade_loading_3x3_LE3_all_cases.pdf  used on 
-input line 51.
-(pdftex.def)             Requested size: 427.97928pt x 386.80614pt.
+Package cleveref Info: loaded `ngerman' language definitions on input line 106.
+
+[22]
+Package cleveref Info: loaded `ngerman' language definitions on input line 109.
+
+ [23 <./graphics/matrix_3x4_out_LE4_all_cases.pdf>]
+Package cleveref Info: loaded `ngerman' language definitions on input line 135.
+
+ [24]
+<graphics/entropy_inlet_to_outlet_3_designs_vs_ref.pdf, id=838, 486.12053pt x 2
+73.58209pt>
+File: graphics/entropy_inlet_to_outlet_3_designs_vs_ref.pdf Graphic file (type 
+pdf)
+<use graphics/entropy_inlet_to_outlet_3_designs_vs_ref.pdf>
+Package pdftex.def Info: graphics/entropy_inlet_to_outlet_3_designs_vs_ref.pdf 
+ used on input line 138.
+(pdftex.def)             Requested size: 317.01141pt x 178.41902pt.
+Package cleveref Info: loaded `ngerman' language definitions on input line 148.
+
+ [25 <./graphics/entropy_inlet_to_outlet_3_designs_vs_ref.pdf>]
+<./graphics/h2s_3x3_LE2-LE4_Ttot_s_eta_out.pdf, id=884, 646.81187pt x 637.58202
+pt>
+File: ./graphics/h2s_3x3_LE2-LE4_Ttot_s_eta_out.pdf Graphic file (type pdf)
+<use ./graphics/h2s_3x3_LE2-LE4_Ttot_s_eta_out.pdf>
+Package pdftex.def Info: ./graphics/h2s_3x3_LE2-LE4_Ttot_s_eta_out.pdf  used on
+ input line 152.
+(pdftex.def)             Requested size: 407.58513pt x 401.78581pt.
+Package cleveref Info: loaded `ngerman' language definitions on input line 158.
+
+ [26 <./graphics/h2s_3x3_LE2-LE4_Ttot_s_eta_out.pdf>]
+<graphics/blade_loading_cp_3x3_LA2-LA4_entropy_cases.pdf, id=956, 648.19778pt x
+ 633.62582pt>
+File: graphics/blade_loading_cp_3x3_LA2-LA4_entropy_cases.pdf Graphic file (typ
+e pdf)
+<use graphics/blade_loading_cp_3x3_LA2-LA4_entropy_cases.pdf>
+Package pdftex.def Info: graphics/blade_loading_cp_3x3_LA2-LA4_entropy_cases.pd
+f  used on input line 169.
+(pdftex.def)             Requested size: 407.58513pt x 398.42258pt.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 170.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 170.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 170.
+
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<graphics/blade_loading_3x3_LE4_all_cases.pdf, id=348, 736.61386pt x 660.5464pt
->
-File: graphics/blade_loading_3x3_LE4_all_cases.pdf Graphic file (type pdf)
-<use graphics/blade_loading_3x3_LE4_all_cases.pdf>
-Package pdftex.def Info: graphics/blade_loading_3x3_LE4_all_cases.pdf  used on 
-input line 58.
-(pdftex.def)             Requested size: 427.97928pt x 383.79248pt.
+<graphics/blade_loading_cp_3x3_LE2-LE4_entropy_cases.pdf, id=957, 640.6226pt x 
+633.62582pt>
+File: graphics/blade_loading_cp_3x3_LE2-LE4_entropy_cases.pdf Graphic file (typ
+e pdf)
+<use graphics/blade_loading_cp_3x3_LE2-LE4_entropy_cases.pdf>
+Package pdftex.def Info: graphics/blade_loading_cp_3x3_LE2-LE4_entropy_cases.pd
+f  used on input line 176.
+(pdftex.def)             Requested size: 407.58513pt x 403.15039pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-) (./sections/discussion.tex [13
+Package cleveref Info: loaded `ngerman' language definitions on input line 186.
 
- <./graphics/grouped_efficiency_delta.pdf>]
-[14 <./graphics/grouped_massflow_ratio_3x1.pdf>] [15 <./graphics/matrix_3x4_LE2
-_all_cases.pdf>] [16 <./graphics/matrix_3x4_LE3_all_cases.pdf>] [17 <./graphics
-/matrix_3x4_LE4_all_cases.pdf>] [18 <./graphics/blade_loading_3x3_LE2_all_cases
-.pdf>] [19 <./graphics/blade_loading_3x3_LE3_all_cases.pdf>] [20 <./graphics/bl
-ade_loading_3x3_LE4_all_cases.pdf>]
+[27]) (./sections/conclusions.tex
+Package cleveref Info: loaded `ngerman' language definitions on input line 1.
+ [28 <./graphics/blade_loading_cp_3x3_LA2-LA4_entropy_cases.pdf>]
+Package cleveref Info: loaded `ngerman' language definitions on input line 1.
+ [29 <./graphics/blade_loading_cp_3x3_LE2-LE4_entropy_cases.pdf>]
 chapter 5.
-) (./sections/conclusions.tex [21
 
-]
-chapter 6.
-) (./thesis.bbl [22
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 18.
 
-]
+[30
+
+]) (./thesis.bbl
+Package cleveref Info: loaded `ngerman' language definitions on input line 1.
+Package microtype Info: Character `029' is missing
+(microtype)             in font `T1/lmr/m/sc/12'.
+(microtype)             Ignoring protrusion settings for this character.
+ [31]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
 5.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
@@ -1787,40 +1953,51 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-) [23
 
-]
-(./thesis.aux)
+
+Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 76.
+
+[32
+
+])
+Package cleveref Info: loaded `ngerman' language definitions on input line 77.
+ [33] (./thesis.aux
+Package cleveref Info: loaded `ngerman' language definitions on input line 11.
+)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 50725 strings out of 469388
- 1162360 string characters out of 5466080
- 1909052 words of memory out of 5000000
- 78341 multiletter control sequences out of 15000+600000
- 698375 words of font info for 174 fonts, out of 8000000 for 9000
+ 50988 strings out of 469388
+ 1167551 string characters out of 5466080
+ 1928003 words of memory out of 5000000
+ 78483 multiletter control sequences out of 15000+600000
+ 720494 words of font info for 234 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 122i,12n,121p,11219b,1232s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 122i,12n,121p,11219b,1275s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></us
-r/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/pu
-blic/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/shar
-e/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm
-/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/
-fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb
-></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/typ
-e1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss17.pfb></us
-r/share/texmf/fonts/type1/public/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/
-public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/sh
-are/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/urw/zapfding/uzdr.pfb>
-Output written on thesis.pdf (32 pages, 9886353 bytes).
+r/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/p
+ublic/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb></usr/sh
+are/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/
+lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texm
+f/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.
+pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></u
+sr/share/texmf/fonts/type1/public/lm/lmss17.pfb></usr/share/texmf/fonts/type1/p
+ublic/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/
+share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/publi
+c/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
+Output written on thesis.pdf (42 pages, 11840078 bytes).
 PDF statistics:
- 1193 PDF objects out of 1200 (max. 8388607)
- 565 compressed objects within 6 object streams
- 98 named destinations out of 1000 (max. 500000)
- 41743 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 1298 PDF objects out of 1440 (max. 8388607)
+ 770 compressed objects within 8 object streams
+ 125 named destinations out of 1000 (max. 500000)
+ 52072 words of extra memory for PDF output out of 61914 (max. 10000000)
 

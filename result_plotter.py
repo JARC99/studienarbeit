@@ -19,7 +19,7 @@ DEFAULT_SAVE_DIR = Path(
 # Each entry: (candidate_filenames_tuple, xlabel, title, scale_factor, max_xticks)
 METRICS = [
     (
-        ("alpha_out_H2S_LE2.csv",),
+        ("alpha_out_H2S_LE3.csv",),
         "Flow Angle [°]",
         "Velocity Flow Angle ACA",
         1.0,

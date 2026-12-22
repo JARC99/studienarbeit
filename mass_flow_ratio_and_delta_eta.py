@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 import re
 import tkinter as tk
-from tkinter import filedialog
+from tkinter import filedialog, simpledialog
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
@@ -37,13 +37,13 @@ plt.rcParams.update(
 )
 
 DEFAULT_RESULTS_DIR = Path("/home/jarc/Desktop/studienarbeit/Results")
-DEFAULT_VBH_CASES = ("VBH_TH", "VBH_IP", "VBH_wCAV")
+DEFAULT_VBH_CASES = ("VBH_TH", "VBH_IP", "VBH_wCAV", "VBH_G")
 DEFAULT_SAVE_DIR = (
     Path(
         r"C:\Users\PEY-YTF\Desktop\Studienarbeit\studienarbeit\halbzeit_besprechung\graphics"
     )
     if os.name == "nt"
-    else Path("/home/jarc/Desktop/studienarbeit/Latex_Thesis_2026_revLW./graphics")
+    else Path("/home/jarc/Desktop/studienarbeit/Latex_Thesis_2026_revLW/graphics")
 )
 
 CONFIG_GROUPS = (
@@ -56,14 +56,35 @@ CONFIG_GROUPS = (
     "LE2-LE3-LE4",
 )
 
-# Color denotes VBH design (one row per VBH design in the 3x1 matrix)
-DESIGN_COLORS: dict[str, tuple[str, str]] = {
-    "VBH_TH": ("VBH TH", "#00E5E5"),      # cyan
-    "VBH_IP": ("VBH IP", "#E6007E"),      # magenta
-    "VBH_wCAV": ("VBH mCAV", "#F5E600"),  # yellow
+# Display names by known folder key
+DESIGN_LABELS: dict[str, str] = {
+    "VBH_TH": "VBH k",
+    "VBH_IP": "VBH IP",
+    "VBH_wCAV": "VBH mCAV",
+    "VBH_G": "VBH G",
 }
 
-# Shape denotes VBH2 (LE2), VBH3 (LE3), VBH4 (LE4)
+# Positional palette: 1st = cyan, 2nd = magenta, 3rd = yellow, 4th = green
+PALETTE_HEX: tuple[str, ...] = (
+    "#00E5E5",  # 0: cyan
+    "#E6007E",  # 1: magenta
+    "#F5E600",  # 2: yellow
+    "#00D800",  # 3: green
+    "#3B82F6",  # 4+: blue
+    "#FF7F0E",  # 5+: orange
+)
+
+# Positional markers for efficiency plot: 0 = circle, 1 = square, 2 = plus, 3 = diamond
+PALETTE_MARKERS: tuple[str, ...] = (
+    "o",  # 0: circle
+    "s",  # 1: square
+    "P",  # 2: plus
+    "D",  # 3: diamond
+    "^",  # 4+: triangle up
+    "v",  # 5+: triangle down
+)
+
+# Shape denotes VBH2 (LE2), VBH3 (LE3), VBH4 (LE4) in the mass-flow / pressure-ratio matrices
 VBH_STAGE_SHAPES: dict[str, tuple[str, str, float]] = {
     "VBH2": ("VBH2", "o", 46.0),
     "VBH3": ("VBH3", "s", 44.0),
@@ -85,6 +106,141 @@ RATIO_KEYS_BY_STAGE: dict[str, tuple[str, ...]] = {
         "ratioMassFlowCAV4VBHLE4",
     ),
 }
+
+PRESSURE_RATIO_KEYS_BY_STAGE: dict[str, tuple[str, ...]] = {
+    "VBH2": (
+        "pressureRatioVBH2",
+        "pressureRatio VBH2",
+        "pressureRatioVBH LE2",
+        "pressureRatio VBH LE2",
+        "ratioPressureVBH2",
+        "prVBH2",
+        "pr_vbh2",
+    ),
+    "VBH3": (
+        "pressureRatioVBH3",
+        "pressureRatio VBH3",
+        "pressureRatioVBH LE3",
+        "pressureRatio VBH LE3",
+        "ratioPressureVBH3",
+        "prVBH3",
+        "pr_vbh3",
+    ),
+    "VBH4": (
+        "pressureRatioVBH4",
+        "pressureRatio VBH4",
+        "pressureRatioVBH LE4",
+        "pressureRatio VBH LE4",
+        "ratioPressureVBH4",
+        "prVBH4",
+        "pr_vbh4",
+    ),
+}
+
+
+def format_vbh_display_name(vbh_key: str) -> str:
+    """Return thesis display label for a VBH folder key."""
+    if vbh_key in DESIGN_LABELS:
+        return DESIGN_LABELS[vbh_key]
+    return re.sub(r"\bwCAV\b", "mCAV", vbh_key.replace("_", " "), flags=re.IGNORECASE)
+
+
+def build_design_color_map(
+    design_order: tuple[str, ...] | list[str],
+) -> dict[str, str]:
+    """Map each selected design dynamically by position: cyan, magenta, yellow, green, ..."""
+    return {
+        design_key: PALETTE_HEX[idx % len(PALETTE_HEX)]
+        for idx, design_key in enumerate(design_order)
+    }
+
+
+def build_design_marker_map(
+    design_order: tuple[str, ...] | list[str],
+) -> dict[str, str]:
+    """Map each selected design dynamically by position: circle, square, plus, diamond, ..."""
+    return {
+        design_key: PALETTE_MARKERS[idx % len(PALETTE_MARKERS)]
+        for idx, design_key in enumerate(design_order)
+    }
+
+
+def _normalize_vbh_token(raw: str) -> str:
+    """Normalize user-entered VBH design token to canonical folder key where possible."""
+    cleaned = raw.strip()
+    if not cleaned:
+        return ""
+    lowered = cleaned.lower().replace("-", "_").replace(" ", "_")
+    alias_map = {
+        "vbh_ip": "VBH_IP",
+        "vbhip": "VBH_IP",
+        "ip": "VBH_IP",
+        "vbh_th": "VBH_TH",
+        "vbhth": "VBH_TH",
+        "vbh_k": "VBH_TH",
+        "vbhk": "VBH_TH",
+        "th": "VBH_TH",
+        "k": "VBH_TH",
+        "vbh_wcav": "VBH_wCAV",
+        "vbh_mcav": "VBH_wCAV",
+        "vbhwcav": "VBH_wCAV",
+        "vbhmcav": "VBH_wCAV",
+        "wcav": "VBH_wCAV",
+        "mcav": "VBH_wCAV",
+        "vbh_g": "VBH_G",
+        "vbhg": "VBH_G",
+        "g": "VBH_G",
+    }
+    return alias_map.get(lowered, cleaned)
+
+
+def prompt_vbh_selection(
+    parent: tk.Misc,
+    available_cases: list[tuple[str, Path]],
+) -> list[tuple[str, Path]] | None:
+    """Prompt user to pick which VBH designs to plot (comma-separated or 'all')."""
+    if not available_cases:
+        return None
+
+    available_keys = [name for name, _ in available_cases]
+    default_input = ", ".join(available_keys)
+    options_lines = "\n".join(
+        f"  - {name} ({format_vbh_display_name(name)})" for name, _ in available_cases
+    )
+
+    response = simpledialog.askstring(
+        "Select VBH Designs",
+        f"Enter VBH designs to plot in desired order (0: circle/cyan, 1: square/magenta, 2: plus/yellow, 3: diamond/green):\n"
+        f"Available:\n{options_lines}",
+        initialvalue=default_input,
+        parent=parent,
+    )
+    if response is None:
+        return None
+
+    text = response.strip()
+    if not text or text.lower() in {"all", "*"}:
+        return available_cases
+
+    requested_tokens = [
+        _normalize_vbh_token(tok) for tok in re.split(r"[,\s;]+", text) if tok.strip()
+    ]
+    selected_map = dict(available_cases)
+    filtered: list[tuple[str, Path]] = []
+    seen_keys: set[str] = set()
+
+    for tok in requested_tokens:
+        if tok in selected_map and tok not in seen_keys:
+            filtered.append((tok, selected_map[tok]))
+            seen_keys.add(tok)
+        elif tok not in available_keys:
+            print(f"[Warning] Requested VBH design '{tok}' not found in available folders.")
+
+    if not filtered:
+        print("[Warning] No matching VBH designs selected; plotting all available designs.")
+        return available_cases
+
+    return filtered
 
 
 def extract_stage_tokens(name: str) -> list[str]:
@@ -136,6 +292,25 @@ def extract_ratio_value(vars_map: dict[str, float], stage_key: str) -> float:
     return float("nan")
 
 
+def extract_pressure_ratio_value(vars_map: dict[str, float], stage_key: str) -> float:
+    """Lookup numeric pressure ratio for VBH2, VBH3, or VBH4."""
+    lower_map = {k.strip().lower(): v for k, v in vars_map.items()}
+    for candidate in PRESSURE_RATIO_KEYS_BY_STAGE.get(stage_key, ()):
+        val = lower_map.get(candidate.strip().lower(), float("nan"))
+        if np.isfinite(val):
+            return float(val)
+
+    stage_num = stage_key.replace("VBH", "")
+    for key_low, val in lower_map.items():
+        if not np.isfinite(val):
+            continue
+        if ("pressure" in key_low or "pr" in key_low) and (
+            f"vbh{stage_num}" in key_low or f"le{stage_num}" in key_low
+        ):
+            return float(val)
+    return float("nan")
+
+
 def group_x_positions(
     n_points: int,
     center: float,
@@ -151,7 +326,9 @@ def group_x_positions(
     if n_points == 1:
         return np.array([center], dtype=float)
     effective_span = step * (n_points - 1) if step is not None else span
-    return np.linspace(center - effective_span / 2.0, center + effective_span / 2.0, n_points)
+    return np.linspace(
+        center - effective_span / 2.0, center + effective_span / 2.0, n_points
+    )
 
 
 def add_case_separators(ax: plt.Axes, n_groups: int) -> None:
@@ -162,31 +339,40 @@ def add_case_separators(ax: plt.Axes, n_groups: int) -> None:
         if idx % 2 == 1:
             ax.axvspan(left_x, right_x, color="#F2F4F7", alpha=0.85, zorder=0)
         if idx > 0:
-            ax.axvline(left_x, color="#B8B8B8", linestyle="-", linewidth=0.85, zorder=1)
+            ax.axvline(
+                left_x, color="#B8B8B8", linestyle="-", linewidth=0.85, zorder=1
+            )
 
 
 def collect_metrics(
     results_dir: Path,
+    selected_designs: tuple[str, ...] | list[str] = DEFAULT_VBH_CASES,
 ) -> tuple[
     dict[str, dict[str, list[float]]],
+    dict[str, dict[str, dict[str, list[float]]]],
     dict[str, dict[str, dict[str, list[float]]]],
 ]:
     """
     Collect:
-1. eff_data[design][config] = list of delta isentropic efficiency [%]
-2. mf_ratio_data[design][config][vbh_stage] = list of mass flow ratios for VBH2 / VBH3 / VBH4
+    1. eff_data[design][config] = list of delta isentropic efficiency [%]
+    2. mf_ratio_data[design][config][vbh_stage] = list of mass flow ratios for VBH2 / VBH3 / VBH4
+    3. pr_ratio_data[design][config][vbh_stage] = list of pressure ratios for VBH2 / VBH3 / VBH4
     """
     ref_dir = results_dir / "Reference_Setup"
     ref_table_path = ref_dir / "table.csv"
     ref_vars = parse_table_csv(ref_table_path) if ref_table_path.exists() else {}
     ref_eff = ref_vars.get("isentropicEfficiency", float("nan"))
 
-    eff_data: dict[str, dict[str, list[float]]] = {d: {} for d in DEFAULT_VBH_CASES}
+    designs_tuple = tuple(selected_designs)
+    eff_data: dict[str, dict[str, list[float]]] = {d: {} for d in designs_tuple}
     mf_ratio_data: dict[str, dict[str, dict[str, list[float]]]] = {
-        d: {} for d in DEFAULT_VBH_CASES
+        d: {} for d in designs_tuple
+    }
+    pr_ratio_data: dict[str, dict[str, dict[str, list[float]]]] = {
+        d: {} for d in designs_tuple
     }
 
-    for design in DEFAULT_VBH_CASES:
+    for design in designs_tuple:
         case_dir = results_dir / design
         if not case_dir.is_dir():
             continue
@@ -214,18 +400,27 @@ def collect_metrics(
                         cfg_label, {}
                     ).setdefault(stage_key, []).append(r_val)
 
-    return eff_data, mf_ratio_data
+                pr_val = extract_pressure_ratio_value(vars_map, stage_key)
+                if np.isfinite(pr_val):
+                    pr_ratio_data.setdefault(design, {}).setdefault(
+                        cfg_label, {}
+                    ).setdefault(stage_key, []).append(pr_val)
+
+    return eff_data, mf_ratio_data, pr_ratio_data
 
 
 def plot_efficiency_grouped(
     eff_data: dict[str, dict[str, list[float]]],
+    design_order: tuple[str, ...] | list[str] = DEFAULT_VBH_CASES,
     save_path: Path | None = None,
 ) -> None:
     """Plot efficiency difference [%] grouped by configuration with a top-center legend."""
-    fig, ax = plt.subplots(figsize=(10, 4))
+    fig, ax = plt.subplots(figsize=(8, 4))
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
+    color_map = build_design_color_map(design_order)
+    marker_map = build_design_marker_map(design_order)
     group_centers = np.arange(len(CONFIG_GROUPS), dtype=float)
     add_case_separators(ax, len(CONFIG_GROUPS))
 
@@ -239,12 +434,11 @@ def plot_efficiency_grouped(
 
     legend_handles: list[Line2D] = []
     legend_labels: list[str] = []
-    design_markers = {"VBH_TH": "o", "VBH_IP": "s", "VBH_wCAV": "P"}
     plotted_designs: set[str] = set()
 
     for idx, cfg in enumerate(CONFIG_GROUPS):
         group_points: list[tuple[str, float]] = []
-        for design_key in DEFAULT_VBH_CASES:
+        for design_key in design_order:
             for val in eff_data.get(design_key, {}).get(cfg, []):
                 group_points.append((design_key, val))
 
@@ -253,8 +447,8 @@ def plot_efficiency_grouped(
 
         xs = group_x_positions(len(group_points), group_centers[idx], step=0.32)
         for x_pos, (design_key, val) in zip(xs, group_points):
-            _, color = DESIGN_COLORS[design_key]
-            marker = design_markers.get(design_key, "o")
+            color = color_map[design_key]
+            marker = marker_map[design_key]
             ax.scatter(
                 [x_pos],
                 [val],
@@ -267,10 +461,11 @@ def plot_efficiency_grouped(
             )
             plotted_designs.add(design_key)
 
-    for design_key in DEFAULT_VBH_CASES:
+    for design_key in design_order:
         if design_key in plotted_designs:
-            disp_name, color = DESIGN_COLORS[design_key]
-            marker = design_markers.get(design_key, "o")
+            disp_name = format_vbh_display_name(design_key)
+            color = color_map[design_key]
+            marker = marker_map[design_key]
             legend_labels.append(disp_name)
             legend_handles.append(
                 Line2D(
@@ -323,36 +518,41 @@ def plot_efficiency_grouped(
         print(f"Saved PDF to: {save_path.resolve()}")
 
 
-def plot_massflow_ratio_3x1(
-    mf_ratio_data: dict[str, dict[str, dict[str, list[float]]]],
+def _plot_vbh_stage_matrix(
+    ratio_data: dict[str, dict[str, dict[str, list[float]]]],
+    ylabel_formula: str,
+    design_order: tuple[str, ...] | list[str] = DEFAULT_VBH_CASES,
     save_path: Path | None = None,
+    ylim: tuple[float, float] | None = None,
 ) -> None:
-    """
-    3x1 matrix with shared y-axis scale starting at 0,
-    colored by VBH design, and shaped by VBH2 (circle), VBH3 (square), VBH4 (triangle).
-    """
+    """Shared matrix helper for VBH stage ratios (mass flow or pressure ratio)."""
+    nrows = max(len(design_order), 1)
     fig, axes = plt.subplots(
-        nrows=3,
+        nrows=nrows,
         ncols=1,
         sharex=True,
         sharey=True,
-        figsize=(10, 6),
+        figsize=(8, 4 / nrows * nrows),
+        squeeze=False,
     )
 
+    color_map = build_design_color_map(design_order)
     group_centers = np.arange(len(CONFIG_GROUPS), dtype=float)
     used_stages: set[str] = set()
+    all_vals: list[float] = []
 
-    for row_idx, design_key in enumerate(DEFAULT_VBH_CASES):
-        ax = axes[row_idx]
+    for row_idx, design_key in enumerate(design_order):
+        ax = axes[row_idx, 0]
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
 
         add_case_separators(ax, len(CONFIG_GROUPS))
 
-        disp_name, color = DESIGN_COLORS[design_key]
+        disp_name = format_vbh_display_name(design_key)
+        color = color_map[design_key]
 
         for col_idx, cfg in enumerate(CONFIG_GROUPS):
-            stage_map = mf_ratio_data.get(design_key, {}).get(cfg, {})
+            stage_map = ratio_data.get(design_key, {}).get(cfg, {})
             stage_points: list[tuple[str, float]] = []
             for stage_key in ("VBH2", "VBH3", "VBH4"):
                 for val in stage_map.get(stage_key, []):
@@ -375,15 +575,24 @@ def plot_massflow_ratio_3x1(
                     zorder=4,
                 )
                 used_stages.add(stage_key)
+                all_vals.append(float(val))
 
-        ax.set_ylabel(
-            f"{disp_name}\n" + r"$\dot{m}_{\mathrm{VBH}} / \dot{m}_{\mathrm{CAV}}$"
-        )
+        ax.set_ylabel(f"{disp_name}\n" + ylabel_formula)
 
-    axes[-1].set_ylim(bottom=0.0)
-    axes[-1].set_xticks(group_centers)
-    axes[-1].set_xticklabels(CONFIG_GROUPS)
-    axes[-1].set_xlim(-0.5, len(CONFIG_GROUPS) - 0.5)
+    if ylim is not None:
+        axes[-1, 0].set_ylim(*ylim)
+    elif all_vals:
+        vmin, vmax = min(all_vals), max(all_vals)
+        span = max(vmax - vmin, 0.04)
+        pad = 0.25 * span
+        axes[-1, 0].set_ylim(vmin - pad, vmax + pad)
+    else:
+        axes[-1, 0].set_ylim(bottom=0.0)
+
+    axes[-1, 0].yaxis.set_major_locator(plt.MaxNLocator(nbins=4))
+    axes[-1, 0].set_xticks(group_centers)
+    axes[-1, 0].set_xticklabels(CONFIG_GROUPS)
+    axes[-1, 0].set_xlim(-0.5, len(CONFIG_GROUPS) - 0.5)
 
     stage_handles: list[Line2D] = []
     stage_labels: list[str] = []
@@ -422,11 +631,11 @@ def plot_massflow_ratio_3x1(
         leg.get_frame().set_linewidth(0.75)
 
     fig.subplots_adjust(
-        left=0.105,
+        left=0.12,
         right=0.988,
-        top=0.935,
-        bottom=0.075,
-        hspace=0.15,
+        top=0.88,
+        bottom=0.09,
+        hspace=0.18,
     )
 
     if save_path:
@@ -435,6 +644,44 @@ def plot_massflow_ratio_3x1(
             save_path, format="pdf", dpi=600, bbox_inches="tight", pad_inches=0.03
         )
         print(f"Saved PDF to: {save_path.resolve()}")
+
+
+def plot_massflow_ratio_matrix(
+    mf_ratio_data: dict[str, dict[str, dict[str, list[float]]]],
+    design_order: tuple[str, ...] | list[str] = DEFAULT_VBH_CASES,
+    save_path: Path | None = None,
+) -> None:
+    """
+    Matrix with shared y-axis scale starting at 0,
+    colored dynamically by selection order (cyan, magenta, yellow, green),
+    and shaped by VBH2 (circle), VBH3 (square), VBH4 (plus).
+    """
+    _plot_vbh_stage_matrix(
+        ratio_data=mf_ratio_data,
+        ylabel_formula=r"$\dot{m}_{\mathrm{VBH}} / \dot{m}_{\mathrm{CAV}}$",
+        design_order=design_order,
+        save_path=save_path,
+        ylim=None,
+    )
+
+
+def plot_pressure_ratio_matrix(
+    pr_ratio_data: dict[str, dict[str, dict[str, list[float]]]],
+    design_order: tuple[str, ...] | list[str] = DEFAULT_VBH_CASES,
+    save_path: Path | None = None,
+) -> None:
+    """
+    Matrix for VBH pressure ratios zoomed around ~1.0 so small differences are visible,
+    colored dynamically by selection order (cyan, magenta, yellow, green),
+    and shaped by VBH2 (circle), VBH3 (square), VBH4 (plus).
+    """
+    _plot_vbh_stage_matrix(
+        ratio_data=pr_ratio_data,
+        ylabel_formula=r"$\pi_{\mathrm{t,VBH}}$ [-]",
+        design_order=design_order,
+        save_path=save_path,
+        ylim=(0.90, 1.12),
+    )
 
 
 if __name__ == "__main__":
@@ -448,23 +695,51 @@ if __name__ == "__main__":
             title="Select Results Folder",
             initialdir=str(Path.home()),
         )
-        root.destroy()
         if not picked:
+            root.destroy()
             raise SystemExit(0)
         results_path = Path(picked)
-    else:
-        root.destroy()
 
-    eff_map, mf_ratio_map = collect_metrics(results_path)
+    available_cases: list[tuple[str, Path]] = []
+    for name in DEFAULT_VBH_CASES:
+        p = results_path / name
+        if p.is_dir():
+            available_cases.append((name, p))
+    for p in sorted(results_path.iterdir()):
+        if (
+            p.is_dir()
+            and p.name != "Reference_Setup"
+            and (p.name, p) not in available_cases
+        ):
+            available_cases.append((p.name, p))
+
+    selected_cases = prompt_vbh_selection(root, available_cases)
+    root.destroy()
+
+    if not selected_cases:
+        raise SystemExit(0)
+
+    selected_keys = tuple(name for name, _ in selected_cases)
+    eff_map, mf_ratio_map, pr_ratio_map = collect_metrics(
+        results_path, selected_designs=selected_keys
+    )
 
     plot_efficiency_grouped(
         eff_map,
+        design_order=selected_keys,
         save_path=DEFAULT_SAVE_DIR / "grouped_efficiency_delta.pdf",
     )
 
-    plot_massflow_ratio_3x1(
+    plot_massflow_ratio_matrix(
         mf_ratio_map,
-        save_path=DEFAULT_SAVE_DIR / "grouped_massflow_ratio_3x1.pdf",
+        design_order=selected_keys,
+        save_path=DEFAULT_SAVE_DIR / f"grouped_massflow_ratio_{len(selected_keys)}x1.pdf",
+    )
+
+    plot_pressure_ratio_matrix(
+        pr_ratio_map,
+        design_order=selected_keys,
+        save_path=DEFAULT_SAVE_DIR / f"grouped_pressure_ratio_{len(selected_keys)}x1.pdf",
     )
 
     plt.show()
