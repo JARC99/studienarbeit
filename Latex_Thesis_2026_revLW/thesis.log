@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.15)  21 DEC 2026 17:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.15)  22 DEC 2026 15:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1643,29 +1643,27 @@ ine 52.
 [7
 
 ] (./sections/nomenclature.tex
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 3
-6.
- (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
-File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-ignored error: Infinite glue shrinkage found in box being split
 
 Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
 less.
 (fancyhdr)                Please consider using the `twoside' option on input l
-ine 40.
+ine 72.
 
 [8
 
 
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/
-dvips/lm/lm-ts1.enc}]
+dvips/lm/lm-mathsy.enc}]
 Package babel Info: 'ngerman' activates 'ngerman' shorthands.
-(babel)             Reported on input line 71.
-Package cleveref Info: loaded `ngerman' language definitions on input line 71.
- [9{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]) (./sections/introducti
-on.tex
+(babel)             Reported on input line 75.
+Package cleveref Info: loaded `ngerman' language definitions on input line 75.
+ [9]) (./sections/introduction.tex
 chapter 1.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
+3.
+(/usr/share/texmf/tex/latex/lm/ts1lmr.fd
+File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 
 Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
 less.
@@ -1675,7 +1673,7 @@ ine 19.
 [1
 
 
-]
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
 <graphics/vbh_diagram.png, id=237, 577.15625pt x 507.8975pt>
 File: graphics/vbh_diagram.png Graphic file (type png)
 <use graphics/vbh_diagram.png>
@@ -1734,33 +1732,33 @@ Package pdftex.def Info: graphics/good.png  used on input line 51.
 (pdftex.def)             Requested size: 217.37827pt x 175.68369pt.
 Package cleveref Info: loaded `ngerman' language definitions on input line 62.
  [8]
-<graphics/LE2_TH.png, id=337, 1975.38pt x 1255.69125pt>
+<graphics/LE2_TH.png, id=336, 1975.38pt x 1255.69125pt>
 File: graphics/LE2_TH.png Graphic file (type png)
 <use graphics/LE2_TH.png>
 Package pdftex.def Info: graphics/LE2_TH.png  used on input line 70.
 (pdftex.def)             Requested size: 144.92345pt x 92.12262pt.
-<graphics/LE2_wCAV.png, id=338, 2276.505pt x 1356.56813pt>
+<graphics/LE2_wCAV.png, id=337, 2276.505pt x 1356.56813pt>
 File: graphics/LE2_wCAV.png Graphic file (type png)
 <use graphics/LE2_wCAV.png>
 Package pdftex.def Info: graphics/LE2_wCAV.png  used on input line 77.
 (pdftex.def)             Requested size: 144.92345pt x 86.35846pt.
-<graphics/LE2_G.png, id=339, 2116.15594pt x 1277.52281pt>
+<graphics/LE2_G.png, id=338, 2116.15594pt x 1277.52281pt>
 File: graphics/LE2_G.png Graphic file (type png)
 <use graphics/LE2_G.png>
 Package pdftex.def Info: graphics/LE2_G.png  used on input line 84.
 (pdftex.def)             Requested size: 144.92345pt x 87.48639pt.
 Package cleveref Info: loaded `ngerman' language definitions on input line 96.
  [9 <./graphics/bad.png> <./graphics/good.png>]
-<example-image-a.pdf, id=351, 321.2pt x 240.9pt>
-File: example-image-a.pdf Graphic file (type pdf)
-<use example-image-a.pdf>
-Package pdftex.def Info: example-image-a.pdf  used on input line 100.
-(pdftex.def)             Requested size: 226.43771pt x 169.83084pt.
+<graphics/mesh_convergence.pdf, id=350, 375.35233pt x 251.14511pt>
+File: graphics/mesh_convergence.pdf Graphic file (type pdf)
+<use graphics/mesh_convergence.pdf>
+Package pdftex.def Info: graphics/mesh_convergence.pdf  used on input line 100.
+
+(pdftex.def)             Requested size: 226.43771pt x 151.5083pt.
 Package cleveref Info: loaded `ngerman' language definitions on input line 142.
 
  [10 <./graphics/LE2_TH.png> <./graphics/LE2_wCAV.png> <./graphics/LE2_G.png> <
-/usr/share/texlive/texmf-dist/tex/latex/mwe/example-image-a.pdf>])
-(./sections/methods.tex
+./graphics/mesh_convergence.pdf>]) (./sections/methods.tex
 Package cleveref Info: loaded `ngerman' language definitions on input line 1.
  [11]
 chapter 3.
@@ -1778,7 +1776,7 @@ ine 34.
 [12
 
 ]
-<graphics/ebenen.pdf, id=387, 360.34625pt x 146.5475pt>
+<graphics/ebenen.pdf, id=410, 360.34625pt x 146.5475pt>
 File: graphics/ebenen.pdf Graphic file (type pdf)
 <use graphics/ebenen.pdf>
 Package pdftex.def Info: graphics/ebenen.pdf  used on input line 44.
@@ -1788,7 +1786,7 @@ Package cleveref Info: loaded `ngerman' language definitions on input line 50.
 Package cleveref Info: loaded `ngerman' language definitions on input line 1.
  [14]
 chapter 4.
-<graphics/grouped_massflow_ratio_3x1.pdf, id=425, 557.72324pt x 275.48921pt>
+<graphics/grouped_massflow_ratio_3x1.pdf, id=450, 557.72324pt x 275.48921pt>
 File: graphics/grouped_massflow_ratio_3x1.pdf Graphic file (type pdf)
 <use graphics/grouped_massflow_ratio_3x1.pdf>
 Package pdftex.def Info: graphics/grouped_massflow_ratio_3x1.pdf  used on input
@@ -1803,7 +1801,7 @@ ine 16.
 [15
 
  <./graphics/grouped_massflow_ratio_3x1.pdf>]
-<graphics/grouped_pressure_ratio_3x1.pdf, id=455, 560.75017pt x 275.48921pt>
+<graphics/grouped_pressure_ratio_3x1.pdf, id=479, 560.75017pt x 275.48921pt>
 File: graphics/grouped_pressure_ratio_3x1.pdf Graphic file (type pdf)
 <use graphics/grouped_pressure_ratio_3x1.pdf>
 Package pdftex.def Info: graphics/grouped_pressure_ratio_3x1.pdf  used on input
@@ -1813,12 +1811,7 @@ Package pdftex.def Info: graphics/grouped_pressure_ratio_3x1.pdf  used on input
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 29--30
-
- []
-
-<graphics/grouped_efficiency_delta.pdf, id=457, 562.63937pt x 269.70764pt>
+<graphics/grouped_efficiency_delta.pdf, id=481, 562.63937pt x 269.70764pt>
 File: graphics/grouped_efficiency_delta.pdf Graphic file (type pdf)
 <use graphics/grouped_efficiency_delta.pdf>
 Package pdftex.def Info: graphics/grouped_efficiency_delta.pdf  used on input l
@@ -1826,10 +1819,10 @@ ine 36.
 (pdftex.def)             Requested size: 362.30173pt x 173.67406pt.
 Package cleveref Info: loaded `ngerman' language definitions on input line 40.
 [16]
-Package cleveref Info: loaded `ngerman' language definitions on input line 42.
+Package cleveref Info: loaded `ngerman' language definitions on input line 44.
  [17 <./graphics/grouped_pressure_ratio_3x1.pdf> <./graphics/grouped_efficiency
 _delta.pdf>]
-<graphics/matrix_3x4_out_LE2_all_cases.pdf, id=518, 646.81187pt x 638.14006pt>
+<graphics/matrix_3x4_out_LE2_all_cases.pdf, id=542, 646.81187pt x 638.14006pt>
 File: graphics/matrix_3x4_out_LE2_all_cases.pdf Graphic file (type pdf)
 <use graphics/matrix_3x4_out_LE2_all_cases.pdf>
 Package pdftex.def Info: graphics/matrix_3x4_out_LE2_all_cases.pdf  used on inp
@@ -1843,17 +1836,17 @@ Package cleveref Info: loaded `ngerman' language definitions on input line 61.
 [18]
 Package cleveref Info: loaded `ngerman' language definitions on input line 63.
  [19 <./graphics/matrix_3x4_out_LE2_all_cases.pdf>]
-Package cleveref Info: loaded `ngerman' language definitions on input line 73.
- [20]
-<graphics/matrix_3x4_out_LE3_all_cases.pdf, id=627, 646.81187pt x 638.14006pt>
+<graphics/matrix_3x4_out_LE3_all_cases.pdf, id=647, 646.81187pt x 638.14006pt>
 File: graphics/matrix_3x4_out_LE3_all_cases.pdf Graphic file (type pdf)
 <use graphics/matrix_3x4_out_LE3_all_cases.pdf>
 Package pdftex.def Info: graphics/matrix_3x4_out_LE3_all_cases.pdf  used on inp
 ut line 79.
 (pdftex.def)             Requested size: 407.58513pt x 402.13748pt.
-Package cleveref Info: loaded `ngerman' language definitions on input line 85.
+Package cleveref Info: loaded `ngerman' language definitions on input line 83.
+ [20]
+Package cleveref Info: loaded `ngerman' language definitions on input line 87.
  [21 <./graphics/matrix_3x4_out_LE3_all_cases.pdf>]
-<graphics/matrix_3x4_out_LE4_all_cases.pdf, id=725, 653.70389pt x 638.14006pt>
+<graphics/matrix_3x4_out_LE4_all_cases.pdf, id=749, 653.70389pt x 638.14006pt>
 File: graphics/matrix_3x4_out_LE4_all_cases.pdf Graphic file (type pdf)
 <use graphics/matrix_3x4_out_LE4_all_cases.pdf>
 Package pdftex.def Info: graphics/matrix_3x4_out_LE4_all_cases.pdf  used on inp
@@ -1863,16 +1856,13 @@ ut line 98.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-Package cleveref Info: loaded `ngerman' language definitions on input line 106.
-
-[22]
 Package cleveref Info: loaded `ngerman' language definitions on input line 109.
 
- [23 <./graphics/matrix_3x4_out_LE4_all_cases.pdf>]
-Package cleveref Info: loaded `ngerman' language definitions on input line 135.
+[22]
+Package cleveref Info: loaded `ngerman' language definitions on input line 110.
 
- [24]
-<graphics/entropy_inlet_to_outlet_3_designs_vs_ref.pdf, id=838, 486.12053pt x 2
+ [23 <./graphics/matrix_3x4_out_LE4_all_cases.pdf>]
+<graphics/entropy_inlet_to_outlet_3_designs_vs_ref.pdf, id=858, 486.12053pt x 2
 73.58209pt>
 File: graphics/entropy_inlet_to_outlet_3_designs_vs_ref.pdf Graphic file (type 
 pdf)
@@ -1880,44 +1870,50 @@ pdf)
 Package pdftex.def Info: graphics/entropy_inlet_to_outlet_3_designs_vs_ref.pdf 
  used on input line 138.
 (pdftex.def)             Requested size: 317.01141pt x 178.41902pt.
-Package cleveref Info: loaded `ngerman' language definitions on input line 148.
+Package cleveref Info: loaded `ngerman' language definitions on input line 142.
 
- [25 <./graphics/entropy_inlet_to_outlet_3_designs_vs_ref.pdf>]
-<./graphics/h2s_3x3_LE2-LE4_Ttot_s_eta_out.pdf, id=884, 646.81187pt x 637.58202
+ [24]
+<./graphics/h2s_3x3_LE2-LE4_Ttot_s_eta_out.pdf, id=865, 646.81187pt x 637.58202
 pt>
 File: ./graphics/h2s_3x3_LE2-LE4_Ttot_s_eta_out.pdf Graphic file (type pdf)
 <use ./graphics/h2s_3x3_LE2-LE4_Ttot_s_eta_out.pdf>
 Package pdftex.def Info: ./graphics/h2s_3x3_LE2-LE4_Ttot_s_eta_out.pdf  used on
  input line 152.
 (pdftex.def)             Requested size: 407.58513pt x 401.78581pt.
-Package cleveref Info: loaded `ngerman' language definitions on input line 158.
+Package cleveref Info: loaded `ngerman' language definitions on input line 156.
+
+ [25 <./graphics/entropy_inlet_to_outlet_3_designs_vs_ref.pdf>]
+Package cleveref Info: loaded `ngerman' language definitions on input line 160.
 
  [26 <./graphics/h2s_3x3_LE2-LE4_Ttot_s_eta_out.pdf>]
-<graphics/blade_loading_cp_3x3_LA2-LA4_entropy_cases.pdf, id=956, 648.19778pt x
+
+LaTeX Warning: Reference `fig:bladeloadingcp3x3la2-le4entropycases' on page 1 u
+ndefined on input line 167.
+
+<graphics/blade_loading_cp_3x3_LA2-LA4_entropy_cases.pdf, id=982, 648.19778pt x
  633.62582pt>
 File: graphics/blade_loading_cp_3x3_LA2-LA4_entropy_cases.pdf Graphic file (typ
 e pdf)
 <use graphics/blade_loading_cp_3x3_LA2-LA4_entropy_cases.pdf>
 Package pdftex.def Info: graphics/blade_loading_cp_3x3_LA2-LA4_entropy_cases.pd
-f  used on input line 169.
+f  used on input line 171.
 (pdftex.def)             Requested size: 407.58513pt x 398.42258pt.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 170.
+(Font)              <10> on input line 172.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 170.
+(Font)              <7> on input line 172.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 170.
-
+(Font)              <5> on input line 172.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<graphics/blade_loading_cp_3x3_LE2-LE4_entropy_cases.pdf, id=957, 640.6226pt x 
+<graphics/blade_loading_cp_3x3_LE2-LE4_entropy_cases.pdf, id=983, 640.6226pt x 
 633.62582pt>
 File: graphics/blade_loading_cp_3x3_LE2-LE4_entropy_cases.pdf Graphic file (typ
 e pdf)
 <use graphics/blade_loading_cp_3x3_LE2-LE4_entropy_cases.pdf>
 Package pdftex.def Info: graphics/blade_loading_cp_3x3_LE2-LE4_entropy_cases.pd
-f  used on input line 176.
+f  used on input line 178.
 (pdftex.def)             Requested size: 407.58513pt x 403.15039pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
@@ -1971,13 +1967,17 @@ Package cleveref Info: loaded `ngerman' language definitions on input line 11.
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
  ) 
 Here is how much of TeX's memory you used:
- 50988 strings out of 469388
- 1167551 string characters out of 5466080
- 1928003 words of memory out of 5000000
- 78483 multiletter control sequences out of 15000+600000
- 720494 words of font info for 234 fonts, out of 8000000 for 9000
+ 50996 strings out of 469388
+ 1167657 string characters out of 5466080
+ 1929003 words of memory out of 5000000
+ 78479 multiletter control sequences out of 15000+600000
+ 721067 words of font info for 240 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  122i,12n,121p,11219b,1275s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
@@ -1989,15 +1989,15 @@ lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texm
 f/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.
 pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></u
-sr/share/texmf/fonts/type1/public/lm/lmss17.pfb></usr/share/texmf/fonts/type1/p
-ublic/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/
-share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/publi
-c/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/t
-exlive/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on thesis.pdf (42 pages, 11840078 bytes).
+sr/share/texmf/fonts/type1/public/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1
+/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/s
+hare/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public
+/lm/lmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb
+>
+Output written on thesis.pdf (42 pages, 11844785 bytes).
 PDF statistics:
- 1298 PDF objects out of 1440 (max. 8388607)
- 770 compressed objects within 8 object streams
+ 1323 PDF objects out of 1440 (max. 8388607)
+ 783 compressed objects within 8 object streams
  125 named destinations out of 1000 (max. 500000)
  52072 words of extra memory for PDF output out of 61914 (max. 10000000)
 
